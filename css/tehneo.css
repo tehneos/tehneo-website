@@ -284,3 +284,49 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
 @media (max-width: 760px) {
   .top__nav .lang { padding: 16px 0; font-size: 13px; }
 }
+
+/* ---------- Photography ---------- */
+.hero {
+  background:
+    linear-gradient(90deg, var(--charcoal) 0%, var(--charcoal) 34%, rgba(28, 32, 35, .82) 58%, rgba(28, 32, 35, .5) 100%),
+    linear-gradient(0deg, var(--charcoal) 0%, rgba(28, 32, 35, 0) 30%),
+    url('/assets/img/hero.webp') right center / cover no-repeat,
+    var(--charcoal);
+}
+.area__photo {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px;
+  margin-bottom: 28px; background: var(--charcoal);
+}
+.area__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.area:hover .area__photo img { transform: scale(1.04); }
+.area__photo::after { /* small lime node in the corner ties the photo to the mark */
+  content: ''; position: absolute; right: 14px; bottom: 14px; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(28, 32, 35, .55);
+}
+.thread {
+  background:
+    linear-gradient(90deg, var(--charcoal) 0%, var(--charcoal) 45%, rgba(28, 32, 35, .9) 70%, rgba(28, 32, 35, .78) 100%),
+    url('/assets/img/solar.webp') right center / auto 100% no-repeat,
+    var(--charcoal);
+}
+
+/* ---------- Board traces on light surfaces ---------- */
+.paper { position: relative; overflow: hidden; }
+.paper > .wrap { position: relative; z-index: 1; }
+.paper::before, .paper::after {
+  content: ''; position: absolute; pointer-events: none;
+  width: 900px; height: 700px; background: url('/assets/board-lines.svg') no-repeat center / contain;
+}
+.paper::before { top: -40px; right: -120px; }
+.paper::after { bottom: -220px; left: -260px; transform: rotate(180deg); opacity: .8; }
+.values.paper::before { top: -40px; right: -180px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 58%); mask-image: linear-gradient(to bottom, #000 40%, transparent 58%); }
+.values.paper::after { display: none; }
+@media (max-width: 760px) {
+  .paper::before, .values.paper::before { width: 560px; height: 436px; top: -40px; right: -330px; }
+  .paper::after { display: none; }
+  .hero { background:
+    linear-gradient(0deg, var(--charcoal) 25%, rgba(28, 32, 35, .78) 100%),
+    url('/assets/img/hero.webp') 70% top / cover no-repeat, var(--charcoal); }
+  .thread { background: var(--charcoal); }
+}

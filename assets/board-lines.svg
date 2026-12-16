@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700">
+  <!-- Faint circuit-board traces in the spirit of the TEHNEO mark: straight runs, 45° bends, a pad at every end. -->
+  <g fill="none" stroke="#141E23" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".07">
+    <path d="M900 60 H640 L600 100 V220 L560 260 H420"/>
+    <path d="M900 90 H660 L630 120 V240 L580 290 H470"/>
+    <path d="M900 120 H680 L660 140 V260 L600 320 H520"/>
+    <path d="M900 260 H760 L720 300 V420"/>
+    <path d="M900 290 H780 L750 320 V470 L700 520 H560"/>
+    <path d="M900 320 H800 L780 340 V500 L740 540 H620"/>
+    <path d="M360 0 V40 L400 80 H520 L560 40 V0"/>
+    <path d="M820 700 V620 L780 580 H660 L620 620 V700"/>
+    <path d="M0 520 H120 L160 560 V640 L200 680 H330"/>
+    <path d="M0 550 H100 L130 580 V660 L150 700"/>
+    <path d="M240 700 V610 L280 570 H380"/>
+  </g>
+  <g fill="#F6F6F2" stroke="#141E23" stroke-width="3" opacity=".09">
+    <circle cx="420" cy="260" r="7"/>
+    <circle cx="470" cy="290" r="7"/>
+    <circle cx="520" cy="320" r="7"/>
+    <circle cx="720" cy="420" r="7"/>
+    <circle cx="560" cy="520" r="7"/>
+    <circle cx="620" cy="540" r="7"/>
+    <circle cx="330" cy="680" r="7"/>
+    <circle cx="380" cy="570" r="7"/>
+  </g>
+  <!-- one live node, as in the logo -->
+  <circle cx="720" cy="420" r="9" fill="#5A7232" opacity=".35"/>
+</svg>
