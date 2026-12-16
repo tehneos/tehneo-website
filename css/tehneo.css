@@ -335,3 +335,7 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
 .contact__title a { text-decoration: none; font-size: clamp(32px, 4.4vw, 56px); }
 .contact__title a:hover { color: var(--lime); }
 .topics__hint { text-transform: none; letter-spacing: .02em; font-size: 14px; margin-top: 20px; }
+
+/* Values are names only */
+.value { padding-top: 28px; padding-bottom: 28px; }
+.value h3 { font-size: clamp(20px, 1.9vw, 24px); }
