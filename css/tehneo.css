@@ -330,3 +330,8 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
     url('/assets/img/hero.webp') 70% top / cover no-repeat, var(--charcoal); }
   .thread { background: var(--charcoal); }
 }
+
+/* Contact headline is the address itself */
+.contact__title a { text-decoration: none; font-size: clamp(32px, 4.4vw, 56px); }
+.contact__title a:hover { color: var(--lime); }
+.topics__hint { text-transform: none; letter-spacing: .02em; font-size: 14px; margin-top: 20px; }
