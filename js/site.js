@@ -1,0 +1,34 @@
+// TEHNEO — small progressive enhancements; the page works without JS.
+(() => {
+  const root = document.documentElement;
+  root.classList.add('js');
+
+  // Mobile menu
+  const toggle = document.querySelector('.top__toggle');
+  const nav = document.getElementById('nav');
+  if (toggle && nav) {
+    const set = (open) => { toggle.setAttribute('aria-expanded', String(open)); nav.classList.toggle('is-open', open); };
+    toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  }
+
+  // Reveal on scroll
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const siblings = [...e.target.parentElement.children];
+        e.target.style.transitionDelay = `${siblings.indexOf(e.target) * 70}ms`;
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('is-in'));
+  }
+
+  // Year
+  document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+})();

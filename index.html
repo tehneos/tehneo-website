@@ -1,82 +1,246 @@
 <!doctype html>
-<html lang="en">
+<html lang="hr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tehneo — Coming soon</title>
-<meta name="description" content="Tehneo designs and builds autonomous, smart systems to measure: automation, robotics, drones, energy and AI data. Smart solutions for a better tomorrow.">
-<meta name="theme-color" content="#0b0d0f">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css">
-<script type="module" src="js/main.js"></script>
+<title>TEHNEO — Tehnologija pod vašom kontrolom</title>
+<meta name="description" content="TEHNEO je neovisna hrvatska tehnološka kompanija iz Osijeka: računalstvo i elektronika, privatna infrastruktura QUL i digitalne tehnologije.">
+<link rel="canonical" href="https://www.tehneo.hr/">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1C2023">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hr_HR">
+<meta property="og:site_name" content="TEHNEO">
+<meta property="og:url" content="https://www.tehneo.hr/">
+<meta property="og:title" content="TEHNEO — Tehnologija pod vašom kontrolom">
+<meta property="og:description" content="Neovisna hrvatska tehnološka kompanija: hardver, softver, energetika i infrastruktura unutar jedne kompanije.">
+<meta property="og:image" content="https://www.tehneo.hr/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/tehneo.css">
+<script src="/js/site.js" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "TEHNEO",
+  "legalName": "Tehneo d.o.o. za proizvodnju i usluge",
+  "url": "https://www.tehneo.hr/",
+  "logo": "https://www.tehneo.hr/android-chrome-512.png",
+  "email": "info@tehneo.hr",
+  "vatID": "HR84386741609",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Ulica Ivana Mažuranića 25",
+    "postalCode": "31220",
+    "addressLocality": "Višnjevac",
+    "addressRegion": "Osječko-baranjska županija",
+    "addressCountry": "HR"
+  },
+  "areaServed": "HR",
+  "knowsAbout": ["Dijagnostika i popravak računala", "Privatni cloud", "Lokalna AI infrastruktura", "Razvoj softvera", "Umjetna inteligencija"]
+}
+</script>
 </head>
-<body class="is-booting">
+<body>
 
-<!-- Boot -->
-<div class="boot" id="boot">
-  <div class="boot__logo" id="boot-logo"></div>
-  <div class="boot__meta mono"><span id="boot-msg">Initialising board</span><span id="boot-pct">000</span></div>
-  <div class="boot__bar"><i id="boot-bar"></i></div>
-  <div class="boot__enter" id="boot-enter">
-    <button class="btn btn--solid btn--enter" data-enter data-cursor="POWER ON" data-i18n="enter"><span class="btn__dot"></span>Enter</button>
-  </div>
-</div>
+<a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
 
-<!-- Cursor -->
-<canvas class="trail" id="trail" aria-hidden="true"></canvas>
-<div class="cursor" aria-hidden="true"><i class="cursor__dot"></i><i class="cursor__ring"></i><span class="cursor__label mono"></span></div>
-
-<!-- HUD -->
-<header class="hud">
-  <a class="hud__brand" href="#hero" data-cursor="TOP"><span class="hud__mark" id="hud-mark"></span><span class="hud__name">TEHNEO</span></a>
-  <div class="hud__right">
-    <span class="mono hud__xy" id="hud-xy">X 0000 · Y 0000</span>
-    <div class="lang mono" id="lang" role="group" aria-label="Language" data-cursor="LANGUAGE"><button data-lang="hr" lang="hr">HR</button><button data-lang="en" lang="en">EN</button></div>
+<header class="top" id="top">
+  <div class="wrap top__in">
+    <a class="top__brand" href="/" aria-label="TEHNEO — naslovnica">
+      <img src="/assets/logo/tehneo-horizontal-notagline-color-on-dark.svg" alt="TEHNEO" width="177" height="50">
+    </a>
+    <button class="top__toggle" aria-expanded="false" aria-controls="nav" aria-label="Izbornik"><i></i><i></i></button>
+    <nav class="top__nav" id="nav" aria-label="Glavna navigacija">
+      <a href="#podrucja">Područja</a>
+      <a href="#nit">Što je TEHNEO</a>
+      <a href="#vrijednosti">Vrijednosti</a>
+      <a href="#kontakt" class="top__cta">Kontakt</a>
+    </nav>
   </div>
 </header>
 
-<main>
+<main id="sadrzaj">
 
-  <!-- 00 Power -->
-  <section class="hero" id="hero" data-label="Power">
-    <canvas class="hero__board" id="board" data-cursor="SEND SIGNAL"></canvas>
-    <div class="hero__ui">
-      <h1 class="hero__title"><span class="sr-only">Tehneo</span><span aria-hidden="true" data-scramble>TEHNEO</span></h1>
-      <div class="hero__row">
-        <p class="hero__sub" data-reveal data-i18n="heroSub">Autonomous systems, made to measure.<br><span class="muted">Smart solutions for a better tomorrow.</span></p>
-        <p class="hero__soon mono" data-reveal data-i18n="soon"><i></i>Coming soon</p>
+  <!-- Hero -->
+  <section class="hero dark">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="label hero__eyebrow"><span class="node"></span>Neovisna hrvatska tehnološka kompanija · Osijek</p>
+        <h1>Tehnologija pod <span class="lime">vašom</span> kontrolom.</h1>
+        <p class="hero__lead">TEHNEO razvija tehnologije koje ljudima i poslovnim sustavima omogućuju veću neovisnost, učinkovitost i kontrolu nad vlastitim resursima.</p>
+        <div class="hero__actions">
+          <a class="btn btn--lime" href="#podrucja">Područja rada</a>
+          <a class="btn btn--ghost" href="#kontakt">Javite nam se</a>
+        </div>
+      </div>
+
+      <!-- The T mark's stem continues as a bus that feeds the four areas -->
+      <figure class="hero__diagram" aria-hidden="true">
+        <svg viewBox="0 0 420 520" class="circuit">
+          <g class="circuit__mark">
+            <path d="M111 266 V77 H10 V10 H280 V77 H178 V248" transform="translate(70 0) scale(.62)" />
+          </g>
+          <path class="trace" d="M180 165 V300" />
+          <path class="trace" d="M180 300 H60 V380" />
+          <path class="trace" d="M180 300 V440" />
+          <path class="trace" d="M180 300 H300 V380" />
+          <circle class="dot dot--origin" cx="180" cy="165" r="13.6" />
+          <circle class="dot" cx="180" cy="300" r="5" />
+          <g class="node-l"><circle cx="60" cy="380" r="9"/><text x="60" y="412">01 HW</text></g>
+          <g class="node-l"><circle cx="180" cy="440" r="9"/><text x="180" y="472">02 QUL</text></g>
+          <g class="node-l"><circle cx="300" cy="380" r="9"/><text x="300" y="412">03 DIGITAL</text></g>
+        </svg>
+      </figure>
+    </div>
+    <div class="wrap hero__strip label">
+      <span>Hardver</span><span>Softver</span><span>Energetika</span><span>Infrastruktura</span>
+    </div>
+  </section>
+
+  <!-- Areas -->
+  <section class="areas paper" id="podrucja">
+    <div class="wrap">
+      <header class="head">
+        <p class="label head__idx">01 — Područja rada</p>
+        <h2>Tri područja.<br>Jedna inženjerska kuća.</h2>
+        <p class="head__lead">Poslovanje se temelji na tri glavna područja. Razvijamo vlastite proizvode, brendove, usluge i inženjerska rješenja.</p>
+      </header>
+
+      <div class="areas__grid">
+        <article class="area reveal">
+          <p class="label area__no">01</p>
+          <h3>Računalstvo i elektronika</h3>
+          <p class="area__lead">Hardver na koji se možete osloniti: dijagnosticiran, testiran i sastavljen za svoju namjenu.</p>
+          <ul>
+            <li>Dijagnostika i popravak računala i elektronike</li>
+            <li>Testiranje i verifikacija hardvera</li>
+            <li>Razvoj i sastavljanje specijaliziranih računala</li>
+            <li>Obnova opreme i distribucija komponenti</li>
+          </ul>
+        </article>
+
+        <article class="area reveal">
+          <p class="label area__no">02 <span class="area__brand">QUL</span></p>
+          <h3>Privatna infrastruktura</h3>
+          <p class="area__lead">Vaši podaci na vašem hardveru, a ne u tuđem oblaku.</p>
+          <ul>
+            <li>Privatni cloud sustavi</li>
+            <li>Kućni i poslovni serveri</li>
+            <li>Pohrana i sigurnosne kopije podataka</li>
+            <li>Lokalna AI infrastruktura</li>
+            <li>Digitalna neovisnost i suverenost podataka</li>
+          </ul>
+        </article>
+
+        <article class="area reveal">
+          <p class="label area__no">03</p>
+          <h3>Digitalne tehnologije</h3>
+          <p class="area__lead">Softver, podaci i umjetna inteligencija: od poslovnih procesa do upravljanja energijom.</p>
+          <ul>
+            <li>Razvoj softvera i API infrastrukture</li>
+            <li>Automatizacija poslovnih i tehničkih procesa</li>
+            <li>Automatizacija i nadzor sunčanih elektrana</li>
+            <li>Podatkovne platforme</li>
+            <li>Umjetna inteligencija</li>
+            <li>Istraživanje i razvoj novih tehnologija</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- The common thread -->
+  <section class="thread dark" id="nit">
+    <div class="wrap">
+      <header class="head">
+        <p class="label head__idx">02 — Što je zapravo TEHNEO</p>
+        <h2>Hardver, softver, energetika i infrastruktura unutar jedne tehnološke kompanije.</h2>
+        <p class="head__lead">Zajednička nit svih područja je razvoj inteligentnih sustava koji korisnicima omogućuju veću kontrolu nad vlastitim resursima:</p>
+      </header>
+      <ol class="thread__line">
+        <li class="reveal"><span class="label">Kontrola nad</span><strong>tehnologijom</strong></li>
+        <li class="reveal"><span class="label">Kontrola nad</span><strong>podacima</strong></li>
+        <li class="reveal"><span class="label">Kontrola nad</span><strong>opremom</strong></li>
+        <li class="reveal"><span class="label">Kontrola nad</span><strong>energijom</strong></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="values paper" id="vrijednosti">
+    <div class="wrap">
+      <header class="head">
+        <p class="label head__idx">03 — Temeljne vrijednosti</p>
+        <h2>Na čemu gradimo.</h2>
+      </header>
+      <div class="values__grid">
+        <div class="value reveal"><h3>Tehnološka neovisnost</h3><p>Rješenja koja ne ovise o jednom dobavljaču, jednoj platformi ili tuđoj odluci.</p></div>
+        <div class="value reveal"><h3>Inženjerska preciznost</h3><p>Mjerimo, testiramo i dokumentiramo prije nego što nešto proglasimo gotovim.</p></div>
+        <div class="value reveal"><h3>Inovativnost</h3><p>Razvijamo vlastite proizvode i brendove, a ne samo preprodajemo tuđe.</p></div>
+        <div class="value reveal"><h3>Pouzdanost</h3><p>Sustavi koji rade i kad nitko ne gleda.</p></div>
+        <div class="value reveal"><h3>Energetska i digitalna autonomija</h3><p>Vlastita energija i vlastiti podaci, pod vlastitim upravljanjem.</p></div>
+        <div class="value reveal"><h3>Dugoročni razvoj</h3><p>Gradimo za godine, ne za jednu sezonu.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact dark" id="kontakt">
+    <div class="wrap contact__grid">
+      <div>
+        <p class="label head__idx">04 — Kontakt</p>
+        <h2>Razgovarajmo o vašem sustavu.</h2>
+        <p class="head__lead">Računalo, server, softver ili automatizacija: opišite što trebate, a mi ćemo vam predložiti rješenje.</p>
+      </div>
+      <div class="contact__card">
+        <a class="contact__mail" href="mailto:info@tehneo.hr"><span class="node"></span>info@tehneo.hr</a>
+        <p class="label">Sjedište</p>
+        <p>Ulica Ivana Mažuranića 25<br>31220 Višnjevac, Osijek<br>Hrvatska</p>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="legal">
-  <div class="legal__grid">
-    <div class="legal__col">
-      <p class="mono legal__label" data-i18n="lgCompany">Company</p>
-      <p><b>Tehneo d.o.o.</b> <span data-i18n="lgFullName">za proizvodnju i usluge</span></p>
-      <p><span data-i18n="lgSeat">Registered office</span>: Ulica Ivana Mažuranića 25, 31220 Višnjevac, <span data-i18n="lgCountry">Croatia</span></p>
+<footer class="legal dark">
+  <div class="wrap legal__grid">
+    <div>
+      <img src="/assets/logo/tehneo-mark-color-on-dark.svg" alt="" width="40" height="40" class="legal__mark">
+      <p class="label legal__tag">Technology &amp; Engineering</p>
     </div>
-    <div class="legal__col">
-      <p class="mono legal__label" data-i18n="lgRegister">Company details</p>
+    <div>
+      <p class="label">Tvrtka</p>
+      <p><b>Tehneo d.o.o.</b> za proizvodnju i usluge</p>
+      <p>Ulica Ivana Mažuranića 25, 31220 Višnjevac, Hrvatska</p>
+    </div>
+    <div>
+      <p class="label">Podaci o tvrtki</p>
       <p>OIB: 84386741609</p>
-      <p data-i18n="lgCourt">Registered with the Commercial Court in Osijek, MBS: 030268230</p>
-      <p data-i18n="lgCapital">Share capital: €2,654.46 (paid in full)</p>
+      <p>Upisano u sudski registar Trgovačkog suda u Osijeku, MBS: 030268230</p>
+      <p>Temeljni kapital: 2.654,46 € (uplaćen u cijelosti)</p>
     </div>
-    <div class="legal__col">
-      <p class="mono legal__label" data-i18n="lgContact">Contact</p>
-      <p><a href="mailto:info@tehneo.hr" data-cursor="WRITE">info@tehneo.hr</a></p>
-      <p><a href="privatnost/" data-cursor="READ" data-i18n="lgPrivacy">Privacy policy (in Croatian)</a></p>
+    <div>
+      <p class="label">Kontakt</p>
+      <p><a href="mailto:info@tehneo.hr">info@tehneo.hr</a></p>
+      <p><a href="/privatnost/">Politika privatnosti</a></p>
     </div>
   </div>
-  <div class="legal__bar mono">
-    <span data-i18n="lgRights">© 2026 Tehneo d.o.o. All rights reserved.</span>
-    <span data-i18n="lgMade">Website made by Tehneo d.o.o.</span>
+  <div class="wrap legal__bar label">
+    <span>© <span data-year>2026</span> Tehneo d.o.o. Sva prava pridržana.</span>
+    <span>Osijek, Hrvatska</span>
   </div>
 </footer>
+
 </body>
 </html>
