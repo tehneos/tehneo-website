@@ -240,3 +240,47 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* Language switch */
+.lang { display: inline-flex; gap: 6px; align-items: center; color: var(--steel); }
+.top__nav .lang a { padding: 0; }
+.top__nav .lang a[aria-current="page"] { color: var(--paper); }
+
+/* Service link — the only place Servis Orange appears */
+.service {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 24px;
+  padding: 10px 16px 10px 10px; border: 1px solid var(--line-light); border-radius: 999px;
+  font-weight: 700; font-size: 15px; text-decoration: none; transition: border-color .2s;
+}
+.service:hover { border-color: #FF8C03; }
+.service img { width: 28px; height: 28px; }
+
+/* Brand block (QUL) */
+.brand {
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px 48px; align-items: center;
+  margin-top: clamp(56px, 7vw, 88px); padding: clamp(32px, 5vw, 56px);
+  background: var(--charcoal); color: var(--paper); border-radius: 20px;
+}
+.brand__label { grid-column: 1 / -1; color: var(--steel) !important; }
+.brand__name { font-weight: 800; font-size: clamp(88px, 13vw, 180px); line-height: .85; letter-spacing: -.05em; }
+.brand__copy h3 { font-size: clamp(26px, 2.6vw, 34px); }
+.brand__copy p { margin: 14px 0 28px; color: #c9ccc8; max-width: 52ch; }
+
+/* Contact topics */
+.contact__grid { align-items: start; }
+.topics__hint { margin-top: 36px; }
+.topics { margin-top: 12px; border-top: 1px solid var(--line-dark); }
+.topics a {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 16px 0; border-bottom: 1px solid var(--line-dark);
+  font-size: 18px; font-weight: 600; text-decoration: none; transition: color .2s, padding .2s var(--ease);
+}
+.topics a span { color: var(--lime); }
+.topics a:hover { color: var(--lime); padding-left: 6px; }
+
+@media (max-width: 960px) {
+  .brand { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .top__nav .lang { padding: 16px 0; font-size: 13px; }
+}
