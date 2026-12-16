@@ -355,3 +355,6 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
 .legal__more details p { padding: 0 0 20px; max-width: 80ch; line-height: 1.7; }
 .legal__more details a { color: var(--lime); }
 .legal__bar { margin-top: 32px; }
+
+/* Contact without address card */
+.contact__grid { grid-template-columns: minmax(0, 760px); }
