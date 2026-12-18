@@ -293,7 +293,7 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
   width: 900px; height: 700px; background: url('/assets/board-lines.svg') no-repeat center / contain;
 }
 .paper::before { top: -40px; right: -120px; }
-.paper::after { bottom: -220px; left: -260px; transform: rotate(180deg); opacity: .8; }
+.paper::after { bottom: -220px; left: -260px; transform: rotate(180deg); opacity: .9; }
 .values.paper::before { top: -40px; right: -180px;
   -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 58%); mask-image: linear-gradient(to bottom, #000 40%, transparent 58%); }
 .values.paper::after { display: none; }

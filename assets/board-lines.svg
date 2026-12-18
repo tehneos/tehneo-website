@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700">
   <!-- Faint circuit-board traces in the spirit of the TEHNEO mark: straight runs, 45° bends, a pad at every end. -->
-  <g fill="none" stroke="#141E23" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".07">
+  <g fill="none" stroke="#141E23" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".09">
     <path d="M900 60 H640 L600 100 V220 L560 260 H420"/>
     <path d="M900 90 H660 L630 120 V240 L580 290 H470"/>
     <path d="M900 120 H680 L660 140 V260 L600 320 H520"/>
@@ -13,7 +13,7 @@
     <path d="M0 550 H100 L130 580 V660 L150 700"/>
     <path d="M240 700 V610 L280 570 H380"/>
   </g>
-  <g fill="#F6F6F2" stroke="#141E23" stroke-width="3" opacity=".09">
+  <g fill="#F6F6F2" stroke="#141E23" stroke-width="3" opacity=".10">
     <circle cx="420" cy="260" r="7"/>
     <circle cx="470" cy="290" r="7"/>
     <circle cx="520" cy="320" r="7"/>
