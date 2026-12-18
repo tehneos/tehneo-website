@@ -104,12 +104,14 @@ privacy_body = """    <p class="doc__meta">Vrijedi od 18. prosinca 2026.</p>
     <p>Voditelj obrade osobnih podataka je <strong>Tehneo d.o.o. za proizvodnju i usluge</strong>, Ulica Ivana Mažuranića 25, 31220 Višnjevac, OIB 84386741609. Ostali podaci o društvu navedeni su na stranici <a href="/pravni-podaci/">Pravni podaci</a>. Za sva pitanja o zaštiti podataka pišite nam na <a href="mailto:info@tehneo.hr">info@tehneo.hr</a>.</p>
 
     <h2>2. Koje podatke obrađujemo</h2>
-    <p>Osobne podatke prikupljamo <strong>samo kada nam se sami javite e-poštom</strong>, primjerice na info@tehneo.hr ili drugu adresu na domeni tehneo.hr. Tada obrađujemo:</p>
+    <p>Osobne podatke obrađujemo u dva slučaja.</p>
+    <p><strong>Kada nam se sami javite e-poštom</strong>, primjerice na info@tehneo.hr ili drugu adresu na domeni tehneo.hr. Tada obrađujemo:</p>
     <ul>
       <li>ime i prezime te adresu e-pošte,</li>
       <li>naziv tvrtke, telefon i druge podatke koje sami navedete,</li>
       <li>sadržaj poruke i našu međusobnu prepisku.</li>
     </ul>
+    <p><strong>Kada posjetite stranicu.</strong> Pružatelj smještaja stranice (Vercel) pri svakom posjetu automatski bilježi tehničke zapise pristupa potrebne za rad i sigurnost stranice, poput IP adrese, vremena pristupa, tražene adrese i vrste preglednika. Te zapise ne koristimo za praćenje ni profiliranje posjetitelja.</p>
     <p>Stranica nema obrazac za prijavu, korisničke račune ni analitiku posjeta. Poveznice za kontakt samo otvaraju aplikaciju za e-poštu na vašem uređaju. Gumb za kopiranje adrese e-pošte radi isključivo u vašem pregledniku.</p>
 
     <h2 id="kolacici">3. Kolačići</h2>
@@ -119,12 +121,14 @@ privacy_body = """    <p class="doc__meta">Vrijedi od 18. prosinca 2026.</p>
     <p>Podatke koristimo isključivo kako bismo:</p>
     <ul>
       <li>odgovorili na vaš upit i dogovorili eventualnu suradnju (radnje prije sklapanja ugovora, čl. 6. st. 1. t. (b) Opće uredbe o zaštiti podataka),</li>
-      <li>vodili poslovnu prepisku i zaštitili svoja prava u slučaju spora (legitimni interes, čl. 6. st. 1. t. (f) Opće uredbe).</li>
+      <li>vodili poslovnu prepisku i zaštitili svoja prava u slučaju spora (legitimni interes, čl. 6. st. 1. t. (f) Opće uredbe),</li>
+      <li>osigurali rad i sigurnost stranice putem tehničkih zapisa pristupa (legitimni interes, čl. 6. st. 1. t. (f) Opće uredbe).</li>
     </ul>
     <p>Podatke ne prodajemo i ne koristimo za marketing bez vašeg izričitog pristanka.</p>
 
     <h2>5. Rok čuvanja</h2>
     <p>Podatke iz upita poslanih e-poštom čuvamo <strong>2 godine</strong> od posljednje komunikacije, a zatim ih brišemo. Ako iz upita nastane ugovor, podatke potrebne za izvršenje ugovora i računovodstvo čuvamo onoliko dugo koliko to propisuju zakoni.</p>
+    <p>Tehničke zapise pristupa čuva pružatelj smještaja stranice u skladu sa svojim pravilima čuvanja zapisa.</p>
 
     <h2>6. Primatelji i izvršitelji obrade</h2>
     <p>Za primanje i slanje e-pošte te smještaj stranice koristimo pružatelje usluga koji podatke obrađuju u naše ime: Cloudflare (prosljeđivanje e-pošte), Google (poštanski sandučić), Brevo (slanje e-pošte) i Vercel (smještaj web stranice i tehnički zapisi pristupa, uključujući IP adresu). Neki od njih podatke mogu obrađivati i izvan Europskog gospodarskog prostora, uz odgovarajuće zaštitne mjere propisane Općom uredbom, primjerice standardne ugovorne klauzule ili okvir EU-SAD za privatnost podataka.</p>
@@ -144,7 +148,7 @@ privacy_body = """    <p class="doc__meta">Vrijedi od 18. prosinca 2026.</p>
     <p>Zahtjev pošaljite na <a href="mailto:info@tehneo.hr">info@tehneo.hr</a>. Odgovorit ćemo bez odgode, a najkasnije u roku od mjesec dana.</p>
 
     <h2>8. Pritužba nadzornom tijelu</h2>
-    <p>Ako smatrate da obrada vaših podataka nije u skladu s propisima, možete podnijeti pritužbu <strong>Agenciji za zaštitu osobnih podataka (AZOP)</strong>, Selska cesta 136, 10000 Zagreb, <a href="https://azop.hr" rel="noopener">azop.hr</a>.</p>
+    <p>Ako smatrate da obrada vaših podataka nije u skladu s propisima, možete podnijeti pritužbu <strong>Agenciji za zaštitu osobnih podataka (AZOP)</strong>. Važeći kontaktni podaci Agencije objavljeni su na <a href="https://azop.hr" rel="noopener">azop.hr</a>.</p>
 
     <h2>9. Izmjene</h2>
     <p>Ovu politiku možemo povremeno ažurirati. Važeća verzija uvijek je objavljena na ovoj stranici, s datumom od kojeg vrijedi.</p>

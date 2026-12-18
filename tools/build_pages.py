@@ -55,10 +55,10 @@ L = {
   ],
   service=("Servis računala i elektronike", "Upit za servis"),
   cta_qul="Upoznajte QUL", cta_project=("Razgovarajmo o projektu", "Tehnološki projekti"),
-  brands_label="Naši brendovi", qul_tag="Vaši podaci. Vaša infrastruktura. Vaša pravila.",
+  brands_label="Vlastiti brend", qul_tag="Vaši podaci. Vaša infrastruktura. Vaša pravila.",
   qul_p=["QUL je tehnološki brend tvrtke TEHNEO posvećen razvoju privatne računalne infrastrukture.",
          "Razvijamo uređaje i aplikacije za pohranu podataka, sigurnosne kopije, privatni oblak i lokalnu umjetnu inteligenciju. Cilj nam je omogućiti korisnicima veću kontrolu nad vlastitim digitalnim okruženjem i smanjiti ovisnost o vanjskim cloud servisima."],
-  qul_alt="QUL kućni poslužitelj, konceptualni prikaz", qul_note="Prva generacija QUL uređaja trenutačno je u razvoju. Otvoreni smo za tehničke upite i razgovore s potencijalnim korisnicima i poslovnim partnerima.", qul_btn="Istražite QUL", qul_ask=("Pošaljite tehnički upit", "QUL – tehnički upit"),
+  qul_alt="QUL kućni poslužitelj, konceptualni prikaz", qul_caption="Koncept proizvoda · U razvoju", qul_note="Prva generacija QUL uređaja trenutačno je u razvoju. Otvoreni smo za tehničke upite i razgovore s potencijalnim korisnicima i poslovnim partnerima.", qul_btn="Istražite QUL", qul_ask=("Pošaljite tehnički upit", "QUL – tehnički upit"),
   about_idx="O tvrtki TEHNEO", about_h="Od komponente do sustava.",
   about_p=["TEHNEO je neovisna hrvatska tehnološka tvrtka iz Osijeka koja razvija vlastite proizvode, brendove i inženjerska rješenja.",
            "Naše znanje obuhvaća elektroniku, računalni hardver, infrastrukturu i razvoj softvera. Sami odabiremo komponente, projektiramo sustave, pišemo softver i provjeravamo kako svi dijelovi rade zajedno.",
@@ -136,10 +136,10 @@ L = {
   ],
   service=("Computer and electronics service", "Service enquiry"),
   cta_qul="Meet QUL", cta_project=("Let’s talk about your project", "Technology projects"),
-  brands_label="Our brands", qul_tag="Your data. Your infrastructure. Your rules.",
+  brands_label="Our own brand", qul_tag="Your data. Your infrastructure. Your rules.",
   qul_p=["QUL is a TEHNEO technology brand dedicated to private computing infrastructure.",
          "We develop devices and applications for data storage, backup, private cloud and local artificial intelligence. Our goal is to give users more control over their own digital environment and to reduce their dependence on external cloud services."],
-  qul_alt="QUL home server, concept render", qul_note="The first generation of QUL devices is currently in development. We welcome technical enquiries and conversations with prospective users and business partners.", qul_btn="Explore QUL", qul_ask=("Send a technical enquiry", "QUL – technical enquiry"),
+  qul_alt="QUL home server, concept render", qul_caption="Product concept · In development", qul_note="The first generation of QUL devices is currently in development. We welcome technical enquiries and conversations with prospective users and business partners.", qul_btn="Explore QUL", qul_ask=("Send a technical enquiry", "QUL – technical enquiry"),
   about_idx="About TEHNEO", about_h="From component to system.",
   about_p=["TEHNEO is an independent Croatian technology company from Osijek that develops its own products, brands and engineering solutions.",
            "Our expertise spans electronics, computer hardware, infrastructure and software development. We select the components, design the systems, write the software and verify how all the parts work together.",
@@ -347,7 +347,6 @@ def page(t):
   <section class="areas paper" id="podrucja">
     <div class="wrap">
       <header class="head">
-        <p class="label head__idx">{e(t['areas_idx'])}</p>
         <h2>{e(t['areas_h'])}</h2>
         <p class="head__lead">{e(t['areas_lead'])}</p>
       </header>
@@ -363,7 +362,7 @@ def page(t):
   <section class="brands paper" id="brendovi-sekcija">
     <div class="wrap">
       <aside class="brand brand--qul reveal" id="brendovi" aria-labelledby="qul-title">
-        <figure class="brand__media"><img src="/assets/qul/qul-night.webp" alt="{e(t['qul_alt'])}" width="800" height="1080" loading="lazy" decoding="async"></figure>
+        <figure class="brand__media"><img src="/assets/qul/qul-night.webp" alt="{e(t['qul_alt'])}" width="800" height="1080" loading="lazy" decoding="async"><figcaption class="label">{e(t['qul_caption'])}</figcaption></figure>
         <div class="brand__copy">
           <p class="label brand__label">{e(t['brands_label'])}</p>
           <img class="brand__logo" src="/assets/qul/qul-logo-white.svg" alt="QUL" width="216" height="83">
