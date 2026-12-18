@@ -463,3 +463,39 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
   .brand__media { aspect-ratio: 1 / 1; }
   .brand__media img { object-position: center 72%; }
 }
+
+/* ---------- Footer legal bar ---------- */
+.legal { padding-bottom: 0; }
+.legal__bar { align-items: center; gap: 16px 32px; font-size: 13px; }
+.legal__bar .label { margin: 0; font-size: 11px; }
+.legal__links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.legal__links a { color: #c9ccc8; }
+.legal__links a[aria-current="page"] { color: var(--lime); }
+
+/* ---------- Document pages (Pravni podaci, Privatnost) ---------- */
+.doc__back { text-decoration: none; }
+.doc__back:hover { color: var(--paper); }
+
+.doc { padding: clamp(64px, 9vw, 112px) 0 clamp(80px, 10vw, 128px); }
+.doc.paper::after { display: none; }
+.doc__wrap { max-width: 860px; }
+.doc h1 { margin-top: 16px; font-size: clamp(40px, 5.6vw, 68px); }
+.doc h2 { font-size: clamp(22px, 2.2vw, 28px); max-width: none; margin: 56px 0 16px; scroll-margin-top: 96px; }
+.doc p, .doc li { color: #3d4649; line-height: 1.75; }
+.doc p + p { margin-top: 14px; }
+.doc ul { list-style: disc; padding-left: 22px; margin: 12px 0; }
+.doc li + li { margin-top: 6px; }
+.doc a { color: var(--olive); text-underline-offset: 3px; }
+.doc strong { color: var(--ink); }
+.doc__lead { margin-top: 24px; font-size: 19px; }
+.doc__meta { margin-top: 20px; font: 500 13px var(--mono); color: #5f6664 !important; }
+.doc__table { border-top: 2px solid var(--ink); }
+.doc__table div { display: grid; grid-template-columns: 220px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line-light); }
+.doc__table dt { color: #5f6664; }
+.doc__table dd { color: var(--ink); font-weight: 600; }
+.todo { background: #ffe9a8; color: #6b4e00; padding: 2px 6px; border-radius: 4px; font: 500 13px var(--mono); }
+@media (max-width: 560px) {
+  .doc__table div { grid-template-columns: 1fr; gap: 2px; }
+}
+.doc + .legal { padding-top: 0; }
+.doc + .legal .legal__bar { margin-top: 0; border-top: 0; }

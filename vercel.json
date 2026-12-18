@@ -102,6 +102,11 @@
       "permanent": true
     },
     {
+      "source": "/pravni-podaci",
+      "destination": "/pravni-podaci/",
+      "permanent": true
+    },
+    {
       "source": "/eksperiment",
       "destination": "/",
       "permanent": false
