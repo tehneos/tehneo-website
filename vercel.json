@@ -12,12 +12,32 @@
       "permanent": false
     },
     {
-      "source": "/o-nama/:path*",
+      "source": "/o-nama",
       "destination": "/#nit",
       "permanent": true
     },
     {
-      "source": "/kontakt/:path*",
+      "source": "/o-nama/",
+      "destination": "/#nit",
+      "permanent": true
+    },
+    {
+      "source": "/o-nama/:path+",
+      "destination": "/#nit",
+      "permanent": true
+    },
+    {
+      "source": "/kontakt",
+      "destination": "/#kontakt",
+      "permanent": true
+    },
+    {
+      "source": "/kontakt/",
+      "destination": "/#kontakt",
+      "permanent": true
+    },
+    {
+      "source": "/kontakt/:path+",
       "destination": "/#kontakt",
       "permanent": true
     },
@@ -35,6 +55,48 @@
       "source": "/en",
       "destination": "/en/",
       "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(img|qul|logo)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(css|js)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
     }
   ]
 }

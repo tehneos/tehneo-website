@@ -12,21 +12,46 @@
     nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
   }
 
-  // Reveal on scroll
+  // Reveal on scroll. Content is hidden only once the observer is running
+  // (class reveal-ready); without JS or IntersectionObserver it stays visible.
   const items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const siblings = [...e.target.parentElement.children];
-        e.target.style.transitionDelay = `${siblings.indexOf(e.target) * 70}ms`;
-        e.target.classList.add('is-in');
-        io.unobserve(e.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    items.forEach((el) => io.observe(el));
+  const showAll = () => items.forEach((el) => el.classList.add('is-in'));
+  if ('IntersectionObserver' in window && items.length) {
+    try {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const siblings = [...e.target.parentElement.children];
+          e.target.style.transitionDelay = `${siblings.indexOf(e.target) * 70}ms`;
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      items.forEach((el) => io.observe(el));
+      root.classList.add('reveal-ready');
+      // Safety net in case the observer never reports: anything in view that
+      // is still hidden is shown after load and while scrolling.
+      let pending = false;
+      const check = () => {
+        pending = false;
+        let left = 0;
+        items.forEach((el) => {
+          if (el.classList.contains('is-in')) return;
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('is-in');
+          else left += 1;
+        });
+        if (!left) window.removeEventListener('scroll', onScroll);
+      };
+      const onScroll = () => { if (!pending) { pending = true; setTimeout(check, 400); } };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('load', () => setTimeout(check, 1500));
+    } catch (_) {
+      root.classList.remove('reveal-ready');
+      showAll();
+    }
   } else {
-    items.forEach((el) => el.classList.add('is-in'));
+    showAll();
   }
 
   // Copy e-mail address
