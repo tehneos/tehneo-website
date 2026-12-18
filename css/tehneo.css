@@ -363,3 +363,79 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
 .btn--soon { border: 1px solid var(--line-dark); color: var(--steel); cursor: default; }
 .btn--soon:hover { transform: none; }
 .brand .node { background: var(--lime); }
+
+/* ---------- Final copy (Dec 2026) ---------- */
+/* Hero: brand word big, message is the real h1 */
+.hero { padding-bottom: clamp(72px, 10vw, 128px); }
+.hero__brand { font-weight: 800; font-size: clamp(64px, 11vw, 148px); line-height: .9; letter-spacing: -.045em; }
+.hero h1.hero__msg { margin-top: 28px; max-width: 22ch; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.2; letter-spacing: -.02em; color: #e4e6e2; }
+.hero__actions .btn span { font-family: var(--display); }
+
+/* Area CTAs */
+.area { display: flex; flex-direction: column; }
+.area ul { margin-bottom: auto; }
+.area .service { align-self: flex-start; }
+.service--plain { padding: 13px 18px; gap: 10px; }
+.service--plain span:last-child { color: var(--olive); }
+.service--plain:hover { border-color: var(--olive); }
+
+/* QUL */
+.brand__copy .brand__tag { margin: 12px 0 0; font-weight: 700; color: var(--paper); font-size: 18px; }
+.brand__copy p { margin: 14px 0 0; }
+.brand__copy .brand__note { display: flex; align-items: center; gap: 10px; margin: 20px 0 28px; font: 500 13px/1.4 var(--mono); letter-spacing: .02em; color: var(--steel); }
+
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 62ch) 1fr; gap: 32px 64px; align-items: end; }
+.about__body p { color: #c9ccc8; font-size: 18px; }
+.about__body p + p { margin-top: 18px; }
+.about__body p:first-child { color: var(--paper); font-size: clamp(20px, 1.8vw, 23px); font-weight: 600; line-height: 1.45; }
+.about__place { display: flex; align-items: center; gap: 10px; justify-self: end; }
+
+/* Values: four, numbered, with descriptions */
+.values__grid--4 { grid-template-columns: 1fr 1fr; }
+.values__grid--4 .value { padding: 32px 40px 40px 0; border-left: 0; }
+.values__grid--4 .value:nth-child(2n) { padding-left: 40px; padding-right: 0; border-left: 1px solid var(--line-light); }
+.values__grid--4 .value h3 { font-size: clamp(22px, 2.2vw, 28px); }
+.values__grid--4 .value h3::before { display: none; }
+.values__grid--4 .value p { padding-left: 0; max-width: 46ch; }
+.values__grid--4 .value__no { margin-bottom: 16px; color: var(--olive) !important; }
+
+/* Contact */
+.contact h2 { max-width: none; }
+.mailrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 40px; }
+.mailrow .contact__mail { margin: 0; font-size: clamp(30px, 4vw, 52px); }
+.copy {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  background: none; border: 1px solid var(--line-dark); border-radius: 999px; padding: 10px 16px;
+  color: var(--steel); font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  transition: color .2s, border-color .2s;
+}
+.copy:hover, .copy.is-done { color: var(--lime); border-color: var(--lime); }
+.copy span:first-child { font-size: 16px; }
+
+/* Footer columns */
+.legal__id { max-width: 300px; }
+.legal__id .label { margin: 0 0 10px; }
+.legal__slogan { color: var(--paper); font-weight: 700; margin-top: 10px !important; }
+.legal__cols { display: grid; grid-template-columns: repeat(3, minmax(150px, auto)); gap: 32px 56px; }
+.legal__cols li + li { margin-top: 8px; }
+.legal__cols a { color: #c9ccc8; }
+.legal__body { padding-bottom: 20px; max-width: 80ch; }
+.legal__body p { padding: 0 !important; line-height: 1.7; }
+.legal__body p + p { margin-top: 10px; }
+.legal__table div { display: grid; grid-template-columns: 200px 1fr; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line-dark); }
+.legal__table div:first-child { border-top: 0; }
+.legal__table dt { color: var(--steel); }
+.legal__table dd { color: var(--paper); }
+
+@media (max-width: 960px) {
+  .about { grid-template-columns: 1fr; }
+  .about__place { justify-self: start; }
+  .legal__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .values__grid--4 { grid-template-columns: 1fr; }
+  .values__grid--4 .value, .values__grid--4 .value:nth-child(2n) { padding: 28px 0 32px; border-left: 0; }
+  .legal__cols { grid-template-columns: 1fr; }
+  .legal__table div { grid-template-columns: 1fr; gap: 2px; }
+}

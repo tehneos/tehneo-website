@@ -29,6 +29,22 @@
     items.forEach((el) => el.classList.add('is-in'));
   }
 
+  // Copy e-mail address
+  document.querySelectorAll('.copy[data-copy]').forEach((btn) => {
+    if (!navigator.clipboard) return;
+    btn.hidden = false;
+    const text = btn.querySelector('.copy__text');
+    const label = text.textContent;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        text.textContent = btn.dataset.done;
+        btn.classList.add('is-done');
+        setTimeout(() => { text.textContent = label; btn.classList.remove('is-done'); }, 2200);
+      } catch (_) { /* clipboard refused: the mailto link still works */ }
+    });
+  });
+
   // Year
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
