@@ -45,6 +45,19 @@
     });
   });
 
+  // Insights: category filter (the list works without it)
+  document.querySelectorAll('.filter').forEach((bar) => {
+    const cards = document.querySelectorAll('.cards .card');
+    bar.hidden = false;
+    bar.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('button[data-filter]');
+      if (!btn) return;
+      const cat = btn.dataset.filter;
+      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      cards.forEach((c) => { c.hidden = !!cat && c.dataset.category !== cat; });
+    });
+  });
+
   // Year
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();

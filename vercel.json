@@ -210,6 +210,11 @@
       "source": "/en",
       "destination": "/en/",
       "permanent": true
+    },
+    {
+      "source": "/insights",
+      "destination": "/insights/",
+      "permanent": true
     }
   ]
 }

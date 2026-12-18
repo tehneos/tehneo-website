@@ -48,7 +48,7 @@ def page(slug, title, desc, label, h1, body):
 <footer class="legal dark">
   <div class="wrap legal__bar">
     <span class="label">© <span data-year>2026</span> Tehneo d.o.o.</span>
-    <nav class="legal__links" aria-label="Pravne poveznice"><a href="/#nit">O nama</a><a href="/#kontakt">Kontakt</a><a href="/pravni-podaci/"{' aria-current="page"' if slug == 'pravni-podaci' else ''}>Pravni podaci</a><a href="/privatnost/"{' aria-current="page"' if slug == 'privatnost' else ''}>Politika privatnosti</a><a href="/privatnost/#kolacici">Kolačići</a></nav>
+    <nav class="legal__links" aria-label="Pravne poveznice"><a href="/#nit">O nama</a><a href="/insights/">Insights</a><a href="/#kontakt">Kontakt</a><a href="/pravni-podaci/"{' aria-current="page"' if slug == 'pravni-podaci' else ''}>Pravni podaci</a><a href="/privatnost/"{' aria-current="page"' if slug == 'privatnost' else ''}>Politika privatnosti</a><a href="/privatnost/#kolacici">Kolačići</a></nav>
     <span class="lang label"><a href="/" lang="hr" hreflang="hr">HR</a> / <a href="/en/" lang="en" hreflang="en">EN</a></span>
   </div>
 </footer>

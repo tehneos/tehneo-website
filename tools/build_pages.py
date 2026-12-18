@@ -90,7 +90,7 @@ L = {
          ("E-pošta", "info@tehneo.hr")],
   rights="Tehneo d.o.o. Sva prava pridržana.",
   legal_nav="Pravne poveznice",
-  legal_links=[("#nit","O nama"),("#kontakt","Kontakt"),("/pravni-podaci/","Pravni podaci"),("/privatnost/","Politika privatnosti"),("/privatnost/#kolacici","Kolačići")],
+  legal_links=[("#nit","O nama"),("/insights/","Insights"),("#kontakt","Kontakt"),("/pravni-podaci/","Pravni podaci"),("/privatnost/","Politika privatnosti"),("/privatnost/#kolacici","Kolačići")],
  ),
  "en": dict(
   lang="en", path="/en/", other="/", locale="en_GB",
@@ -170,7 +170,7 @@ L = {
          ("Email", "info@tehneo.hr")],
   rights="Tehneo d.o.o. All rights reserved.",
   legal_nav="Legal links",
-  legal_links=[("#nit","About us"),("#kontakt","Contact"),("/pravni-podaci/","Company information (HR)"),("/privatnost/","Privacy policy (HR)"),("/privatnost/#kolacici","Cookies (HR)")],
+  legal_links=[("#nit","About us"),("/insights/","Insights (HR)"),("#kontakt","Contact"),("/pravni-podaci/","Company information (HR)"),("/privatnost/","Privacy policy (HR)"),("/privatnost/#kolacici","Cookies (HR)")],
  ),
 }
 
@@ -300,6 +300,7 @@ def page(t):
       <a href="#podrucja">{e(nav[0])}</a>
       <a href="#brendovi">{e(nav[1])}</a>
       <a href="#nit">{e(nav[2])}</a>
+      <a href="/insights/"{' hreflang="hr"' if not hr else ''}>Insights</a>
       <a href="#kontakt" class="top__cta">{e(nav[3])}</a>
       {lang_sw}
     </nav>
