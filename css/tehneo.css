@@ -439,3 +439,27 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
   .legal__cols { grid-template-columns: 1fr; }
   .legal__table div { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* ---------- QUL section in QUL's own branding ---------- */
+:root { --qul-violet-deep: #6D28D9; --qul-violet: #8B5CF6; }
+.brand--qul {
+  grid-template-columns: minmax(0, .9fr) 1.1fr; gap: 0; padding: 0; overflow: hidden; align-items: stretch;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(139, 92, 246, .16), transparent 60%), var(--charcoal);
+  border: 1px solid rgba(139, 92, 246, .22);
+}
+.brand__media { margin: 0; min-height: 100%; background: #0e1013; }
+.brand__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+.brand--qul .brand__copy { padding: clamp(32px, 5vw, 64px); align-self: center; }
+.brand--qul .brand__label { margin-bottom: 20px; }
+.brand__logo { width: 150px; height: auto; margin: 0 0 24px -14px; }
+.brand--qul .node { background: var(--qul-violet); }
+.btn--qul { background: var(--qul-violet-deep); color: #fff; }
+.btn--qul:hover { background: #7c3aed; }
+.area__brand { color: var(--qul-violet-deep); background: rgba(109, 40, 217, .1); }
+.service--qul span:last-child { color: var(--qul-violet-deep); }
+.service--qul:hover { border-color: var(--qul-violet-deep); }
+@media (max-width: 960px) {
+  .brand--qul { grid-template-columns: 1fr; }
+  .brand__media { aspect-ratio: 1 / 1; }
+  .brand__media img { object-position: center 72%; }
+}
