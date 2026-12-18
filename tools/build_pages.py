@@ -14,20 +14,29 @@ def mail(subject):
 L = {
  "hr": dict(
   lang="hr", path="/", other="/en/", locale="hr_HR",
-  title="TEHNEO — Hardver, softver i infrastruktura",
+  title="TEHNEO — Tehnologija pod vašom kontrolom",
   desc="TEHNEO je neovisna hrvatska tehnološka tvrtka iz Osijeka koja razvija vlastite proizvode, računalne sustave, privatne servere i softverska rješenja.",
   og_title="TEHNEO — Technology & Engineering",
-  og_desc="Hardver, softver i infrastruktura pod vašom kontrolom. Upoznajte TEHNEO, neovisnu tehnološku tvrtku iz Hrvatske.",
+  og_desc="Tehnologija pod vašom kontrolom. Upoznajte TEHNEO, neovisnu tehnološku tvrtku iz Hrvatske.",
   slogan="Tehnologija sa svrhom.",
   skip="Preskoči na sadržaj", home="TEHNEO — naslovnica", menu="Izbornik",
   nav_main="Glavna navigacija", nav_foot="Navigacija u podnožju",
-  nav=["Područja poslovanja", "O nama", "Vrijednosti", "Kontakt"],
-  hero_msg="Hardver, softver i infrastruktura pod vašom kontrolom.",
-  hero_eyebrow="Za tvrtke · Osijek, Hrvatska",
-  hero_lead="Projektiramo, sastavljamo i održavamo računalne sustave, poslužitelje i softver za tvrtke koje žele pouzdanu tehnologiju bez ovisnosti o vanjskim servisima.",
-  hero_btn=["Pošaljite upit ↗", "Područja poslovanja ↘"], hero_subject="Upit",
-  outcomes=["Oprema koja radi kad vam treba.", "Vaši podaci ostaju kod vas.", "Procesi koji rade sami."],
-  areas_idx="01 — Područja poslovanja", areas_h="Područja poslovanja",
+  nav=["Područja poslovanja", "Projekti", "O nama", "Kontakt"],
+  hero_msg="Tehnologija pod vašom kontrolom.",
+  hero_eyebrow="TEHNEO · Technology & Engineering",
+  hero_lead="Neovisna hrvatska tehnološka tvrtka koja razvija računalne sustave, privatnu infrastrukturu i digitalna rješenja za pouzdanije i održivije poslovanje.",
+  hero_btn=["Razgovarajmo o suradnji ↗", "Istražite naša područja ↘"], hero_subject="Poslovna suradnja",
+  outcomes=["Pouzdani računalni sustavi koje je moguće testirati, održavati i unapređivati.",
+            "Vlastiti podaci i aplikacije bez nepotrebne ovisnosti o vanjskim cloud servisima.",
+            "Softver i automatizacija koji povezuju tehnologiju s konkretnim poslovnim potrebama."],
+  projects_label="Projekti i razvoj", projects_h="Od ideje do funkcionalnog sustava.",
+  projects_lead="Prototipovi i vlastiti razvojni projekti na kojima gradimo i provjeravamo svoje znanje.",
+  photo_soon="Fotografija · uskoro",
+  projects=[("QUL Home Server", "Prototip", "Prototip kućnog poslužitelja za pohranu, sigurnosne kopije i lokalnu umjetnu inteligenciju, razvijen za brend QUL."),
+            ("Dijagnostika hardvera", "Radionica", "Vlastita radna stanica za dijagnostiku elektronike i testiranje računalnih komponenti prije ugradnje."),
+            ("Nadzor sunčane elektrane", "Vlastiti sustav", "Vlastiti sustav za praćenje proizvodnje i automatizaciju sunčane elektrane.")],
+  values_label="Na čemu gradimo",
+  areas_idx="Područja poslovanja", areas_h="Područja poslovanja",
   areas_lead="Razvijamo vlastite proizvode, brendove i inženjerska rješenja koja objedinjuju računalstvo, elektroniku, privatnu infrastrukturu i digitalne tehnologije.",
   areas=[
    ("Računalstvo i elektronika",
@@ -50,7 +59,7 @@ L = {
   qul_p=["QUL je naš tehnološki brend posvećen razvoju privatne računalne infrastrukture.",
          "Razvijamo uređaje i aplikacije za pohranu podataka, sigurnosne kopije, privatni oblak i lokalnu umjetnu inteligenciju. Cilj nam je omogućiti korisnicima veću kontrolu nad vlastitim digitalnim okruženjem i smanjiti ovisnost o vanjskim cloud servisima."],
   qul_alt="QUL kućni poslužitelj, konceptualni prikaz", qul_note="Prva generacija QUL uređaja trenutačno je u razvoju.", qul_btn="Istražite QUL",
-  about_idx="02 — O tvrtki TEHNEO", about_h="Od komponente do sustava.",
+  about_idx="O tvrtki TEHNEO", about_h="Od komponente do sustava.",
   about_p=["TEHNEO je neovisna hrvatska tehnološka tvrtka iz Osijeka koja razvija vlastite proizvode, brendove i inženjerska rješenja.",
            "Naše znanje obuhvaća elektroniku, računalni hardver, infrastrukturu i razvoj softvera. Sami odabiremo komponente, projektiramo sustave, pišemo softver i provjeravamo kako svi dijelovi rade zajedno.",
            "Takav pristup omogućuje nam da tehnologiju koju razvijamo razumijemo, održavamo i kontinuirano unapređujemo.",
@@ -61,10 +70,10 @@ L = {
           ("Inženjerska preciznost", "Tehničke odluke temeljimo na mjerenjima, testiranju i provjerljivim rezultatima. Jednaku pažnju posvećujemo pojedinačnoj komponenti i cjelovitom sustavu."),
           ("Kontrola nad podacima", "Vjerujemo da korisnici trebaju imati mogućnost odlučivati gdje se njihovi podaci pohranjuju, kako se obrađuju i tko im može pristupiti."),
           ("Dugoročna održivost", "Projektiramo sustave koje je moguće održavati, popravljati i nadograđivati. Razmišljamo o njihovoj uporabnoj vrijednosti tijekom cijelog životnog ciklusa.")],
-  contact_idx="04 — Kontakt", contact_h="Razgovarajmo o tehnologiji.",
+  contact_idx="Kontakt", contact_h="Razgovarajmo o tehnologiji.",
   contact_lead="Otvoreni smo za poslovne suradnje, razvoj novih proizvoda, distribuciju i zajedničke tehnološke projekte.",
   copy="Kopiraj adresu e-pošte", copied="Adresa je kopirana",
-  topics_hint="Ili odaberite temu:", contact_btn="Pošaljite upit",
+  topics_hint="Ili odaberite temu:", contact_btn="Razgovarajmo o suradnji",
   topics=["Poslovna partnerstva", "Tehnološki projekti", "Distribucija i dobavljači", "Infrastrukturna rješenja", "Opći upiti"],
   foot_line="Neovisna tehnološka tvrtka iz Hrvatske.",
   cols=["Poslovanje", "Tvrtka", "Kontakt"],
@@ -87,20 +96,29 @@ L = {
  ),
  "en": dict(
   lang="en", path="/en/", other="/", locale="en_GB",
-  title="TEHNEO — Hardware, software and infrastructure",
+  title="TEHNEO — Technology under your control",
   desc="TEHNEO is an independent Croatian technology company from Osijek that develops its own products, computer systems, private servers and software solutions.",
   og_title="TEHNEO — Technology & Engineering",
-  og_desc="Hardware, software and infrastructure under your control. Meet TEHNEO, an independent technology company from Croatia.",
+  og_desc="Technology under your control. Meet TEHNEO, an independent technology company from Croatia.",
   slogan="Technology with purpose.",
   skip="Skip to content", home="TEHNEO — home", menu="Menu",
   nav_main="Main navigation", nav_foot="Footer navigation",
-  nav=["Business areas", "About us", "Values", "Contact"],
-  hero_msg="Hardware, software and infrastructure under your control.",
-  hero_eyebrow="For businesses · Osijek, Croatia",
-  hero_lead="We design, build and maintain computer systems, servers and software for companies that want reliable technology without depending on outside services.",
-  hero_btn=["Send an enquiry ↗", "Business areas ↘"], hero_subject="Enquiry",
-  outcomes=["Equipment that works when you need it.", "Your data stays with you.", "Processes that run themselves."],
-  areas_idx="01 — Business areas", areas_h="Business areas",
+  nav=["Business areas", "Projects", "About us", "Contact"],
+  hero_msg="Technology under your control.",
+  hero_eyebrow="TEHNEO · Technology & Engineering",
+  hero_lead="An independent Croatian technology company developing computer systems, private infrastructure and digital solutions for more reliable and sustainable business.",
+  hero_btn=["Let’s work together ↗", "Explore our areas ↘"], hero_subject="Business partnership",
+  outcomes=["Reliable computer systems that can be tested, maintained and upgraded.",
+            "Your own data and applications, without needless dependence on external cloud services.",
+            "Software and automation that connect technology with real business needs."],
+  projects_label="Projects and development", projects_h="From idea to working system.",
+  projects_lead="Prototypes and in-house development projects where we build and test our expertise.",
+  photo_soon="Photo · coming soon",
+  projects=[("QUL Home Server", "Prototype", "A prototype home server for storage, backup and local artificial intelligence, developed for the QUL brand."),
+            ("Hardware diagnostics", "Workshop", "Our own workstation for diagnosing electronics and testing computer components before they are installed."),
+            ("Solar plant monitoring", "In-house system", "Our own system for monitoring production and automating a solar power plant.")],
+  values_label="What we build on",
+  areas_idx="Business areas", areas_h="Business areas",
   areas_lead="We develop our own products, brands and engineering solutions that bring together computing, electronics, private infrastructure and digital technologies.",
   areas=[
    ("Computing and electronics",
@@ -123,7 +141,7 @@ L = {
   qul_p=["QUL is our technology brand dedicated to developing private computing infrastructure.",
          "We develop devices and applications for data storage, backup, private cloud and local artificial intelligence. Our goal is to give users more control over their own digital environment and to reduce their dependence on external cloud services."],
   qul_alt="QUL home server, concept render", qul_note="The first generation of QUL devices is currently in development.", qul_btn="Explore QUL",
-  about_idx="02 — About TEHNEO", about_h="From component to system.",
+  about_idx="About TEHNEO", about_h="From component to system.",
   about_p=["TEHNEO is an independent Croatian technology company from Osijek that develops its own products, brands and engineering solutions.",
            "Our expertise spans electronics, computer hardware, infrastructure and software development. We select the components, design the systems, write the software and verify how all the parts work together.",
            "This approach lets us understand, maintain and continuously improve the technology we develop.",
@@ -134,10 +152,10 @@ L = {
           ("Engineering precision", "We base technical decisions on measurements, testing and verifiable results. We give the same attention to a single component as to the complete system."),
           ("Control over data", "We believe users should be able to decide where their data is stored, how it is processed and who can access it."),
           ("Long-term sustainability", "We design systems that can be maintained, repaired and upgraded, and we consider their practical value across their entire life cycle.")],
-  contact_idx="04 — Contact", contact_h="Let’s talk technology.",
+  contact_idx="Contact", contact_h="Let’s talk technology.",
   contact_lead="We are open to business partnerships, new product development, distribution and joint technology projects.",
   copy="Copy email address", copied="Address copied",
-  topics_hint="Or choose a topic:", contact_btn="Send an enquiry",
+  topics_hint="Or choose a topic:", contact_btn="Let’s work together",
   topics=["Business partnerships", "Technology projects", "Distribution and suppliers", "Infrastructure solutions", "General enquiries"],
   foot_line="An independent technology company from Croatia.",
   cols=["Business", "Company", "Contact"],
@@ -205,16 +223,20 @@ def page(t):
                    f'<span>{e(t["cta_project"][0])}</span><span aria-hidden="true">↗</span></a>')
         areas.append(f"""        <article class="area reveal">
           <div class="area__photo"><img src="/assets/img/{photos[i]}.webp" alt="" width="618" height="618" loading="lazy" decoding="async"></div>
-          <p class="label area__no">{no}{brand}</p>
+          {('<p class="label area__no">' + brand.strip() + '</p>') if brand else ''}
           <h3>{e(h)}</h3>
-          <p class="area__outcome">{e(outcome)}</p>
-          <p class="area__lead">{e(lead)}</p>
-          <ul>
-{lis}
-          </ul>
+          <p class="area__lead area__value">{e(outcome)}</p>
           {cta}
         </article>""")
 
+    values_list = "".join(f"<li>{e(h)}</li>" for h, _ in t["values"])
+    projects = "\n".join(
+        f'''        <article class="project reveal">
+          <div class="project__photo"><span class="todo">{e(t["photo_soon"])}</span></div>
+          <p class="label project__tag">{e(tag)}</p>
+          <h3>{e(h)}</h3>
+          <p>{e(d)}</p>
+        </article>''' for h, tag, d in t["projects"])
     values = "\n".join(
         f'        <div class="value reveal"><p class="label value__no">0{i+1}</p><h3>{e(h)}</h3><p>{e(p)}</p></div>'
         for i, (h, p) in enumerate(t["values"]))
@@ -280,8 +302,8 @@ def page(t):
     <button class="top__toggle" aria-expanded="false" aria-controls="nav" aria-label="{e(t['menu'])}"><i></i><i></i></button>
     <nav class="top__nav" id="nav" aria-label="{e(t['nav_main'])}">
       <a href="#podrucja">{e(nav[0])}</a>
-      <a href="#nit">{e(nav[1])}</a>
-      <a href="#vrijednosti">{e(nav[2])}</a>
+      <a href="#projekti">{e(nav[1])}</a>
+      <a href="#nit">{e(nav[2])}</a>
       <a href="#kontakt" class="top__cta">{e(nav[3])}</a>
       {lang_sw}
     </nav>
@@ -336,6 +358,26 @@ def page(t):
 {chr(10).join(areas)}
       </div>
 
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="projects dark" id="projekti">
+    <div class="wrap">
+      <header class="head">
+        <p class="label head__idx">{e(t['projects_label'])}</p>
+        <h2>{e(t['projects_h'])}</h2>
+        <p class="head__lead">{e(t['projects_lead'])}</p>
+      </header>
+      <div class="projects__grid">
+{projects}
+      </div>
+    </div>
+  </section>
+
+  <!-- QUL -->
+  <section class="brands paper" id="brendovi-sekcija">
+    <div class="wrap">
       <aside class="brand brand--qul reveal" id="brendovi" aria-labelledby="qul-title">
         <figure class="brand__media"><img src="/assets/qul/qul-night.webp" alt="{e(t['qul_alt'])}" width="800" height="1080" loading="lazy" decoding="async"></figure>
         <div class="brand__copy">
@@ -362,26 +404,17 @@ def page(t):
         <div class="about__body">
 {about}
         </div>
-        <p class="label about__place"><span class="node"></span>{e(t['place'])}</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Values -->
-  <section class="values paper" id="vrijednosti">
-    <div class="wrap">
-      <header class="head">
-        <p class="label head__idx">{e(t['values_idx'])}</p>
-        <h2>{e(t['values_h'])}</h2>
-      </header>
-      <div class="values__grid values__grid--4">
-{values}
+        <div class="about__side">
+          <p class="label">{e(t['values_label'])}</p>
+          <ul class="about__values">{values_list}</ul>
+          <p class="label about__place"><span class="node"></span>{e(t['place'])}</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Contact -->
-  <section class="contact dark" id="kontakt">
+  <section class="contact paper" id="kontakt">
     <div class="wrap contact__grid">
       <div>
         <p class="label head__idx">{e(t['contact_idx'])}</p>

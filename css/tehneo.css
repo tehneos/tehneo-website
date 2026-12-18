@@ -479,3 +479,43 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
 .topics--chips a:hover { padding-left: 16px; border-color: var(--lime); }
 .legal__cols { grid-template-columns: repeat(2, minmax(150px, auto)); }
 @media (max-width: 560px) { .legal__cols { grid-template-columns: 1fr; } }
+
+/* ---------- Corporate hub: value cards, projects, QUL section, about values ---------- */
+.area__value { font-size: 18px; line-height: 1.5; color: var(--ink); margin: 12px 0 28px; }
+.area .area__no { margin-bottom: 20px; }
+
+.projects__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.project__photo {
+  position: relative; aspect-ratio: 4 / 3; border-radius: 12px; margin-bottom: 24px;
+  display: grid; place-items: center; overflow: hidden;
+  background: url('/assets/board-lines.svg') center / 160% no-repeat, var(--charcoal-2);
+  border: 1px dashed var(--line-dark);
+}
+.project__tag { color: var(--lime) !important; margin-bottom: 10px; }
+.project h3 { font-size: 24px; }
+.project p:not(.label) { margin-top: 10px; color: #c9ccc8; }
+
+.brands { padding-top: clamp(56px, 7vw, 96px) !important; padding-bottom: clamp(56px, 7vw, 96px) !important; }
+.brands .brand { margin-top: 0; }
+
+.about__side { display: grid; gap: 14px; justify-self: end; align-self: end; }
+.about__values { display: grid; gap: 8px; margin-bottom: 18px; }
+.about__values li { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+.about__values li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); flex: none; }
+.about__place { justify-self: start; }
+
+/* Contact on paper */
+.contact.paper h2 { color: var(--ink); }
+.contact.paper .mailrow .contact__mail { color: var(--ink); }
+.contact.paper .mailrow .contact__mail:hover { color: var(--olive); }
+.contact.paper .copy { border-color: var(--line-light); color: #5f6664; }
+.contact.paper .copy:hover, .contact.paper .copy.is-done { color: var(--olive); border-color: var(--olive); }
+.contact.paper .topics--chips a { border-color: var(--line-light); color: var(--ink); }
+.contact.paper .topics--chips a span { color: var(--olive); }
+.contact.paper .topics--chips a:hover { border-color: var(--olive); color: var(--olive); }
+.contact.paper::after { display: none; }
+
+@media (max-width: 960px) {
+  .projects__grid { grid-template-columns: 1fr; }
+  .about__side { justify-self: start; }
+}
