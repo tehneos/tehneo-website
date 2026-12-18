@@ -1,0 +1,434 @@
+"""Generate index.html (HR) and en/index.html (EN) from one template.
+Usage (from the repo root): python3 -I tools/build_pages.py .
+"""
+import json, sys
+from html import escape
+from urllib.parse import quote
+
+ROOT = sys.argv[1]
+QUL = "https://qul.hr/"
+
+def mail(subject):
+    return "mailto:info@tehneo.hr?subject=" + quote(subject)
+
+L = {
+ "hr": dict(
+  lang="hr", path="/", other="/en/", locale="hr_HR",
+  title="TEHNEO — Hardver, softver i infrastruktura",
+  desc="TEHNEO je neovisna hrvatska tehnološka tvrtka iz Osijeka koja razvija vlastite proizvode, računalne sustave, privatne servere i softverska rješenja.",
+  og_title="TEHNEO — Technology & Engineering",
+  og_desc="Hardver, softver i infrastruktura pod vašom kontrolom. Upoznajte TEHNEO, neovisnu tehnološku tvrtku iz Hrvatske.",
+  slogan="Tehnologija sa svrhom.",
+  skip="Preskoči na sadržaj", home="TEHNEO — naslovnica", menu="Izbornik",
+  nav_main="Glavna navigacija", nav_foot="Navigacija u podnožju",
+  nav=["Područja poslovanja", "O nama", "Vrijednosti", "Kontakt"],
+  hero_msg="Hardver, softver i infrastruktura pod vašom kontrolom.",
+  hero_eyebrow="Za tvrtke · Osijek, Hrvatska",
+  hero_lead="Projektiramo, sastavljamo i održavamo računalne sustave, poslužitelje i softver za tvrtke koje žele pouzdanu tehnologiju bez ovisnosti o vanjskim servisima.",
+  hero_btn=["Pošaljite upit ↗", "Područja poslovanja ↘"], hero_subject="Upit",
+  outcomes=["Oprema koja radi kad vam treba.", "Vaši podaci ostaju kod vas.", "Procesi koji rade sami."],
+  areas_idx="01 — Područja poslovanja", areas_h="Područja poslovanja",
+  areas_lead="Razvijamo vlastite proizvode, brendove i inženjerska rješenja koja objedinjuju računalstvo, elektroniku, privatnu infrastrukturu i digitalne tehnologije.",
+  areas=[
+   ("Računalstvo i elektronika",
+    "Projektiramo i sastavljamo računalne sustave, dijagnosticiramo kvarove i popravljamo elektroniku na razini komponenti. Naše iskustvo s hardverom omogućuje nam razumijevanje uređaja tijekom cijelog njihova životnog ciklusa.",
+    ["Dijagnostika i popravak računala i elektronike",
+     "Projektiranje i sastavljanje specijaliziranih računala", "Radne stanice i računalni sustavi po mjeri",
+     "Obnova opreme i distribucija komponenti"]),
+   ("Privatna infrastruktura",
+    "Kroz vlastiti brend QUL razvijamo rješenja koja kućanstvima i tvrtkama omogućuju upravljanje vlastitim podacima, aplikacijama i računalnim resursima.",
+    ["Privatni računalni oblaci", "Kućni i poslovni poslužitelji", "Sustavi za pohranu i sigurnosne kopije podataka",
+     "Lokalna AI infrastruktura"]),
+   ("Digitalne tehnologije",
+    "Razvijamo softver, podatkovne platforme i aplikacijska sučelja koja povezuju uređaje, podatke i poslovne sustave.",
+    ["Razvoj softvera i integracija sustava", "Automatizacija poslovnih i tehničkih procesa",
+     "Podatkovne platforme i analitika", "Umjetna inteligencija"]),
+  ],
+  service=("Servis računala i elektronike", "Upit za servis"),
+  cta_qul="Upoznajte QUL", cta_project=("Razgovarajmo o projektu", "Tehnološki projekti"),
+  brands_label="Naši brendovi", qul_tag="Vaši podaci. Vaša infrastruktura. Vaša pravila.",
+  qul_p=["QUL je naš tehnološki brend posvećen razvoju privatne računalne infrastrukture.",
+         "Razvijamo uređaje i aplikacije za pohranu podataka, sigurnosne kopije, privatni oblak i lokalnu umjetnu inteligenciju. Cilj nam je omogućiti korisnicima veću kontrolu nad vlastitim digitalnim okruženjem i smanjiti ovisnost o vanjskim cloud servisima."],
+  qul_alt="QUL kućni poslužitelj, konceptualni prikaz", qul_note="Prva generacija QUL uređaja trenutačno je u razvoju.", qul_btn="Istražite QUL",
+  about_idx="02 — O tvrtki TEHNEO", about_h="Od komponente do sustava.",
+  about_p=["TEHNEO je neovisna hrvatska tehnološka tvrtka iz Osijeka koja razvija vlastite proizvode, brendove i inženjerska rješenja.",
+           "Naše znanje obuhvaća elektroniku, računalni hardver, infrastrukturu i razvoj softvera. Sami odabiremo komponente, projektiramo sustave, pišemo softver i provjeravamo kako svi dijelovi rade zajedno.",
+           "Takav pristup omogućuje nam da tehnologiju koju razvijamo razumijemo, održavamo i kontinuirano unapređujemo.",
+           "Naša je ambicija izgraditi međunarodno prepoznatljivu tehnološku tvrtku koja iz Hrvatske razvija proizvode za globalno tržište."],
+  place="Osijek, Hrvatska",
+  values_idx="03 — Temeljne vrijednosti", values_h="Na čemu gradimo.",
+  values=[("Tehnološka neovisnost", "Razvijamo vlastita znanja, proizvode i kompetencije kako bismo zadržali slobodu izbora tehnologija i smjera razvoja."),
+          ("Inženjerska preciznost", "Tehničke odluke temeljimo na mjerenjima, testiranju i provjerljivim rezultatima. Jednaku pažnju posvećujemo pojedinačnoj komponenti i cjelovitom sustavu."),
+          ("Kontrola nad podacima", "Vjerujemo da korisnici trebaju imati mogućnost odlučivati gdje se njihovi podaci pohranjuju, kako se obrađuju i tko im može pristupiti."),
+          ("Dugoročna održivost", "Projektiramo sustave koje je moguće održavati, popravljati i nadograđivati. Razmišljamo o njihovoj uporabnoj vrijednosti tijekom cijelog životnog ciklusa.")],
+  contact_idx="04 — Kontakt", contact_h="Razgovarajmo o tehnologiji.",
+  contact_lead="Otvoreni smo za poslovne suradnje, razvoj novih proizvoda, distribuciju i zajedničke tehnološke projekte.",
+  copy="Kopiraj adresu e-pošte", copied="Adresa je kopirana",
+  topics_hint="Ili odaberite temu:", contact_btn="Pošaljite upit",
+  topics=["Poslovna partnerstva", "Tehnološki projekti", "Distribucija i dobavljači", "Infrastrukturna rješenja", "Opći upiti"],
+  foot_line="Neovisna tehnološka tvrtka iz Hrvatske.",
+  cols=["Poslovanje", "Tvrtka", "Kontakt"],
+  col_company=["O nama", "Temeljne vrijednosti", "Naši brendovi", "Kontakt"],
+  privacy_h="Pravila privatnosti",
+  privacy=["Ova stranica ne koristi analitičke ni oglasne kolačiće.",
+           "Poveznice za kontakt otvaraju aplikaciju za e-poštu. Ako nam pošaljete upit, Tehneo d.o.o. koristi vašu adresu e-pošte i sadržaj poruke radi obrade upita i odgovora na njega.",
+           "Za pitanja o obradi osobnih podataka te zahtjeve za pristup, ispravak ili brisanje podataka obratite nam se na info@tehneo.hr."],
+  privacy_link="Cijela politika privatnosti ↗",
+  legal_h="Pravne informacije",
+  legal=[("Naziv društva", "Tehneo d.o.o. za proizvodnju i usluge"),
+         ("Registrirano sjedište", "Ulica Ivana Mažuranića 25, 31220 Višnjevac, Hrvatska"),
+         ("OIB", "84386741609"), ("MBS", "030268230"),
+         ("Nadležni sud", "Trgovački sud u Osijeku"),
+         ("Temeljni kapital", "2.654,46 € (uplaćen u cijelosti)"),
+         ("E-pošta", "info@tehneo.hr")],
+  rights="Tehneo d.o.o. Sva prava pridržana.",
+  legal_nav="Pravne poveznice",
+  legal_links=[("#nit","O nama"),("#kontakt","Kontakt"),("/pravni-podaci/","Pravni podaci"),("/privatnost/","Politika privatnosti"),("/privatnost/#kolacici","Kolačići")],
+ ),
+ "en": dict(
+  lang="en", path="/en/", other="/", locale="en_GB",
+  title="TEHNEO — Hardware, software and infrastructure",
+  desc="TEHNEO is an independent Croatian technology company from Osijek that develops its own products, computer systems, private servers and software solutions.",
+  og_title="TEHNEO — Technology & Engineering",
+  og_desc="Hardware, software and infrastructure under your control. Meet TEHNEO, an independent technology company from Croatia.",
+  slogan="Technology with purpose.",
+  skip="Skip to content", home="TEHNEO — home", menu="Menu",
+  nav_main="Main navigation", nav_foot="Footer navigation",
+  nav=["Business areas", "About us", "Values", "Contact"],
+  hero_msg="Hardware, software and infrastructure under your control.",
+  hero_eyebrow="For businesses · Osijek, Croatia",
+  hero_lead="We design, build and maintain computer systems, servers and software for companies that want reliable technology without depending on outside services.",
+  hero_btn=["Send an enquiry ↗", "Business areas ↘"], hero_subject="Enquiry",
+  outcomes=["Equipment that works when you need it.", "Your data stays with you.", "Processes that run themselves."],
+  areas_idx="01 — Business areas", areas_h="Business areas",
+  areas_lead="We develop our own products, brands and engineering solutions that bring together computing, electronics, private infrastructure and digital technologies.",
+  areas=[
+   ("Computing and electronics",
+    "We design and build computer systems, diagnose faults and repair electronics down to component level. Our hardware experience lets us understand devices across their entire life cycle.",
+    ["Diagnostics and repair of computers and electronics",
+     "Design and assembly of specialised computers", "Custom workstations and computer systems",
+     "Equipment refurbishment and component distribution"]),
+   ("Private infrastructure",
+    "Through our own brand QUL, we develop solutions that let households and businesses manage their own data, applications and computing resources.",
+    ["Private computing clouds", "Home and business servers", "Data storage and backup systems",
+     "Local AI infrastructure"]),
+   ("Digital technologies",
+    "We develop software, data platforms and application interfaces that connect devices, data and business systems.",
+    ["Software development and systems integration", "Business and technical process automation",
+     "Data platforms and analytics", "Artificial intelligence"]),
+  ],
+  service=("Computer and electronics service", "Service enquiry"),
+  cta_qul="Meet QUL", cta_project=("Let’s talk about your project", "Technology projects"),
+  brands_label="Our brands", qul_tag="Your data. Your infrastructure. Your rules.",
+  qul_p=["QUL is our technology brand dedicated to developing private computing infrastructure.",
+         "We develop devices and applications for data storage, backup, private cloud and local artificial intelligence. Our goal is to give users more control over their own digital environment and to reduce their dependence on external cloud services."],
+  qul_alt="QUL home server, concept render", qul_note="The first generation of QUL devices is currently in development.", qul_btn="Explore QUL",
+  about_idx="02 — About TEHNEO", about_h="From component to system.",
+  about_p=["TEHNEO is an independent Croatian technology company from Osijek that develops its own products, brands and engineering solutions.",
+           "Our expertise spans electronics, computer hardware, infrastructure and software development. We select the components, design the systems, write the software and verify how all the parts work together.",
+           "This approach lets us understand, maintain and continuously improve the technology we develop.",
+           "Our ambition is to build an internationally recognised technology company that develops products for the global market from Croatia."],
+  place="Osijek, Croatia",
+  values_idx="03 — Core values", values_h="What we build on.",
+  values=[("Technological independence", "We develop our own knowledge, products and capabilities to keep the freedom to choose our technologies and the direction of our development."),
+          ("Engineering precision", "We base technical decisions on measurements, testing and verifiable results. We give the same attention to a single component as to the complete system."),
+          ("Control over data", "We believe users should be able to decide where their data is stored, how it is processed and who can access it."),
+          ("Long-term sustainability", "We design systems that can be maintained, repaired and upgraded, and we consider their practical value across their entire life cycle.")],
+  contact_idx="04 — Contact", contact_h="Let’s talk technology.",
+  contact_lead="We are open to business partnerships, new product development, distribution and joint technology projects.",
+  copy="Copy email address", copied="Address copied",
+  topics_hint="Or choose a topic:", contact_btn="Send an enquiry",
+  topics=["Business partnerships", "Technology projects", "Distribution and suppliers", "Infrastructure solutions", "General enquiries"],
+  foot_line="An independent technology company from Croatia.",
+  cols=["Business", "Company", "Contact"],
+  col_company=["About us", "Core values", "Our brands", "Contact"],
+  privacy_h="Privacy policy",
+  privacy=["This website does not use analytics or advertising cookies.",
+           "Contact links open your email application. If you send us an enquiry, Tehneo d.o.o. uses your email address and the content of your message to process and answer it.",
+           "For questions about the processing of personal data, or requests for access, correction or deletion, contact us at info@tehneo.hr."],
+  privacy_link="Full privacy policy (in Croatian) ↗",
+  legal_h="Legal information",
+  legal=[("Company name", "Tehneo d.o.o. za proizvodnju i usluge"),
+         ("Registered office", "Ulica Ivana Mažuranića 25, 31220 Višnjevac, Croatia"),
+         ("OIB (tax number)", "84386741609"), ("MBS (registration number)", "030268230"),
+         ("Court of registration", "Commercial Court in Osijek"),
+         ("Share capital", "€2,654.46 (fully paid up)"),
+         ("Email", "info@tehneo.hr")],
+  rights="Tehneo d.o.o. All rights reserved.",
+  legal_nav="Legal links",
+  legal_links=[("#nit","About us"),("#kontakt","Contact"),("/pravni-podaci/","Company information (HR)"),("/privatnost/","Privacy policy (HR)"),("/privatnost/#kolacici","Cookies (HR)")],
+ ),
+}
+
+def e(s): return escape(s, quote=True)
+
+def arrow_split(s):
+    """'Text ↗' -> ('Text', '↗')"""
+    if s[-1] in "↗↘" and s[-2] == " ":
+        return s[:-2], s[-1]
+    return s, ""
+
+def page(t):
+    hr = t["lang"] == "hr"
+    ld = {
+        "@context": "https://schema.org", "@type": "Organization",
+        "name": "TEHNEO", "legalName": "Tehneo d.o.o. za proizvodnju i usluge",
+        "url": "https://www.tehneo.hr/", "logo": "https://www.tehneo.hr/android-chrome-512.png",
+        "slogan": t["slogan"], "email": "info@tehneo.hr", "taxID": "84386741609", "vatID": "HR84386741609",
+        "address": {"@type": "PostalAddress", "streetAddress": "Ulica Ivana Mažuranića 25", "postalCode": "31220",
+                    "addressLocality": "Višnjevac", "addressRegion": "Osječko-baranjska županija", "addressCountry": "HR"},
+        "brand": {"@type": "Brand", "name": "QUL", "url": QUL},
+        "knowsAbout": [a[0] for a in t["areas"]],
+    }
+    nav = t["nav"]
+    links = ["#podrucja", "#nit", "#vrijednosti", "#kontakt"]
+    cur = ' aria-current="page"'
+    c_hr, c_en = (cur, "") if hr else ("", cur)
+    lang_sw = (f'<span class="lang label"><a href="/" lang="hr" hreflang="hr"{c_hr}>HR</a> / '
+               f'<a href="/en/" lang="en" hreflang="en"{c_en}>EN</a></span>')
+    photos = ["hardware", "servers", "software"]
+
+    areas = []
+    for i, ((h, lead, items), outcome) in enumerate(zip(t["areas"], t["outcomes"])):
+        no = f"0{i+1}"
+        brand = ' <span class="area__brand">QUL</span>' if i == 1 else ""
+        lis = "\n".join(f"            <li>{e(x)}</li>" for x in items)
+        if i == 0:
+            cta = (f'<a class="service" href="{e(mail(t["service"][1]))}">\n'
+                   f'            <img src="/assets/logo/tehneo-mark-servis.svg" alt="" width="28" height="28">\n'
+                   f'            <span>{e(t["service"][0])}</span><span aria-hidden="true">↗</span>\n          </a>')
+        elif i == 1:
+            cta = (f'<a class="service service--plain service--qul" href="{QUL}" target="_blank" rel="noopener">'
+                   f'<span>{e(t["cta_qul"])}</span><span aria-hidden="true">↗</span></a>')
+        else:
+            cta = (f'<a class="service service--plain" href="{e(mail(t["cta_project"][1]))}">'
+                   f'<span>{e(t["cta_project"][0])}</span><span aria-hidden="true">↗</span></a>')
+        areas.append(f"""        <article class="area reveal">
+          <div class="area__photo"><img src="/assets/img/{photos[i]}.webp" alt="" width="618" height="618" loading="lazy" decoding="async"></div>
+          <p class="label area__no">{no}{brand}</p>
+          <h3>{e(h)}</h3>
+          <p class="area__outcome">{e(outcome)}</p>
+          <p class="area__lead">{e(lead)}</p>
+          <ul>
+{lis}
+          </ul>
+          {cta}
+        </article>""")
+
+    values = "\n".join(
+        f'        <div class="value reveal"><p class="label value__no">0{i+1}</p><h3>{e(h)}</h3><p>{e(p)}</p></div>'
+        for i, (h, p) in enumerate(t["values"]))
+    topics = "\n".join(
+        f'          <li><a href="{e(mail(x))}">{e(x)}<span aria-hidden="true">↗</span></a></li>' for x in t["topics"])
+    about = "\n".join(f"          <p>{e(p)}</p>" for p in t["about_p"])
+    qul_p = "\n".join(f"          <p>{e(p)}</p>" for p in t["qul_p"])
+    privacy = "\n".join(f"        <p>{e(p)}</p>" for p in t["privacy"])
+    legal = "\n".join(f"          <div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in t["legal"])
+    col_bus = "".join(f'<li><a href="#podrucja">{e(a[0])}</a></li>' for a in t["areas"]) + \
+        f'<li><a href="{QUL}" target="_blank" rel="noopener">QUL ↗</a></li>'
+    col_co = "".join(f'<li><a href="{h}">{e(x)}</a></li>' for h, x in zip(["#nit", "#vrijednosti", "#brendovi", "#kontakt"], t["col_company"]))
+    legal_links = ''.join(f'<a href="{h}"' + (' hreflang="hr"' if h.startswith('/') and not hr else '') + f'>{e(x)}</a>' for h, x in t['legal_links'])
+    b1, a1 = arrow_split(t["hero_btn"][0]); b2, a2 = arrow_split(t["hero_btn"][1])
+
+    return f"""<!doctype html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(t['title'])}</title>
+<meta name="description" content="{e(t['desc'])}">
+<link rel="canonical" href="https://www.tehneo.hr{t['path']}">
+<link rel="alternate" hreflang="hr" href="https://www.tehneo.hr/">
+<link rel="alternate" hreflang="en" href="https://www.tehneo.hr/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.tehneo.hr/">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1C2023">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{t['locale']}">
+<meta property="og:site_name" content="TEHNEO">
+<meta property="og:url" content="https://www.tehneo.hr{t['path']}">
+<meta property="og:title" content="{e(t['og_title'])}">
+<meta property="og:description" content="{e(t['og_desc'])}">
+<meta property="og:image" content="https://www.tehneo.hr/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="/assets/img/hero.webp" as="image" type="image/webp">
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/tehneo.css">
+<script src="/js/site.js" defer></script>
+
+<script type="application/ld+json">
+{json.dumps(ld, ensure_ascii=False, indent=2)}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#sadrzaj">{e(t['skip'])}</a>
+
+<header class="top" id="top">
+  <div class="wrap top__in">
+    <a class="top__brand" href="{t['path']}" aria-label="{e(t['home'])}">
+      <img src="/assets/logo/tehneo-horizontal-notagline-color-on-dark.svg" alt="TEHNEO" width="177" height="50">
+    </a>
+    <button class="top__toggle" aria-expanded="false" aria-controls="nav" aria-label="{e(t['menu'])}"><i></i><i></i></button>
+    <nav class="top__nav" id="nav" aria-label="{e(t['nav_main'])}">
+      <a href="#podrucja">{e(nav[0])}</a>
+      <a href="#nit">{e(nav[1])}</a>
+      <a href="#vrijednosti">{e(nav[2])}</a>
+      <a href="#kontakt" class="top__cta">{e(nav[3])}</a>
+      {lang_sw}
+    </nav>
+  </div>
+</header>
+
+<main id="sadrzaj">
+
+  <!-- Hero -->
+  <section class="hero dark">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="label hero__eyebrow"><span class="node"></span>{e(t['hero_eyebrow'])}</p>
+        <h1 class="hero__msg">{e(t['hero_msg'])}</h1>
+        <p class="hero__lead">{e(t['hero_lead'])}</p>
+        <div class="hero__actions">
+          <a class="btn btn--lime" href="{e(mail(t['hero_subject']))}">{e(b1)} <span aria-hidden="true">{a1}</span></a>
+          <a class="btn btn--ghost" href="#podrucja">{e(b2)} <span aria-hidden="true">{a2}</span></a>
+        </div>
+      </div>
+
+      <!-- The T mark's stem continues as a bus that feeds the three areas -->
+      <figure class="hero__diagram" aria-hidden="true">
+        <svg viewBox="0 0 420 520" class="circuit">
+          <g class="circuit__mark">
+            <path d="M111 266 V77 H10 V10 H280 V77 H178 V248" transform="translate(70 0) scale(.62)" />
+          </g>
+          <path class="trace" d="M180 165 V300" />
+          <path class="trace" d="M180 300 H60 V380" />
+          <path class="trace" d="M180 300 V440" />
+          <path class="trace" d="M180 300 H300 V380" />
+          <circle class="dot dot--origin" cx="180" cy="165" r="13.6" />
+          <circle class="dot" cx="180" cy="300" r="5" />
+          <g class="node-l"><circle cx="60" cy="380" r="9"/><text x="60" y="412">01 HW</text></g>
+          <g class="node-l"><circle cx="180" cy="440" r="9"/><text x="180" y="472">02 QUL</text></g>
+          <g class="node-l"><circle cx="300" cy="380" r="9"/><text x="300" y="412">03 DIGITAL</text></g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Areas -->
+  <section class="areas paper" id="podrucja">
+    <div class="wrap">
+      <header class="head">
+        <p class="label head__idx">{e(t['areas_idx'])}</p>
+        <h2>{e(t['areas_h'])}</h2>
+        <p class="head__lead">{e(t['areas_lead'])}</p>
+      </header>
+
+      <div class="areas__grid">
+{chr(10).join(areas)}
+      </div>
+
+      <aside class="brand brand--qul reveal" id="brendovi" aria-labelledby="qul-title">
+        <figure class="brand__media"><img src="/assets/qul/qul-night.webp" alt="{e(t['qul_alt'])}" width="800" height="1080" loading="lazy" decoding="async"></figure>
+        <div class="brand__copy">
+          <p class="label brand__label">{e(t['brands_label'])}</p>
+          <img class="brand__logo" src="/assets/qul/qul-logo-white.svg" alt="QUL" width="216" height="83">
+          <h3 id="qul-title">Keep it QUL.</h3>
+          <p class="brand__tag">{e(t['qul_tag'])}</p>
+{qul_p}
+          <p class="brand__note"><span class="node"></span>{e(t['qul_note'])}</p>
+          <a class="btn btn--qul" href="{QUL}" target="_blank" rel="noopener">{e(t['qul_btn'])} <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="thread dark" id="nit">
+    <div class="wrap">
+      <header class="head">
+        <p class="label head__idx">{e(t['about_idx'])}</p>
+        <h2>{e(t['about_h'])}</h2>
+      </header>
+      <div class="about">
+        <div class="about__body">
+{about}
+        </div>
+        <p class="label about__place"><span class="node"></span>{e(t['place'])}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="values paper" id="vrijednosti">
+    <div class="wrap">
+      <header class="head">
+        <p class="label head__idx">{e(t['values_idx'])}</p>
+        <h2>{e(t['values_h'])}</h2>
+      </header>
+      <div class="values__grid values__grid--4">
+{values}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact dark" id="kontakt">
+    <div class="wrap contact__grid">
+      <div>
+        <p class="label head__idx">{e(t['contact_idx'])}</p>
+        <h2>{e(t['contact_h'])}</h2>
+        <p class="head__lead">{e(t['contact_lead'])}</p>
+        <div class="mailrow">
+          <a class="btn btn--lime btn--big" href="{e(mail(t['hero_subject']))}">{e(t['contact_btn'])} <span aria-hidden="true">↗</span></a>
+          <a class="contact__mail" href="mailto:info@tehneo.hr">info@tehneo.hr</a>
+          <button class="copy" type="button" data-copy="info@tehneo.hr" data-done="{e(t['copied'])}" hidden>
+            <span aria-hidden="true">⧉</span><span class="copy__text">{e(t['copy'])}</span>
+          </button>
+        </div>
+        <p class="label topics__hint">{e(t['topics_hint'])}</p>
+        <ul class="topics topics--chips">
+{topics}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="legal dark">
+  <div class="wrap legal__top">
+    <div class="legal__id">
+      <a href="{t['path']}" aria-label="TEHNEO"><img src="/assets/logo/tehneo-horizontal-notagline-color-on-dark.svg" alt="TEHNEO" width="177" height="50" class="legal__logo"></a>
+      <p class="label">Technology &amp; Engineering</p>
+      <p>{e(t['foot_line'])}</p>
+      <p class="legal__slogan">{e(t['slogan'])}</p>
+    </div>
+    <nav class="legal__cols" aria-label="{e(t['nav_foot'])}">
+      <div><p class="label">{e(t['cols'][0])}</p><ul>{col_bus}</ul></div>
+      <div><p class="label">{e(t['cols'][2])}</p><ul><li>Tehneo d.o.o.</li><li>{e(t['place'])}</li><li><a href="mailto:info@tehneo.hr">info@tehneo.hr</a></li><li>{lang_sw}</li></ul></div>
+    </nav>
+  </div>
+  <div class="wrap legal__bar">
+    <span class="label">© <span data-year>2026</span> Tehneo d.o.o.</span>
+    <nav class="legal__links" aria-label="{e(t['legal_nav'])}">{legal_links}</nav>
+    {lang_sw}
+  </div>
+</footer>
+
+</body>
+</html>
+"""
+
+for k, out in [("hr", "index.html"), ("en", "en/index.html")]:
+    with open(f"{ROOT}/{out}", "w") as f:
+        f.write(page(L[k]))
+print("ok")
