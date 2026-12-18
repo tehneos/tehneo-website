@@ -533,16 +533,3 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
   padding: 7px 12px; border-radius: 999px; font-size: 11px;
   background: rgba(14, 16, 19, .72); color: #c9ccc8 !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
-
-/* QUL: wide product image on top, copy in two columns below */
-.brand--qul { grid-template-columns: 1fr; }
-.brand--qul .brand__media { aspect-ratio: 16 / 7; min-height: 0; }
-.brand--qul .brand__media img { object-position: center 50%; }
-.brand--qul .brand__copy { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px 64px; align-items: start; }
-.brand__head h3 { margin-top: 0; }
-.brand__body p:first-child { margin-top: 0; }
-@media (max-width: 960px) {
-  .brand--qul .brand__media { aspect-ratio: 4 / 3; }
-  .brand--qul .brand__copy { grid-template-columns: 1fr; gap: 8px; }
-}
-.brand--qul .brand__media figcaption { top: 16px; bottom: auto; }
