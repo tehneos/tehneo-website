@@ -116,7 +116,6 @@ h3 { font-size: 22px; letter-spacing: -.015em; line-height: 1.2; }
   -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 70%);
 }
 .hero__grid { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; }
-.hero__eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
 .hero h1 { max-width: 13ch; }
 .hero__lead { margin-top: 28px; max-width: 46ch; font-size: clamp(17px, 1.5vw, 20px); color: #c9ccc8; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
@@ -332,7 +331,6 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
 /* ---------- Final copy (Dec 2026) ---------- */
 /* Hero: brand word big, message is the real h1 */
 .hero { padding-bottom: clamp(72px, 10vw, 128px); }
-.hero h1.hero__msg { margin-top: 28px; max-width: 22ch; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.2; letter-spacing: -.02em; color: #e4e6e2; }
 .hero__actions .btn span { font-family: var(--display); }
 
 /* Area CTAs */
@@ -465,7 +463,7 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
 .doc + .legal .legal__bar { margin-top: 0; border-top: 0; }
 
 /* ---------- Business-first hero, outcomes, single CTA ---------- */
-.hero h1.hero__msg { margin-top: 0; max-width: 17ch; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -.03em; color: var(--paper); }
+.hero h1.hero__msg { margin-top: 0; max-width: none; text-wrap: balance; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -.03em; color: var(--paper); }
 .hero .hero__lead { margin-top: 28px; }
 .area__outcome { margin-top: 10px; font-weight: 700; color: var(--olive); }
 .area__outcome + .area__lead { margin-top: 8px; }
@@ -532,4 +530,8 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
   position: absolute; left: 16px; bottom: 16px; margin: 0;
   padding: 7px 12px; border-radius: 999px; font-size: 11px;
   background: rgba(14, 16, 19, .72); color: #c9ccc8 !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+/* Hero headline sits on two lines at desktop widths */
+@media (min-width: 961px) {
+  .hero__grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
 }

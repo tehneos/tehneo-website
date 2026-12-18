@@ -23,7 +23,6 @@ L = {
   nav_main="Glavna navigacija", nav_foot="Navigacija u podnožju",
   nav=["Područja poslovanja", "QUL", "O nama", "Kontakt"],
   hero_msg="Tehnologija pod vašom kontrolom.",
-  hero_eyebrow="Neovisna tehnološka tvrtka · Osijek",
   hero_lead="Računalni sustavi, privatna infrastruktura i softver projektirani za pouzdanost, prilagodljivost i dugoročnu održivost.",
   hero_btn=["Razgovarajmo o suradnji ↗", "Istražite naša područja ↘"], hero_subject="Poslovna suradnja",
   outcomes=["Pouzdani računalni sustavi koje je moguće testirati, održavati i unapređivati.",
@@ -104,7 +103,6 @@ L = {
   nav_main="Main navigation", nav_foot="Footer navigation",
   nav=["Business areas", "QUL", "About us", "Contact"],
   hero_msg="Technology under your control.",
-  hero_eyebrow="Independent technology company · Osijek, Croatia",
   hero_lead="Computer systems, private infrastructure and software engineered for reliability, adaptability and long-term sustainability.",
   hero_btn=["Let’s work together ↗", "Explore our areas ↘"], hero_subject="Business partnership",
   outcomes=["Reliable computer systems that can be tested, maintained and upgraded.",
@@ -314,7 +312,6 @@ def page(t):
   <section class="hero dark">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="label hero__eyebrow"><span class="node"></span>{e(t['hero_eyebrow'])}</p>
         <h1 class="hero__msg">{e(t['hero_msg'])}</h1>
         <p class="hero__lead">{e(t['hero_lead'])}</p>
         <div class="hero__actions">
