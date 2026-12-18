@@ -21,7 +21,7 @@ L = {
   slogan="Tehnologija sa svrhom.",
   skip="Preskoči na sadržaj", home="TEHNEO — naslovnica", menu="Izbornik",
   nav_main="Glavna navigacija", nav_foot="Navigacija u podnožju",
-  nav=["Područja poslovanja", "Projekti", "O nama", "Kontakt"],
+  nav=["Područja poslovanja", "QUL", "O nama", "Kontakt"],
   hero_msg="Tehnologija pod vašom kontrolom.",
   hero_eyebrow="TEHNEO · Technology & Engineering",
   hero_lead="Neovisna hrvatska tehnološka tvrtka koja razvija računalne sustave, privatnu infrastrukturu i digitalna rješenja za pouzdanije i održivije poslovanje.",
@@ -103,7 +103,7 @@ L = {
   slogan="Technology with purpose.",
   skip="Skip to content", home="TEHNEO — home", menu="Menu",
   nav_main="Main navigation", nav_foot="Footer navigation",
-  nav=["Business areas", "Projects", "About us", "Contact"],
+  nav=["Business areas", "QUL", "About us", "Contact"],
   hero_msg="Technology under your control.",
   hero_eyebrow="TEHNEO · Technology & Engineering",
   hero_lead="An independent Croatian technology company developing computer systems, private infrastructure and digital solutions for more reliable and sustainable business.",
@@ -302,7 +302,7 @@ def page(t):
     <button class="top__toggle" aria-expanded="false" aria-controls="nav" aria-label="{e(t['menu'])}"><i></i><i></i></button>
     <nav class="top__nav" id="nav" aria-label="{e(t['nav_main'])}">
       <a href="#podrucja">{e(nav[0])}</a>
-      <a href="#projekti">{e(nav[1])}</a>
+      <a href="#brendovi">{e(nav[1])}</a>
       <a href="#nit">{e(nav[2])}</a>
       <a href="#kontakt" class="top__cta">{e(nav[3])}</a>
       {lang_sw}
@@ -358,20 +358,6 @@ def page(t):
 {chr(10).join(areas)}
       </div>
 
-    </div>
-  </section>
-
-  <!-- Projects -->
-  <section class="projects dark" id="projekti">
-    <div class="wrap">
-      <header class="head">
-        <p class="label head__idx">{e(t['projects_label'])}</p>
-        <h2>{e(t['projects_h'])}</h2>
-        <p class="head__lead">{e(t['projects_lead'])}</p>
-      </header>
-      <div class="projects__grid">
-{projects}
-      </div>
     </div>
   </section>
 

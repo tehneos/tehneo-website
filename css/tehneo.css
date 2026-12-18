@@ -519,3 +519,7 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
   .projects__grid { grid-template-columns: 1fr; }
   .about__side { justify-self: start; }
 }
+/* QUL follows the areas on the same paper surface */
+.areas { padding-bottom: 0 !important; }
+.brands { padding-top: clamp(56px, 7vw, 88px) !important; }
+.brands.paper::before { display: none; }
