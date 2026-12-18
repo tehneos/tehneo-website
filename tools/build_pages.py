@@ -23,8 +23,8 @@ L = {
   nav_main="Glavna navigacija", nav_foot="Navigacija u podnožju",
   nav=["Područja poslovanja", "QUL", "O nama", "Kontakt"],
   hero_msg="Tehnologija pod vašom kontrolom.",
-  hero_eyebrow="TEHNEO · Technology & Engineering",
-  hero_lead="Neovisna hrvatska tehnološka tvrtka koja razvija računalne sustave, privatnu infrastrukturu i digitalna rješenja za pouzdanije i održivije poslovanje.",
+  hero_eyebrow="Neovisna tehnološka tvrtka · Osijek",
+  hero_lead="Računalni sustavi, privatna infrastruktura i softver projektirani za pouzdanost, prilagodljivost i dugoročnu održivost.",
   hero_btn=["Razgovarajmo o suradnji ↗", "Istražite naša područja ↘"], hero_subject="Poslovna suradnja",
   outcomes=["Pouzdani računalni sustavi koje je moguće testirati, održavati i unapređivati.",
             "Vlastiti podaci i aplikacije bez nepotrebne ovisnosti o vanjskim cloud servisima.",
@@ -37,7 +37,7 @@ L = {
             ("Nadzor sunčane elektrane", "Vlastiti sustav", "Vlastiti sustav za praćenje proizvodnje i automatizaciju sunčane elektrane.")],
   values_label="Na čemu gradimo",
   areas_idx="Područja poslovanja", areas_h="Područja poslovanja",
-  areas_lead="Razvijamo vlastite proizvode, brendove i inženjerska rješenja koja objedinjuju računalstvo, elektroniku, privatnu infrastrukturu i digitalne tehnologije.",
+  areas_lead="Tri područja, jedan cilj: tehnologija koju razumijete i kontrolirate.",
   areas=[
    ("Računalstvo i elektronika",
     "Projektiramo i sastavljamo računalne sustave, dijagnosticiramo kvarove i popravljamo elektroniku na razini komponenti. Naše iskustvo s hardverom omogućuje nam razumijevanje uređaja tijekom cijelog njihova životnog ciklusa.",
@@ -56,13 +56,13 @@ L = {
   service=("Servis računala i elektronike", "Upit za servis"),
   cta_qul="Upoznajte QUL", cta_project=("Razgovarajmo o projektu", "Tehnološki projekti"),
   brands_label="Naši brendovi", qul_tag="Vaši podaci. Vaša infrastruktura. Vaša pravila.",
-  qul_p=["QUL je naš tehnološki brend posvećen razvoju privatne računalne infrastrukture.",
+  qul_p=["QUL je tehnološki brend tvrtke TEHNEO posvećen razvoju privatne računalne infrastrukture.",
          "Razvijamo uređaje i aplikacije za pohranu podataka, sigurnosne kopije, privatni oblak i lokalnu umjetnu inteligenciju. Cilj nam je omogućiti korisnicima veću kontrolu nad vlastitim digitalnim okruženjem i smanjiti ovisnost o vanjskim cloud servisima."],
-  qul_alt="QUL kućni poslužitelj, konceptualni prikaz", qul_note="Prva generacija QUL uređaja trenutačno je u razvoju.", qul_btn="Istražite QUL",
+  qul_alt="QUL kućni poslužitelj, konceptualni prikaz", qul_note="Prva generacija QUL uređaja trenutačno je u razvoju. Otvoreni smo za tehničke upite i razgovore s potencijalnim korisnicima i poslovnim partnerima.", qul_btn="Istražite QUL", qul_ask=("Pošaljite tehnički upit", "QUL – tehnički upit"),
   about_idx="O tvrtki TEHNEO", about_h="Od komponente do sustava.",
   about_p=["TEHNEO je neovisna hrvatska tehnološka tvrtka iz Osijeka koja razvija vlastite proizvode, brendove i inženjerska rješenja.",
            "Naše znanje obuhvaća elektroniku, računalni hardver, infrastrukturu i razvoj softvera. Sami odabiremo komponente, projektiramo sustave, pišemo softver i provjeravamo kako svi dijelovi rade zajedno.",
-           "Takav pristup omogućuje nam da tehnologiju koju razvijamo razumijemo, održavamo i kontinuirano unapređujemo.",
+           "Zato razvoj temeljimo na razumijevanju tehnologije, mogućnosti održavanja i kontinuiranom unapređenju sustava.",
            "Naša je ambicija izgraditi međunarodno prepoznatljivu tehnološku tvrtku koja iz Hrvatske razvija proizvode za globalno tržište."],
   place="Osijek, Hrvatska",
   values_idx="03 — Temeljne vrijednosti", values_h="Na čemu gradimo.",
@@ -71,7 +71,7 @@ L = {
           ("Kontrola nad podacima", "Vjerujemo da korisnici trebaju imati mogućnost odlučivati gdje se njihovi podaci pohranjuju, kako se obrađuju i tko im može pristupiti."),
           ("Dugoročna održivost", "Projektiramo sustave koje je moguće održavati, popravljati i nadograđivati. Razmišljamo o njihovoj uporabnoj vrijednosti tijekom cijelog životnog ciklusa.")],
   contact_idx="Kontakt", contact_h="Razgovarajmo o tehnologiji.",
-  contact_lead="Otvoreni smo za poslovne suradnje, razvoj novih proizvoda, distribuciju i zajedničke tehnološke projekte.",
+  contact_lead="Javite nam se za poslovnu suradnju, razvoj proizvoda, distribuciju ili zajednički tehnološki projekt.",
   copy="Kopiraj adresu e-pošte", copied="Adresa je kopirana",
   topics_hint="Ili odaberite temu:", contact_btn="Razgovarajmo o suradnji",
   topics=["Poslovna partnerstva", "Tehnološki projekti", "Distribucija i dobavljači", "Infrastrukturna rješenja", "Opći upiti"],
@@ -105,8 +105,8 @@ L = {
   nav_main="Main navigation", nav_foot="Footer navigation",
   nav=["Business areas", "QUL", "About us", "Contact"],
   hero_msg="Technology under your control.",
-  hero_eyebrow="TEHNEO · Technology & Engineering",
-  hero_lead="An independent Croatian technology company developing computer systems, private infrastructure and digital solutions for more reliable and sustainable business.",
+  hero_eyebrow="Independent technology company · Osijek, Croatia",
+  hero_lead="Computer systems, private infrastructure and software engineered for reliability, adaptability and long-term sustainability.",
   hero_btn=["Let’s work together ↗", "Explore our areas ↘"], hero_subject="Business partnership",
   outcomes=["Reliable computer systems that can be tested, maintained and upgraded.",
             "Your own data and applications, without needless dependence on external cloud services.",
@@ -119,7 +119,7 @@ L = {
             ("Solar plant monitoring", "In-house system", "Our own system for monitoring production and automating a solar power plant.")],
   values_label="What we build on",
   areas_idx="Business areas", areas_h="Business areas",
-  areas_lead="We develop our own products, brands and engineering solutions that bring together computing, electronics, private infrastructure and digital technologies.",
+  areas_lead="Three areas, one goal: technology you understand and control.",
   areas=[
    ("Computing and electronics",
     "We design and build computer systems, diagnose faults and repair electronics down to component level. Our hardware experience lets us understand devices across their entire life cycle.",
@@ -138,13 +138,13 @@ L = {
   service=("Computer and electronics service", "Service enquiry"),
   cta_qul="Meet QUL", cta_project=("Let’s talk about your project", "Technology projects"),
   brands_label="Our brands", qul_tag="Your data. Your infrastructure. Your rules.",
-  qul_p=["QUL is our technology brand dedicated to developing private computing infrastructure.",
+  qul_p=["QUL is a TEHNEO technology brand dedicated to private computing infrastructure.",
          "We develop devices and applications for data storage, backup, private cloud and local artificial intelligence. Our goal is to give users more control over their own digital environment and to reduce their dependence on external cloud services."],
-  qul_alt="QUL home server, concept render", qul_note="The first generation of QUL devices is currently in development.", qul_btn="Explore QUL",
+  qul_alt="QUL home server, concept render", qul_note="The first generation of QUL devices is currently in development. We welcome technical enquiries and conversations with prospective users and business partners.", qul_btn="Explore QUL", qul_ask=("Send a technical enquiry", "QUL – technical enquiry"),
   about_idx="About TEHNEO", about_h="From component to system.",
   about_p=["TEHNEO is an independent Croatian technology company from Osijek that develops its own products, brands and engineering solutions.",
            "Our expertise spans electronics, computer hardware, infrastructure and software development. We select the components, design the systems, write the software and verify how all the parts work together.",
-           "This approach lets us understand, maintain and continuously improve the technology we develop.",
+           "That is why our development is grounded in a deep understanding of the technology, maintainability and continuous improvement.",
            "Our ambition is to build an internationally recognised technology company that develops products for the global market from Croatia."],
   place="Osijek, Croatia",
   values_idx="03 — Core values", values_h="What we build on.",
@@ -153,7 +153,7 @@ L = {
           ("Control over data", "We believe users should be able to decide where their data is stored, how it is processed and who can access it."),
           ("Long-term sustainability", "We design systems that can be maintained, repaired and upgraded, and we consider their practical value across their entire life cycle.")],
   contact_idx="Contact", contact_h="Let’s talk technology.",
-  contact_lead="We are open to business partnerships, new product development, distribution and joint technology projects.",
+  contact_lead="Get in touch about business partnerships, product development, distribution or joint technology projects.",
   copy="Copy email address", copied="Address copied",
   topics_hint="Or choose a topic:", contact_btn="Let’s work together",
   topics=["Business partnerships", "Technology projects", "Distribution and suppliers", "Infrastructure solutions", "General enquiries"],
@@ -373,7 +373,10 @@ def page(t):
           <p class="brand__tag">{e(t['qul_tag'])}</p>
 {qul_p}
           <p class="brand__note"><span class="node"></span>{e(t['qul_note'])}</p>
-          <a class="btn btn--qul" href="{QUL}" target="_blank" rel="noopener">{e(t['qul_btn'])} <span aria-hidden="true">↗</span></a>
+          <div class="brand__actions">
+            <a class="btn btn--qul" href="{QUL}" target="_blank" rel="noopener">{e(t['qul_btn'])} <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost" href="{e(mail(t['qul_ask'][1]))}">{e(t['qul_ask'][0])} <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </aside>
     </div>

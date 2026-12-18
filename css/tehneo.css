@@ -523,3 +523,7 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
 .areas { padding-bottom: 0 !important; }
 .brands { padding-top: clamp(56px, 7vw, 88px) !important; }
 .brands.paper::before { display: none; }
+/* QUL note reads as a sentence, two actions side by side */
+.brand__copy .brand__note { align-items: flex-start; font: 400 15px/1.6 var(--display); letter-spacing: 0; color: #c9ccc8; }
+.brand__copy .brand__note .node { margin-top: 8px; }
+.brand__actions { display: flex; flex-wrap: wrap; gap: 12px; }
