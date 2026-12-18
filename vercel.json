@@ -1,7 +1,7 @@
 {
   "redirects": [
     {
-      "source": "/",
+      "source": "/:path*",
       "has": [
         {
           "type": "host",
@@ -12,89 +12,14 @@
       "permanent": false
     },
     {
-      "source": "/solar",
-      "destination": "/",
-      "permanent": false
+      "source": "/o-nama/:path*",
+      "destination": "/#nit",
+      "permanent": true
     },
     {
-      "source": "/solar/",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/solar/:path*",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/ai-data",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/ai-data/",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/ai-data/:path*",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/tehneo-energy",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/tehneo-energy/",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/tehneo-energy/:path*",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/automatika.html",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/automatika",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/robotika.html",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/robotika",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/dron.html",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/dron",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/potpis.html",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/potpis",
-      "destination": "/",
-      "permanent": false
+      "source": "/kontakt/:path*",
+      "destination": "/#kontakt",
+      "permanent": true
     },
     {
       "source": "/privatnost",
@@ -105,106 +30,6 @@
       "source": "/pravni-podaci",
       "destination": "/pravni-podaci/",
       "permanent": true
-    },
-    {
-      "source": "/eksperiment",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/eksperiment/",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/eksperiment/:path*",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/eksperiment/:path*/",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/usluga",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/usluga/",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/usluga/:path*",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/usluga/:path*/",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/blog",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/blog/",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/blog/:path*",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/blog/:path*/",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/o-nama",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/o-nama/",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/o-nama/:path*",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/o-nama/:path*/",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/kontakt",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/kontakt/",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/kontakt/:path*",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/kontakt/:path*/",
-      "destination": "/",
-      "permanent": false
     },
     {
       "source": "/en",
