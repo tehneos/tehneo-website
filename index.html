@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TEHNEO — Od komponente do sustava</title>
+<title>TEHNEO | Računalni sustavi, infrastruktura i softver</title>
 <meta name="description" content="TEHNEO je neovisna hrvatska tehnološka tvrtka iz Osijeka koja razvija vlastite proizvode, računalne sustave, privatne servere i softverska rješenja.">
 <link rel="canonical" href="https://www.tehneo.hr/">
 <link rel="alternate" hreflang="hr" href="https://www.tehneo.hr/">
@@ -18,14 +18,21 @@
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="hr_HR">
+<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:site_name" content="TEHNEO">
 <meta property="og:url" content="https://www.tehneo.hr/">
-<meta property="og:title" content="TEHNEO — Technology &amp; Engineering">
+<meta property="og:title" content="TEHNEO | Računalni sustavi, infrastruktura i softver">
 <meta property="og:description" content="Od komponente do sustava. Upoznajte TEHNEO, neovisnu tehnološku tvrtku iz Hrvatske.">
 <meta property="og:image" content="https://www.tehneo.hr/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotip TEHNEO s natpisom Technology &amp; Engineering">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TEHNEO | Računalni sustavi, infrastruktura i softver">
+<meta name="twitter:description" content="Od komponente do sustava. Upoznajte TEHNEO, neovisnu tehnološku tvrtku iz Hrvatske.">
+<meta name="twitter:image" content="https://www.tehneo.hr/assets/og-image.png">
+<meta name="twitter:image:alt" content="Logotip TEHNEO s natpisom Technology &amp; Engineering">
 
 <link rel="preload" href="/assets/img/hero.webp" as="image" type="image/webp">
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,32 +42,82 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "TEHNEO",
-  "legalName": "Tehneo d.o.o. za proizvodnju i usluge",
-  "url": "https://www.tehneo.hr/",
-  "logo": "https://www.tehneo.hr/android-chrome-512.png",
-  "slogan": "Tehnologija sa svrhom.",
-  "email": "info@tehneo.hr",
-  "taxID": "84386741609",
-  "vatID": "HR84386741609",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Ulica Ivana Mažuranića 25",
-    "postalCode": "31220",
-    "addressLocality": "Višnjevac",
-    "addressRegion": "Osječko-baranjska županija",
-    "addressCountry": "HR"
-  },
-  "brand": {
-    "@type": "Brand",
-    "name": "QUL",
-    "url": "https://qul.hr/"
-  },
-  "knowsAbout": [
-    "Računalstvo i elektronika",
-    "Privatna infrastruktura",
-    "Digitalne tehnologije"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.tehneo.hr/#organization",
+      "name": "TEHNEO",
+      "legalName": "Tehneo d.o.o. za proizvodnju i usluge",
+      "url": "https://www.tehneo.hr/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.tehneo.hr/#logo",
+        "url": "https://www.tehneo.hr/android-chrome-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "slogan": "Tehnologija sa svrhom.",
+      "email": "info@tehneo.hr",
+      "taxID": "84386741609",
+      "vatID": "HR84386741609",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Ulica Ivana Mažuranića 25",
+        "postalCode": "31220",
+        "addressLocality": "Višnjevac",
+        "addressRegion": "Osječko-baranjska županija",
+        "addressCountry": "HR"
+      },
+      "brand": {
+        "@id": "https://www.tehneo.hr/#qul"
+      },
+      "knowsAbout": [
+        "Računalstvo i elektronika",
+        "Privatna infrastruktura",
+        "Digitalne tehnologije"
+      ]
+    },
+    {
+      "@type": "Brand",
+      "@id": "https://www.tehneo.hr/#qul",
+      "name": "QUL",
+      "url": "https://qul.hr/",
+      "slogan": "Keep it QUL.",
+      "description": "QUL je tehnološki brend tvrtke TEHNEO posvećen razvoju privatne računalne infrastrukture."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.tehneo.hr/#website",
+      "url": "https://www.tehneo.hr/",
+      "name": "TEHNEO",
+      "inLanguage": [
+        "hr",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://www.tehneo.hr/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.tehneo.hr/#webpage",
+      "url": "https://www.tehneo.hr/",
+      "name": "TEHNEO | Računalni sustavi, infrastruktura i softver",
+      "description": "TEHNEO je neovisna hrvatska tehnološka tvrtka iz Osijeka koja razvija vlastite proizvode, računalne sustave, privatne servere i softverska rješenja.",
+      "inLanguage": "hr",
+      "isPartOf": {
+        "@id": "https://www.tehneo.hr/#website"
+      },
+      "about": {
+        "@id": "https://www.tehneo.hr/#organization"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://www.tehneo.hr/assets/og-image.png",
+        "width": 1200,
+        "height": 630
+      }
+    }
   ]
 }
 </script>
@@ -129,7 +186,7 @@
 
       <div class="areas__grid">
         <article class="area reveal">
-          <div class="area__photo"><img src="/assets/img/hardware.webp" alt="" width="618" height="618" loading="lazy" decoding="async"></div>
+          <div class="area__photo"><img src="/assets/img/hardware.webp" srcset="/assets/img/hardware-400.webp 400w, /assets/img/hardware.webp 618w" sizes="(max-width: 960px) 100vw, 380px" alt="" width="618" height="618" loading="lazy" decoding="async"></div>
           
           <h3>Računalstvo i elektronika</h3>
           <p class="area__lead area__value">Pouzdani računalni sustavi koje je moguće testirati, održavati i unapređivati.</p>
@@ -139,14 +196,14 @@
           </a>
         </article>
         <article class="area reveal">
-          <div class="area__photo"><img src="/assets/img/servers.webp" alt="" width="618" height="618" loading="lazy" decoding="async"></div>
+          <div class="area__photo"><img src="/assets/img/servers.webp" srcset="/assets/img/servers-400.webp 400w, /assets/img/servers.webp 618w" sizes="(max-width: 960px) 100vw, 380px" alt="" width="618" height="618" loading="lazy" decoding="async"></div>
           <p class="label area__no"><span class="area__brand">QUL</span></p>
           <h3>Privatna infrastruktura</h3>
           <p class="area__lead area__value">Vlastiti podaci i aplikacije bez nepotrebne ovisnosti o vanjskim cloud servisima.</p>
           <a class="service service--plain service--qul" href="https://qul.hr/" target="_blank" rel="noopener"><span>Upoznajte QUL</span><span aria-hidden="true">↗</span></a>
         </article>
         <article class="area reveal">
-          <div class="area__photo"><img src="/assets/img/software.webp" alt="" width="618" height="618" loading="lazy" decoding="async"></div>
+          <div class="area__photo"><img src="/assets/img/software.webp" srcset="/assets/img/software-400.webp 400w, /assets/img/software.webp 618w" sizes="(max-width: 960px) 100vw, 380px" alt="" width="618" height="618" loading="lazy" decoding="async"></div>
           
           <h3>Digitalne tehnologije</h3>
           <p class="area__lead area__value">Softver i automatizacija koji povezuju tehnologiju s konkretnim poslovnim potrebama.</p>
@@ -161,11 +218,11 @@
   <section class="brands paper" id="brendovi-sekcija">
     <div class="wrap">
       <aside class="brand brand--qul reveal" id="brendovi" aria-labelledby="qul-title">
-        <figure class="brand__media"><img src="/assets/qul/qul-night.webp" alt="QUL kućni poslužitelj, konceptualni prikaz" width="800" height="1080" loading="lazy" decoding="async"><figcaption class="label">Koncept proizvoda · U razvoju</figcaption></figure>
+        <figure class="brand__media"><img src="/assets/qul/qul-night.webp" srcset="/assets/qul/qul-night-560.webp 560w, /assets/qul/qul-night.webp 800w" sizes="(max-width: 960px) 100vw, 545px" alt="QUL kućni poslužitelj, konceptualni prikaz" width="800" height="1080" loading="lazy" decoding="async"><figcaption class="label">Koncept proizvoda · U razvoju</figcaption></figure>
         <div class="brand__copy">
           <p class="label brand__label">Vlastiti brend</p>
           <img class="brand__logo" src="/assets/qul/qul-logo-white.svg" alt="QUL" width="216" height="83">
-          <h3 id="qul-title">Keep it QUL.</h3>
+          <h2 class="brand__title" id="qul-title">Keep it QUL.</h2>
           <p class="brand__tag">Vaši podaci. Vaša infrastruktura. Vaša pravila.</p>
           <p>QUL je tehnološki brend tvrtke TEHNEO posvećen razvoju privatne računalne infrastrukture.</p>
           <p>Razvijamo uređaje i aplikacije za pohranu podataka, sigurnosne kopije, privatni oblak i lokalnu umjetnu inteligenciju. Cilj nam je omogućiti korisnicima veću kontrolu nad vlastitim digitalnim okruženjem i smanjiti ovisnost o vanjskim cloud servisima.</p>
