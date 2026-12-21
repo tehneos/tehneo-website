@@ -71,7 +71,7 @@ L = {
   contact_idx="Kontakt", contact_h="Razgovarajmo o tehnologiji.",
   contact_lead="Javite nam se za poslovnu suradnju, razvoj proizvoda, distribuciju ili zajednički tehnološki projekt.",
   copy="Kopiraj adresu e-pošte", copied="Adresa je kopirana",
-  topics_hint="Ili odaberite temu:", contact_btn="Razgovarajmo o suradnji",
+  topics_hint="Odaberite temu upita:", contact_btn="Razgovarajmo o suradnji",
   topics=["Poslovna partnerstva", "Tehnološki projekti", "Distribucija i dobavljači", "Infrastrukturna rješenja", "Opći upiti"],
   foot_line="Neovisna tehnološka tvrtka iz Hrvatske.",
   cols=["Poslovanje", "Tvrtka", "Kontakt"],
@@ -151,7 +151,7 @@ L = {
   contact_idx="Contact", contact_h="Let’s talk technology.",
   contact_lead="Get in touch about business partnerships, product development, distribution or joint technology projects.",
   copy="Copy email address", copied="Address copied",
-  topics_hint="Or choose a topic:", contact_btn="Let’s work together",
+  topics_hint="Choose a topic:", contact_btn="Let’s work together",
   topics=["Business partnerships", "Technology projects", "Distribution and suppliers", "Infrastructure solutions", "General enquiries"],
   foot_line="An independent technology company from Croatia.",
   cols=["Business", "Company", "Contact"],
@@ -316,7 +316,6 @@ def page(t):
         <h1 class="hero__msg">{e(t['hero_msg'])}</h1>
         <p class="hero__lead">{e(t['hero_lead'])}</p>
         <div class="hero__actions">
-          <a class="btn btn--lime" href="{e(mail(t['hero_subject']))}">{e(b1)} <span aria-hidden="true">{a1}</span></a>
           <a class="btn btn--ghost" href="#podrucja">{e(b2)} <span aria-hidden="true">{a2}</span></a>
         </div>
       </div>
@@ -405,7 +404,6 @@ def page(t):
         <h2>{e(t['contact_h'])}</h2>
         <p class="head__lead">{e(t['contact_lead'])}</p>
         <div class="mailrow">
-          <a class="btn btn--lime btn--big" href="{e(mail(t['hero_subject']))}">{e(t['contact_btn'])} <span aria-hidden="true">↗</span></a>
           <a class="contact__mail" href="mailto:info@tehneo.hr">info@tehneo.hr</a>
           <button class="copy" type="button" data-copy="info@tehneo.hr" data-done="{e(t['copied'])}" hidden>
             <span aria-hidden="true">⧉</span><span class="copy__text">{e(t['copy'])}</span>
