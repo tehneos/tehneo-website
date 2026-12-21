@@ -14,9 +14,10 @@ def mail(subject):
 L = {
  "hr": dict(
   lang="hr", path="/", other="/en/", locale="hr_HR",
-  title="TEHNEO — Od komponente do sustava",
+  title="TEHNEO | Računalni sustavi, infrastruktura i softver", locale_alt="en_GB",
+  og_alt="Logotip TEHNEO s natpisom Technology & Engineering",
+  qul_desc="QUL je tehnološki brend tvrtke TEHNEO posvećen razvoju privatne računalne infrastrukture.",
   desc="TEHNEO je neovisna hrvatska tehnološka tvrtka iz Osijeka koja razvija vlastite proizvode, računalne sustave, privatne servere i softverska rješenja.",
-  og_title="TEHNEO — Technology & Engineering",
   og_desc="Od komponente do sustava. Upoznajte TEHNEO, neovisnu tehnološku tvrtku iz Hrvatske.",
   slogan="Tehnologija sa svrhom.",
   skip="Preskoči na sadržaj", home="TEHNEO — naslovnica", menu="Izbornik",
@@ -59,9 +60,8 @@ L = {
          "Razvijamo uređaje i aplikacije za pohranu podataka, sigurnosne kopije, privatni oblak i lokalnu umjetnu inteligenciju. Cilj nam je omogućiti korisnicima veću kontrolu nad vlastitim digitalnim okruženjem i smanjiti ovisnost o vanjskim cloud servisima."],
   qul_alt="QUL kućni poslužitelj, konceptualni prikaz", qul_caption="Koncept proizvoda · U razvoju", qul_note="Prva generacija QUL uređaja trenutačno je u razvoju. Otvoreni smo za tehničke upite i razgovore s potencijalnim korisnicima i poslovnim partnerima.", qul_btn="Istražite QUL", qul_ask=("Pošaljite tehnički upit", "QUL – tehnički upit"),
   about_idx="O tvrtki TEHNEO", about_h="O tvrtki TEHNEO",
-  about_p=["TEHNEO je neovisna hrvatska tehnološka tvrtka iz Osijeka koja razvija vlastite proizvode, brendove i inženjerska rješenja.",
-           "Naše znanje obuhvaća elektroniku, računalni hardver, infrastrukturu i razvoj softvera. Sami odabiremo komponente, projektiramo sustave, pišemo softver i provjeravamo kako svi dijelovi rade zajedno.",
-           "Zato razvoj temeljimo na razumijevanju tehnologije, mogućnosti održavanja i kontinuiranom unapređenju sustava."],
+  about_p=["Tehneo je tehnološka tvrtka osnovana 2022. godine u Osijeku, usmjerena na računalni hardver, elektroniku i razvoj softverskih rješenja.",
+           "Naš rad obuhvaća dijagnostiku i testiranje hardvera, razvoj privatne računalne infrastrukture te vlastite tehnološke projekte, među kojima je i brend QUL."],
   place="Osijek, Hrvatska",
   values_idx="03 — Temeljne vrijednosti", values_h="Na čemu gradimo.",
   values=[("Tehnološka neovisnost", "Razvijamo vlastita znanja, proizvode i kompetencije kako bismo zadržali slobodu izbora tehnologija i smjera razvoja."),
@@ -94,9 +94,10 @@ L = {
  ),
  "en": dict(
   lang="en", path="/en/", other="/", locale="en_GB",
-  title="TEHNEO — From component to system",
+  title="TEHNEO | Computing, IT Infrastructure & Software", locale_alt="hr_HR",
+  og_alt="TEHNEO logo with the tagline Technology & Engineering",
+  qul_desc="QUL is a TEHNEO technology brand dedicated to private computing infrastructure.",
   desc="TEHNEO is an independent Croatian technology company from Osijek that develops its own products, computer systems, private servers and software solutions.",
-  og_title="TEHNEO — Technology & Engineering",
   og_desc="From component to system. Meet TEHNEO, an independent technology company from Croatia.",
   slogan="Technology with purpose.",
   skip="Skip to content", home="TEHNEO — home", menu="Menu",
@@ -139,9 +140,8 @@ L = {
          "We develop devices and applications for data storage, backup, private cloud and local artificial intelligence. Our goal is to give users more control over their own digital environment and to reduce their dependence on external cloud services."],
   qul_alt="QUL home server, concept render", qul_caption="Product concept · In development", qul_note="The first generation of QUL devices is currently in development. We welcome technical enquiries and conversations with prospective users and business partners.", qul_btn="Explore QUL", qul_ask=("Send a technical enquiry", "QUL – technical enquiry"),
   about_idx="About TEHNEO", about_h="About TEHNEO",
-  about_p=["TEHNEO is an independent Croatian technology company from Osijek that develops its own products, brands and engineering solutions.",
-           "Our expertise spans electronics, computer hardware, infrastructure and software development. We select the components, design the systems, write the software and verify how all the parts work together.",
-           "That is why our development is grounded in a deep understanding of the technology, maintainability and continuous improvement."],
+  about_p=["Tehneo is a technology company founded in Osijek, Croatia, in 2022, focused on computer hardware, electronics and software development.",
+           "Our work covers hardware diagnostics and testing, private computing infrastructure and our own technology projects, including the QUL brand."],
   place="Osijek, Croatia",
   values_idx="03 — Core values", values_h="What we build on.",
   values=[("Technological independence", "We develop our own knowledge, products and capabilities to keep the freedom to choose our technologies and the direction of our development."),
@@ -184,16 +184,23 @@ def arrow_split(s):
 
 def page(t):
     hr = t["lang"] == "hr"
-    ld = {
-        "@context": "https://schema.org", "@type": "Organization",
-        "name": "TEHNEO", "legalName": "Tehneo d.o.o. za proizvodnju i usluge",
-        "url": "https://www.tehneo.hr/", "logo": "https://www.tehneo.hr/android-chrome-512.png",
-        "slogan": t["slogan"], "email": "info@tehneo.hr", "taxID": "84386741609", "vatID": "HR84386741609",
-        "address": {"@type": "PostalAddress", "streetAddress": "Ulica Ivana Mažuranića 25", "postalCode": "31220",
-                    "addressLocality": "Višnjevac", "addressRegion": "Osječko-baranjska županija", "addressCountry": "HR"},
-        "brand": {"@type": "Brand", "name": "QUL", "url": QUL},
-        "knowsAbout": [a[0] for a in t["areas"]],
-    }
+    site = "https://www.tehneo.hr"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "@id": f"{site}/#organization",
+         "name": "TEHNEO", "legalName": "Tehneo d.o.o. za proizvodnju i usluge", "url": f"{site}/", "foundingDate": "2022",
+         "logo": {"@type": "ImageObject", "@id": f"{site}/#logo", "url": f"{site}/android-chrome-512.png", "width": 512, "height": 512},
+         "slogan": t["slogan"], "email": "info@tehneo.hr", "taxID": "84386741609", "vatID": "HR84386741609",
+         "address": {"@type": "PostalAddress", "streetAddress": "Ulica Ivana Mažuranića 25", "postalCode": "31220",
+                     "addressLocality": "Višnjevac", "addressRegion": "Osječko-baranjska županija", "addressCountry": "HR"},
+         "brand": {"@id": f"{site}/#qul"},
+         "knowsAbout": [a[0] for a in t["areas"]]},
+        {"@type": "Brand", "@id": f"{site}/#qul", "name": "QUL", "url": QUL, "slogan": "Keep it QUL.", "description": t["qul_desc"]},
+        {"@type": "WebSite", "@id": f"{site}/#website", "url": f"{site}/", "name": "TEHNEO", "inLanguage": ["hr", "en"],
+         "publisher": {"@id": f"{site}/#organization"}},
+        {"@type": "WebPage", "@id": f"{site}{t['path']}#webpage", "url": f"{site}{t['path']}", "name": t["title"], "description": t["desc"],
+         "inLanguage": t["lang"], "isPartOf": {"@id": f"{site}/#website"}, "about": {"@id": f"{site}/#organization"},
+         "primaryImageOfPage": {"@type": "ImageObject", "url": f"{site}/assets/og-image.png", "width": 1200, "height": 630}},
+    ]}
     nav = t["nav"]
     links = ["#podrucja", "#nit", "#vrijednosti", "#kontakt"]
     cur = ' aria-current="page"'
@@ -218,7 +225,7 @@ def page(t):
             cta = (f'<a class="service service--plain" href="{e(mail(t["cta_project"][1]))}">'
                    f'<span>{e(t["cta_project"][0])}</span><span aria-hidden="true">↗</span></a>')
         areas.append(f"""        <article class="area reveal">
-          <div class="area__photo"><img src="/assets/img/{photos[i]}.webp" alt="" width="618" height="618" loading="lazy" decoding="async"></div>
+          <div class="area__photo"><img src="/assets/img/{photos[i]}.webp" srcset="/assets/img/{photos[i]}-400.webp 400w, /assets/img/{photos[i]}.webp 618w" sizes="(max-width: 960px) 100vw, 380px" alt="" width="618" height="618" loading="lazy" decoding="async"></div>
           {('<p class="label area__no">' + brand.strip() + '</p>') if brand else ''}
           <h3>{e(h)}</h3>
           <p class="area__lead area__value">{e(outcome)}</p>
@@ -268,14 +275,21 @@ def page(t):
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{t['locale']}">
+<meta property="og:locale:alternate" content="{t['locale_alt']}">
 <meta property="og:site_name" content="TEHNEO">
 <meta property="og:url" content="https://www.tehneo.hr{t['path']}">
-<meta property="og:title" content="{e(t['og_title'])}">
+<meta property="og:title" content="{e(t['title'])}">
 <meta property="og:description" content="{e(t['og_desc'])}">
 <meta property="og:image" content="https://www.tehneo.hr/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(t['og_alt'])}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(t['title'])}">
+<meta name="twitter:description" content="{e(t['og_desc'])}">
+<meta name="twitter:image" content="https://www.tehneo.hr/assets/og-image.png">
+<meta name="twitter:image:alt" content="{e(t['og_alt'])}">
 
 <link rel="preload" href="/assets/img/hero.webp" as="image" type="image/webp">
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
@@ -358,11 +372,11 @@ def page(t):
   <section class="brands paper" id="brendovi-sekcija">
     <div class="wrap">
       <aside class="brand brand--qul reveal" id="brendovi" aria-labelledby="qul-title">
-        <figure class="brand__media"><img src="/assets/qul/qul-night.webp" alt="{e(t['qul_alt'])}" width="800" height="1080" loading="lazy" decoding="async"><figcaption class="label">{e(t['qul_caption'])}</figcaption></figure>
+        <figure class="brand__media"><img src="/assets/qul/qul-night.webp" srcset="/assets/qul/qul-night-560.webp 560w, /assets/qul/qul-night.webp 800w" sizes="(max-width: 960px) 100vw, 545px" alt="{e(t['qul_alt'])}" width="800" height="1080" loading="lazy" decoding="async"><figcaption class="label">{e(t['qul_caption'])}</figcaption></figure>
         <div class="brand__copy">
           <p class="label brand__label">{e(t['brands_label'])}</p>
           <img class="brand__logo" src="/assets/qul/qul-logo-white.svg" alt="QUL" width="216" height="83">
-          <h3 id="qul-title">Keep it QUL.</h3>
+          <h2 class="brand__title" id="qul-title">Keep it QUL.</h2>
           <p class="brand__tag">{e(t['qul_tag'])}</p>
 {qul_p}
           <p class="brand__note"><span class="node"></span>{e(t['qul_note'])}</p>
