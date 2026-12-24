@@ -4,6 +4,14 @@ Usage (from the repo root): python3 -I tools/build_docs.py .
 import sys
 
 ROOT = sys.argv[1]
+
+# Cache-busting: CSS/JS URLs carry a short hash of the file, so a visitor's cached
+# stylesheet never pairs with newer HTML.
+import hashlib as _hl, os as _os
+def _ver(rel):
+    with open(_os.path.join(ROOT, rel), "rb") as fh:
+        return _hl.sha1(fh.read()).hexdigest()[:8]
+CSS_V, JS_V = _ver("css/tehneo.css"), _ver("js/site.js")
 TODO = '<mark class="todo">[upisati]</mark>'
 
 def page(slug, title, desc, label, h1, body):
@@ -21,8 +29,8 @@ def page(slug, title, desc, label, h1, body):
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1C2023">
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/tehneo.css">
-<script src="/js/site.js" defer></script>
+<link rel="stylesheet" href="/css/tehneo.css?v={CSS_V}">
+<script src="/js/site.js?v={JS_V}" defer></script>
 </head>
 <body>
 

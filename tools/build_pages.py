@@ -6,6 +6,14 @@ from html import escape
 from urllib.parse import quote
 
 ROOT = sys.argv[1]
+
+# Cache-busting: CSS/JS URLs carry a short hash of the file, so a visitor's cached
+# stylesheet never pairs with newer HTML.
+import hashlib as _hl, os as _os
+def _ver(rel):
+    with open(_os.path.join(ROOT, rel), "rb") as fh:
+        return _hl.sha1(fh.read()).hexdigest()[:8]
+CSS_V, JS_V = _ver("css/tehneo.css"), _ver("js/site.js")
 QUL = "https://qul.hr/"
 
 # Christmas decoration: shown 24 Dec – 6 Jan (visitor's local date), or with ?xmas=1
@@ -326,8 +334,8 @@ def page(t):
 
 <link rel="preload" href="/assets/img/hero.webp" as="image" type="image/webp">
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/tehneo.css">
-<script src="/js/site.js" defer></script>
+<link rel="stylesheet" href="/css/tehneo.css?v={CSS_V}">
+<script src="/js/site.js?v={JS_V}" defer></script>
 <script>{XMAS_JS}</script>
 
 <script type="application/ld+json">
