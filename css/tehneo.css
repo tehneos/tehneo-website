@@ -759,3 +759,15 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
 }
 .nf .btn--lime { color: var(--ink); }
 .nf .btn--ink { color: var(--paper); }
+
+/* ==========================================================================
+   Christmas: PCB tree in the hero, 24 Dec – 6 Jan (class set in <head>)
+   ========================================================================== */
+.hero__xmas, .hero__greet { display: none; }
+.xmas .hero__plain { display: none; }
+.xmas .hero__xmas { display: block; }
+.xmas .hero__greet { display: flex; align-items: center; gap: 12px; margin-top: 32px; font: 500 13px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #c9ccc8; }
+.hero__greet .node { background: var(--lime); }
+.circuit .led { fill: var(--lime); animation: twinkle 2.4s ease-in-out infinite backwards; }
+.circuit.tree .dot--origin { transform-origin: 210px 70px; }
+@keyframes twinkle { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
