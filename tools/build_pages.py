@@ -8,6 +8,37 @@ from urllib.parse import quote
 ROOT = sys.argv[1]
 QUL = "https://qul.hr/"
 
+# Christmas decoration: shown 24 Dec – 6 Jan (visitor's local date), or with ?xmas=1
+XMAS_JS = "(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if(!((m===11&&n>=24)||(m===0&&n<=6)||/[?&]xmas=1/.test(location.search)))return;document.documentElement.classList.add('xmas');var f={'image/svg+xml':'favicon.svg'};document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]').forEach(function(l){l.href='/assets/xmas/'+(l.rel==='apple-touch-icon'?'apple-touch-icon.png':(f[l.type]||'favicon.ico'))})})();"
+XMAS_SVG = """        <svg viewBox="50 50 320 395" class="circuit tree" aria-hidden="true">
+          <path class="trace" d="M210 84 V430" />
+          <path class="trace" d="M210 140 L180 170 H150" />
+          <path class="trace" d="M210 140 L240 170 H270" />
+          <path class="trace" d="M210 205 L170 245 H110" />
+          <path class="trace" d="M210 205 L250 245 H310" />
+          <path class="trace" d="M210 270 L160 320 H70" />
+          <path class="trace" d="M210 270 L260 320 H350" />
+          <path class="trace" d="M210 335 L150 395 H30" />
+          <path class="trace" d="M210 335 L270 395 H390" />
+          <path class="trace" d="M150 430 H270" />
+          <circle class="dot" cx="150" cy="430" r="5" /><circle class="dot" cx="270" cy="430" r="5" />
+          <circle class="led" cx="150" cy="170" r="7" style="animation-delay:2.00s" />
+          <circle class="led" cx="270" cy="170" r="7" style="animation-delay:2.37s" />
+          <circle class="led" cx="110" cy="245" r="7" style="animation-delay:2.74s" />
+          <circle class="led" cx="140" cy="245" r="7" style="animation-delay:3.11s" />
+          <circle class="led" cx="310" cy="245" r="7" style="animation-delay:3.48s" />
+          <circle class="led" cx="280" cy="245" r="7" style="animation-delay:3.85s" />
+          <circle class="led" cx="70" cy="320" r="7" style="animation-delay:4.22s" />
+          <circle class="led" cx="115" cy="320" r="7" style="animation-delay:2.19s" />
+          <circle class="led" cx="350" cy="320" r="7" style="animation-delay:2.56s" />
+          <circle class="led" cx="305" cy="320" r="7" style="animation-delay:2.93s" />
+          <circle class="led" cx="30" cy="395" r="7" style="animation-delay:3.30s" />
+          <circle class="led" cx="90" cy="395" r="7" style="animation-delay:3.67s" />
+          <circle class="led" cx="390" cy="395" r="7" style="animation-delay:4.04s" />
+          <circle class="led" cx="330" cy="395" r="7" style="animation-delay:2.01s" />
+          <circle class="dot dot--origin" cx="210" cy="70" r="13.6" />
+        </svg>"""
+
 def mail(subject):
     return "mailto:info@tehneo.hr?subject=" + quote(subject)
 
@@ -24,6 +55,7 @@ L = {
   nav_main="Glavna navigacija", nav_foot="Navigacija u podnožju",
   nav=["Područja poslovanja", "QUL", "O nama", "Kontakt"],
   hero_msg="Od komponente do sustava.",
+  xmas="Sretan Božić<br>i sretna<br>nova 2027.",
   hero_lead="Računalni sustavi, privatna infrastruktura i softver projektirani za pouzdanost, prilagodljivost i dugoročnu održivost.",
   hero_btn=["Razgovarajmo o suradnji ↗", "Istražite naša područja ↘"], hero_subject="Poslovna suradnja",
   outcomes=["Dijagnostika, testiranje i popravak računala i elektronike te računala sastavljena po mjeri.",
@@ -104,6 +136,7 @@ L = {
   nav_main="Main navigation", nav_foot="Footer navigation",
   nav=["Business areas", "QUL", "About us", "Contact"],
   hero_msg="From component to system.",
+  xmas="Merry Christmas<br>and a happy<br>2027.",
   hero_lead="Computer systems, private infrastructure and software engineered for reliability, adaptability and long-term sustainability.",
   hero_btn=["Let’s work together ↗", "Explore our areas ↘"], hero_subject="Business partnership",
   outcomes=["Diagnostics, testing and repair of computers and electronics, plus custom-built PCs.",
@@ -295,6 +328,7 @@ def page(t):
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/tehneo.css">
 <script src="/js/site.js" defer></script>
+<script>{XMAS_JS}</script>
 
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=2)}
@@ -307,7 +341,8 @@ def page(t):
 <header class="top" id="top">
   <div class="wrap top__in">
     <a class="top__brand" href="{t['path']}" aria-label="{e(t['home'])}">
-      <img src="/assets/logo/tehneo-horizontal-notagline-color-on-dark.svg" alt="TEHNEO" width="177" height="50">
+      <img class="logo-std" src="/assets/logo/tehneo-horizontal-notagline-color-on-dark.svg" alt="TEHNEO" width="177" height="50">
+      <img class="logo-xmas" src="/assets/xmas/logo-on-dark.svg" alt="TEHNEO" width="177" height="50">
     </a>
     <button class="top__toggle" aria-expanded="false" aria-controls="nav" aria-label="{e(t['menu'])}"><i></i><i></i></button>
     <nav class="top__nav" id="nav" aria-label="{e(t['nav_main'])}">
@@ -334,7 +369,11 @@ def page(t):
       </div>
 
       <!-- The T mark's stem continues as a bus that feeds the three areas -->
-      <figure class="hero__diagram" aria-hidden="true">
+      <div class="hero__diagram hero__xmas">
+{XMAS_SVG}
+        <p class="hero__greet">{t['xmas']}</p>
+      </div>
+      <figure class="hero__diagram hero__plain" aria-hidden="true">
         <svg viewBox="0 0 420 520" class="circuit">
           <g class="circuit__mark">
             <path d="M111 266 V77 H10 V10 H280 V77 H178 V248" transform="translate(70 0) scale(.62)" />

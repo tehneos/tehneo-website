@@ -537,3 +537,20 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
 @media (min-width: 961px) {
   .hero__grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
 }
+
+/* ==========================================================================
+   Christmas: PCB tree in the hero, 24 Dec – 6 Jan (class set in <head>)
+   ========================================================================== */
+@font-face { font-family: "Tehneo Script"; src: url("/assets/fonts/xmas-script.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+.hero__xmas { display: none; }
+.xmas .hero__plain { display: none; }
+.xmas .hero__xmas { display: flex; align-items: center; gap: clamp(8px, 2vw, 24px); width: min(100%, 480px); }
+.hero__xmas .tree { flex: 0 1 55%; min-width: 0; }
+.hero__greet { margin: 0 0 8% 0; font: 500 clamp(22px, 2.3vw, 32px)/1.2 "Tehneo Script", cursive; white-space: nowrap; color: var(--paper); transform: rotate(-4deg); opacity: 0; animation: pop .8s var(--ease) 2.2s forwards; }
+@media (max-width: 960px) { .xmas .hero__xmas { width: min(100%, 420px); } }
+.circuit .led { fill: var(--lime); animation: twinkle 2.4s ease-in-out infinite backwards; }
+.circuit.tree .dot--origin { transform-origin: 210px 70px; }
+@keyframes twinkle { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+.logo-xmas { display: none; }
+.xmas .top__brand .logo-std { display: none; }
+.xmas .top__brand .logo-xmas { display: block; }
