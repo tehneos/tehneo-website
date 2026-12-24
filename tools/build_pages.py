@@ -10,7 +10,7 @@ QUL = "https://qul.hr/"
 
 # Christmas decoration: shown 24 Dec – 6 Jan (visitor's local date), or with ?xmas=1
 XMAS_JS = "(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if((m===11&&n>=24)||(m===0&&n<=6)||/[?&]xmas=1/.test(location.search))document.documentElement.classList.add('xmas')})();"
-XMAS_SVG = """        <svg viewBox="0 0 420 520" class="circuit tree">
+XMAS_SVG = """        <svg viewBox="50 50 320 395" class="circuit tree" aria-hidden="true">
           <path class="trace" d="M210 84 V430" />
           <path class="trace" d="M210 140 L180 170 H150" />
           <path class="trace" d="M210 140 L240 170 H270" />
@@ -55,7 +55,7 @@ L = {
   nav_main="Glavna navigacija", nav_foot="Navigacija u podnožju",
   nav=["Područja poslovanja", "QUL", "O nama", "Kontakt"],
   hero_msg="Od komponente do sustava.",
-  xmas="Sretan Božić i sretna nova 2027.",
+  xmas="Sretan Božić<br>i sretna<br>nova 2027.",
   hero_lead="Računalni sustavi, privatna infrastruktura i softver projektirani za pouzdanost, prilagodljivost i dugoročnu održivost.",
   hero_btn=["Razgovarajmo o suradnji ↗", "Istražite naša područja ↘"], hero_subject="Poslovna suradnja",
   outcomes=["Dijagnostika, testiranje i popravak računala i elektronike, sastavljanje računala po mjeri te nabava i konfiguracija opreme.",
@@ -136,7 +136,7 @@ L = {
   nav_main="Main navigation", nav_foot="Footer navigation",
   nav=["Business areas", "QUL", "About us", "Contact"],
   hero_msg="From component to system.",
-  xmas="Merry Christmas and a happy 2027.",
+  xmas="Merry Christmas<br>and a happy<br>2027.",
   hero_lead="Computer systems, private infrastructure and software engineered for reliability, adaptability and long-term sustainability.",
   hero_btn=["Let’s work together ↗", "Explore our areas ↘"], hero_subject="Business partnership",
   outcomes=["Diagnostics, testing and repair of computers and electronics, custom-built PCs, and equipment sourcing and configuration.",
@@ -366,13 +366,13 @@ def page(t):
         <div class="hero__actions">
           <a class="btn btn--ghost" href="#podrucja">{e(b2)} <span aria-hidden="true">{a2}</span></a>
         </div>
-        <p class="hero__greet"><span class="node" aria-hidden="true"></span>{e(t['xmas'])}</p>
       </div>
 
       <!-- The T mark's stem continues as a bus that feeds the three areas -->
-      <figure class="hero__diagram hero__xmas" aria-hidden="true">
+      <div class="hero__diagram hero__xmas">
 {XMAS_SVG}
-      </figure>
+        <p class="hero__greet">{t['xmas']}</p>
+      </div>
       <figure class="hero__diagram hero__plain" aria-hidden="true">
         <svg viewBox="0 0 420 520" class="circuit">
           <g class="circuit__mark">
