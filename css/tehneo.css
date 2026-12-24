@@ -773,3 +773,6 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
 .circuit .led { fill: var(--lime); animation: twinkle 2.4s ease-in-out infinite backwards; }
 .circuit.tree .dot--origin { transform-origin: 210px 70px; }
 @keyframes twinkle { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+.logo-xmas { display: none; }
+.xmas .top__brand .logo-std { display: none; }
+.xmas .top__brand .logo-xmas { display: block; }

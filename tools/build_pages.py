@@ -9,7 +9,7 @@ ROOT = sys.argv[1]
 QUL = "https://qul.hr/"
 
 # Christmas decoration: shown 24 Dec – 6 Jan (visitor's local date), or with ?xmas=1
-XMAS_JS = "(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if((m===11&&n>=24)||(m===0&&n<=6)||/[?&]xmas=1/.test(location.search))document.documentElement.classList.add('xmas')})();"
+XMAS_JS = "(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if(!((m===11&&n>=24)||(m===0&&n<=6)||/[?&]xmas=1/.test(location.search)))return;document.documentElement.classList.add('xmas');var f={'image/svg+xml':'favicon.svg'};document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]').forEach(function(l){l.href='/assets/xmas/'+(l.rel==='apple-touch-icon'?'apple-touch-icon.png':(f[l.type]||'favicon.ico'))})})();"
 XMAS_SVG = """        <svg viewBox="50 50 320 395" class="circuit tree" aria-hidden="true">
           <path class="trace" d="M210 84 V430" />
           <path class="trace" d="M210 140 L180 170 H150" />
@@ -341,7 +341,8 @@ def page(t):
 <header class="top" id="top">
   <div class="wrap top__in">
     <a class="top__brand" href="{t['path']}" aria-label="{e(t['home'])}">
-      <img src="/assets/logo/tehneo-horizontal-notagline-color-on-dark.svg" alt="TEHNEO" width="177" height="50">
+      <img class="logo-std" src="/assets/logo/tehneo-horizontal-notagline-color-on-dark.svg" alt="TEHNEO" width="177" height="50">
+      <img class="logo-xmas" src="/assets/xmas/logo-on-dark.svg" alt="TEHNEO" width="177" height="50">
     </a>
     <button class="top__toggle" aria-expanded="false" aria-controls="nav" aria-label="{e(t['menu'])}"><i></i><i></i></button>
     <nav class="top__nav" id="nav" aria-label="{e(t['nav_main'])}">

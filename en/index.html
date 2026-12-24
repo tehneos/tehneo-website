@@ -38,7 +38,7 @@
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/tehneo.css">
 <script src="/js/site.js" defer></script>
-<script>(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if((m===11&&n>=24)||(m===0&&n<=6)||/[?&]xmas=1/.test(location.search))document.documentElement.classList.add('xmas')})();</script>
+<script>(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if(!((m===11&&n>=24)||(m===0&&n<=6)||/[?&]xmas=1/.test(location.search)))return;document.documentElement.classList.add('xmas');var f={'image/svg+xml':'favicon.svg'};document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]').forEach(function(l){l.href='/assets/xmas/'+(l.rel==='apple-touch-icon'?'apple-touch-icon.png':(f[l.type]||'favicon.ico'))})})();</script>
 
 <script type="application/ld+json">
 {
@@ -131,7 +131,8 @@
 <header class="top" id="top">
   <div class="wrap top__in">
     <a class="top__brand" href="/en/" aria-label="TEHNEO — home">
-      <img src="/assets/logo/tehneo-horizontal-notagline-color-on-dark.svg" alt="TEHNEO" width="177" height="50">
+      <img class="logo-std" src="/assets/logo/tehneo-horizontal-notagline-color-on-dark.svg" alt="TEHNEO" width="177" height="50">
+      <img class="logo-xmas" src="/assets/xmas/logo-on-dark.svg" alt="TEHNEO" width="177" height="50">
     </a>
     <button class="top__toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
     <nav class="top__nav" id="nav" aria-label="Main navigation">
