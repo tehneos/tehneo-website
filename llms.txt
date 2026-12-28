@@ -18,7 +18,7 @@ QUL je tehnološki brend tvrtke TEHNEO posvećen privatnoj računalnoj infrastru
 ## Podaci o tvrtki
 
 - Naziv: Tehneo d.o.o. za proizvodnju i usluge
-- Sjedište: Ulica Ivana Mažuranića 25, 31220 Višnjevac (Osijek), Hrvatska
+- Područje: Osijek, Osječko-baranjska županija, Hrvatska
 - OIB: 84386741609
 - MBS: 030268230, Trgovački sud u Osijeku
 - E-pošta: info@tehneo.hr
