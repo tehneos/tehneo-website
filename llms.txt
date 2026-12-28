@@ -1,0 +1,32 @@
+# TEHNEO
+
+> TEHNEO (Tehneo d.o.o.) je neovisna hrvatska tehnološka tvrtka iz Osijeka, osnovana 2022. godine. Bavi se računalnim hardverom i elektronikom, privatnom računalnom infrastrukturom i razvojem softvera. Vlastiti brend tvrtke je QUL, čija je prva generacija uređaja trenutačno u razvoju.
+> TEHNEO (Tehneo d.o.o.) is an independent Croatian technology company from Osijek, founded in 2022, working in computer hardware and electronics, private computing infrastructure and software development. Its own brand is QUL; the first generation of QUL devices is currently in development.
+
+## Područja poslovanja
+
+- **Računalstvo i elektronika:** dijagnostika, testiranje i popravak računala i elektronike te računala sastavljena po mjeri.
+- **Privatna infrastruktura:** kućni i poslovni serveri, pohrana i sigurnosne kopije podataka, kroz vlastiti brend QUL.
+- **Digitalne tehnologije:** razvoj softvera, povezivanje sustava i automatizacija poslovnih procesa.
+
+## QUL
+
+QUL je tehnološki brend tvrtke TEHNEO posvećen privatnoj računalnoj infrastrukturi: uređaji i aplikacije za pohranu podataka, sigurnosne kopije, privatni oblak i lokalnu umjetnu inteligenciju. QUL nije zasebna pravna osoba. Prva generacija QUL uređaja je u razvoju i još se ne prodaje.
+
+- [QUL](https://qul.hr/)
+
+## Podaci o tvrtki
+
+- Naziv: Tehneo d.o.o. za proizvodnju i usluge
+- Sjedište: Ulica Ivana Mažuranića 25, 31220 Višnjevac (Osijek), Hrvatska
+- OIB: 84386741609
+- MBS: 030268230, Trgovački sud u Osijeku
+- E-pošta: info@tehneo.hr
+- Web: https://www.tehneo.hr/
+
+## Stranice
+
+- [Naslovnica (HR)](https://www.tehneo.hr/): područja poslovanja, QUL, o tvrtki i kontakt
+- [Homepage (EN)](https://www.tehneo.hr/en/): business areas, QUL, about and contact
+- [Pravni podaci](https://www.tehneo.hr/pravni-podaci/): službeni podaci o društvu
+- [Politika privatnosti](https://www.tehneo.hr/privatnost/)
