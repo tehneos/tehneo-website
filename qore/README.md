@@ -1,7 +1,7 @@
 # Qore servis (qore.hr), pregled
 
 Očišćena verzija stranice: samo računala, laptopi i njihovi dijelovi. Obični HTML, CSS i JavaScript, bez builda.
-Mapa je u `.vercelignore`, pa se ne objavljuje na tehneo.hr.
+Vercel projekt: `qore-servis` (korijenska mapa `qore`). Na tehneo.hr se `/qore` preusmjerava na početnu (`vercel.json` u korijenu).
 
 Prije objave:
 - upisati sve što je označeno s `[UPISATI`, telefon i WhatsApp te vratiti `tel:` i `wa.me` poveznice
