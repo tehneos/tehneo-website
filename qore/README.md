@@ -10,6 +10,6 @@ Prije objave:
 - zamijeniti nacrt karte na `kontakt.html`
 - ukloniti `noindex` iz svih stranica
 
-`pocetna-nova.html` je prijedlog nove početne: odabir problema (popravak, nadogradnja ili novo), Danas se isplati, Insight i servis. Još nije objavljena na Vercelu. Cijene servisa označene su s `[UPISATI cijenu]`.
+`pocetna-nova.html` je prijedlog početne za Qore kao tehnološki vodič (vodiči, hardver i cijene, testiranja, usluge), a `vodic-*.html` su prva tri vodiča. Još nisu objavljeni na Vercelu. Vodiče prije objave mora pregledati serviser. Cijene servisa označene su s `[UPISATI cijenu]`.
 Cijene su ručno upisane iz baze Chipodexa: stanje 26. i 28. 12. 2026. Prije objave treba ih povezati s bazom i svaki dan potvrditi izbor.
 Tvrdnja „Nijedna trgovina nam nije platila” mora se promijeniti čim se uvedu partnerske poveznice.
