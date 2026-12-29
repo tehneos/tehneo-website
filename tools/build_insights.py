@@ -376,6 +376,8 @@ def head(lang, title, desc, url, og_image, og_type, ld, extra="", noindex=False)
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/tehneo.css?v={CSS_V}">
 <script src="/js/site.js?v={JS_V}" defer></script>
+<script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 {''.join(f'{chr(10)}<script type="application/ld+json">{chr(10)}{json.dumps(x, ensure_ascii=False, indent=2)}{chr(10)}</script>' for x in ld)}
 </head>
 <body>
