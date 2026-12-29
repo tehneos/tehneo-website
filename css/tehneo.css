@@ -554,3 +554,14 @@ section:not(.hero) { padding: clamp(80px, 11vw, 140px) 0; }
 .logo-xmas { display: none; }
 .xmas .top__brand .logo-std { display: none; }
 .xmas .top__brand .logo-xmas { display: block; }
+
+/* ==========================================================================
+   Partner programmes — logos shown as supplied, on white tiles with clear space
+   ========================================================================== */
+section.partners { padding: clamp(64px, 8vw, 104px) 0; border-top: 1px solid var(--line-light); }
+.partners__list { display: flex; flex-wrap: wrap; gap: 40px 48px; margin: 40px 0 0; padding: 0; list-style: none; }
+.partner { max-width: 100%; }
+.partner__logo { display: inline-block; max-width: 100%; padding: 45px; background: #fff; border-radius: 4px; }
+.partner__logo img { display: block; width: 260px; max-width: 100%; height: auto; }
+.partner__text { margin: 18px 0 0; max-width: 350px; font-size: 15.5px; line-height: 1.5; }
+.partners__tm { margin: 48px 0 0; font-size: 12px; line-height: 1.5; color: var(--steel); }

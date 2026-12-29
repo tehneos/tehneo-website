@@ -14,6 +14,16 @@ def _ver(rel):
     with open(_os.path.join(ROOT, rel), "rb") as fh:
         return _hl.sha1(fh.read()).hexdigest()[:8]
 CSS_V, JS_V = _ver("css/tehneo.css"), _ver("js/site.js")
+
+# Partner programmes: one entry per logo, shown in order. Logos are shown as supplied
+# (no recolouring, cropping, effects or links), each on a white tile with clear space.
+PARTNERS = [
+    dict(src="/assets/partners/intel-partner-builder-square-800.png", w=260, h=260,
+         alt="Intel Partner – Builder",
+         hr="Tehneo je član programa Intel® Partner Alliance.",
+         en="Tehneo is a member of the Intel® Partner Alliance program."),
+]
+
 QUL = "https://qul.hr/"
 
 # Christmas decoration: shown 24 Dec – 6 Jan (visitor's local date), or with ?xmas=1
@@ -108,6 +118,8 @@ L = {
           ("Inženjerska preciznost", "Tehničke odluke temeljimo na mjerenjima, testiranju i provjerljivim rezultatima. Jednaku pažnju posvećujemo pojedinačnoj komponenti i cjelovitom sustavu."),
           ("Kontrola nad podacima", "Vjerujemo da korisnici trebaju imati mogućnost odlučivati gdje se njihovi podaci pohranjuju, kako se obrađuju i tko im može pristupiti."),
           ("Dugoročna održivost", "Projektiramo sustave koje je moguće održavati, popravljati i nadograđivati. Razmišljamo o njihovoj uporabnoj vrijednosti tijekom cijelog životnog ciklusa.")],
+  partners_h="Partnerski programi",
+  partners_tm="Intel i Intelov logotip žigovi su tvrtke Intel Corporation ili njezinih podružnica.",
   contact_idx="Kontakt", contact_h="Razgovarajmo o tehnologiji.",
   contact_lead="Javite nam se za poslovnu suradnju, razvoj proizvoda, distribuciju ili zajednički tehnološki projekt.",
   copy="Kopiraj adresu e-pošte", copied="Adresa je kopirana",
@@ -189,6 +201,8 @@ L = {
           ("Engineering precision", "We base technical decisions on measurements, testing and verifiable results. We give the same attention to a single component as to the complete system."),
           ("Control over data", "We believe users should be able to decide where their data is stored, how it is processed and who can access it."),
           ("Long-term sustainability", "We design systems that can be maintained, repaired and upgraded, and we consider their practical value across their entire life cycle.")],
+  partners_h="Partner programmes",
+  partners_tm="Intel and the Intel logo are trademarks of Intel Corporation or its subsidiaries.",
   contact_idx="Contact", contact_h="Let’s talk technology.",
   contact_lead="Get in touch about business partnerships, product development, distribution or joint technology projects.",
   copy="Copy email address", copied="Address copied",
@@ -225,6 +239,11 @@ def arrow_split(s):
 
 def page(t):
     hr = t["lang"] == "hr"
+    partners_html = "\n".join(
+        '        <li class="partner">\n'
+        f'          <div class="partner__logo"><img src="{p["src"]}" alt="{e(p["alt"])}" width="{p["w"]}" height="{p["h"]}" loading="lazy" decoding="async"></div>\n'
+        f'          <p class="partner__text">{e(p["hr" if hr else "en"])}</p>\n'
+        '        </li>' for p in PARTNERS)
     site = "https://www.tehneo.hr"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": f"{site}/#organization",
@@ -474,6 +493,19 @@ def page(t):
 {topics}
         </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- Partner programmes -->
+  <section class="partners paper" id="partneri" aria-labelledby="partneri-h">
+    <div class="wrap">
+      <header class="head">
+        <h2 id="partneri-h">{e(t['partners_h'])}</h2>
+      </header>
+      <ul class="partners__list">
+{partners_html}
+      </ul>
+      <p class="partners__tm">{e(t['partners_tm'])}</p>
     </div>
   </section>
 
