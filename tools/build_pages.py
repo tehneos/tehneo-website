@@ -10,6 +10,11 @@ ROOT = sys.argv[1]
 # Cache-busting: CSS/JS URLs carry a short hash of the file, so a visitor's cached
 # stylesheet never pairs with newer HTML.
 import hashlib as _hl, os as _os
+def _ver(rel):
+    with open(_os.path.join(ROOT, rel), "rb") as fh:
+        return _hl.sha1(fh.read()).hexdigest()[:8]
+CSS_V, JS_V = _ver("css/tehneo.css"), _ver("js/site.js")
+
 # Partner programmes: one entry per logo, shown in order. Logos are shown as supplied
 # (no recolouring, cropping, effects or links), each on a white tile with clear space.
 PARTNERS = [
@@ -19,10 +24,6 @@ PARTNERS = [
          en="Tehneo is a member of the Intel® Partner Alliance program."),
 ]
 
-def _ver(rel):
-    with open(_os.path.join(ROOT, rel), "rb") as fh:
-        return _hl.sha1(fh.read()).hexdigest()[:8]
-CSS_V, JS_V = _ver("css/tehneo.css"), _ver("js/site.js")
 QUL = "https://qul.hr/"
 
 # Christmas decoration: shown 24 Dec – 6 Jan (visitor's local date), or with ?xmas=1
