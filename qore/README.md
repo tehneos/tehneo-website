@@ -12,4 +12,3 @@ Prije objave:
 
 Vodiče (`vodic-*.html`) prije objave mora pregledati serviser. Cijene servisa označene su s `[UPISATI cijenu]`.
 Cijene su ručno upisane iz baze Chipodexa: stanje 26. i 28. 12. 2026. Prije objave treba ih povezati s bazom i svaki dan potvrditi izbor.
-Tvrdnja „Nijedna trgovina nam nije platila” mora se promijeniti čim se uvedu partnerske poveznice.
