@@ -13,4 +13,4 @@ Prije objave:
 Vodiče (`vodic-*.html`) prije objave mora pregledati serviser. Cijene servisa označene su s `[UPISATI cijenu]`.
 Cijene su ručno upisane iz baze Chipodexa: stanje 26. i 28. 12. 2026. Prije objave treba ih povezati s bazom i svaki dan potvrditi izbor.
 Adrese su bez `.html` (`cleanUrls` u `vercel.json`). Za lokalni pregled treba poslužitelj koji to podržava. Novu stranicu dodati i u `sitemap.xml`.
-Obrasce šalje `api/upit.mjs` preko Resenda. Na Vercelu trebaju varijable `RESEND_API_KEY`, `UPITI_FROM` i `UPITI_TO`.
+Obrasce šalje `api/upit.mjs` preko Breva. Na Vercelu trebaju varijable `BREVO_API_KEY`, `UPITI_FROM` i `UPITI_TO`.
