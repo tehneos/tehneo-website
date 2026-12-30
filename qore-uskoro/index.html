@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qore: testovi, vodiči i servis računala | Uskoro</title>
+<meta name="description" content="Kupiti, nadograditi ili popraviti računalo? Uskoro objavljujemo testove, cijene i vodiče. Servis već radi, a uređaj možete poslati paketom.">
+<meta name="theme-color" content="#0e0f10">
+<link rel="canonical" href="https://qore.hr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hr_HR">
+<meta property="og:site_name" content="Qore">
+<meta property="og:url" content="https://qore.hr/">
+<meta property="og:title" content="Qore: kupiti, nadograditi ili popraviti računalo?">
+<meta property="og:description" content="Testovi, cijene i vodiči uskoro. Servis već radi.">
+<meta property="og:image" content="https://qore.hr/og.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-ext-wdth-normal.woff2)format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-wdth-normal.woff2)format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191-2193,U+2212}
+*{box-sizing:border-box;margin:0}
+html{background:#0e0f10;color:#ecebe6;font-family:Archivo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid #c6ff2e;outline-offset:4px;border-radius:4px}
+#ploca{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+main,footer{position:relative;width:100%;max-width:82.5rem;margin:auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+main{flex:1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:3rem;padding-block:3rem;margin-block:0}
+h1{font-stretch:118%;font-weight:600;font-size:clamp(2.3rem,5.1vw,4.6rem);line-height:1;letter-spacing:-.025em;text-wrap:balance}
+.uvod{margin-top:1.6rem;max-width:33rem;font-size:clamp(1.08rem,1.5vw,1.25rem);line-height:1.55;color:#b9bdc1}
+.servis{margin-top:2.6rem;padding-top:1.6rem;max-width:33rem;border-top:1px solid #2a2e32;line-height:1.55;color:#b9bdc1}
+.servis strong{color:#ecebe6;font-weight:600}
+.veze{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.3rem}
+.veze a{padding:.85rem 1.35rem;border:1px solid #3a3f44;border-radius:99px;background:#151719;text-decoration:none;font-weight:500;white-space:nowrap;transition:border-color .2s}
+.veze a:hover{border-color:#c6ff2e}
+.znak{justify-self:center;width:clamp(9rem,17vw,15rem);aspect-ratio:1}
+.znak svg{display:block;width:100%;height:100%;overflow:visible}
+.obris{stroke:#ecebe6;stroke-width:5;fill:#0e0f10;stroke-dasharray:1.1;animation:crtaj 1.3s cubic-bezier(.6,0,.2,1) both}
+.rep{animation-delay:.75s;animation-duration:.5s}
+.jezgra{fill:#c6ff2e;transform-box:fill-box;transform-origin:center;animation:upali .6s 1.1s cubic-bezier(.2,1.6,.4,1) both}
+.tekst>*{animation:digni .8s cubic-bezier(.2,.7,.2,1) both}
+.tekst>:nth-child(2){animation-delay:.12s}.tekst>:nth-child(3){animation-delay:.24s}
+@keyframes crtaj{from{stroke-dashoffset:1.1}to{stroke-dashoffset:0}}
+@keyframes upali{from{transform:scale(0)}}
+@keyframes digni{from{opacity:0;transform:translateY(18px)}}
+footer{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;justify-content:space-between;margin-block:0;padding-block:1.4rem;font-size:.85rem;color:#9aa0a6}
+footer a{text-underline-offset:3px}
+@media (max-width:52rem){main{grid-template-columns:1fr;align-content:center;gap:3.2rem;padding-block:4.5rem 2.5rem}.znak{order:-1;width:7.5rem;justify-self:center}.servis{margin-top:2rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="ploca" aria-hidden="true"></canvas>
+<main>
+<div class="tekst">
+<h1>Kupiti, nadograditi ili popraviti računalo?</h1>
+<p class="uvod">Qore uskoro objavljuje testove hardvera, cijene i&nbsp;vodiče koji pomažu odlučiti.</p>
+<div class="servis"><p><strong>Servis već radi.</strong> Uređaj pošaljite paketom iz cijele Hrvatske, a u&nbsp;Osijeku i&nbsp;okolici možemo doći po njega.</p>
+<div class="veze"><a href="tel:+385911755515">+385 91 175 5515</a><a href="https://wa.me/385911755515" rel="noopener">WhatsApp</a></div></div>
+</div>
+<div class="znak" id="znak"><svg viewBox="0 0 32 32" role="img" aria-label="Qore"><rect class="obris" pathLength="1" x="3.5" y="3.5" width="23" height="23" rx="6.5"/><path class="obris rep" pathLength="1" d="M21 21L30 30"/><rect class="jezgra" id="jezgra" x="11.5" y="11.5" width="7" height="7" rx="1"/></svg></div>
+</main>
+<footer><span>Tehneo d.o.o., Osijek, OIB 84386741609</span><a href="https://www.tehneo.hr/pravni-podaci/">Podaci o tvrtki</a></footer>
+<script>
+// Vodovi na ploči vode od rubova do čipa (logotipa). Signali putuju prema jezgri i ona zasvijetli.
+(() => {
+  const canvas = document.getElementById("ploca"), ctx = canvas.getContext("2d");
+  const znak = document.getElementById("znak");
+  const mirno = matchMedia("(prefers-reduced-motion: reduce)");
+  const slucajno = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+  let W, H, cx, cy, r, doseg, vodovi = [], signali = [], valovi = [], podloga, mis = null, okvir = 0, zadnje = 0, iduci = 0, pocetak = 0, rub = 0;
+
+  function slozi() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = document.documentElement.clientWidth; H = document.body.offsetHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const b = znak.getBoundingClientRect(), k = b.width / 32;
+    // Središte kvadrata u logotipu, bez repa slova Q.
+    cx = b.left + 15 * k; cy = b.top + scrollY + 15 * k; r = 14 * k;
+    // Vodovi ne prolaze iza teksta: na širokom zaslonu završe prije njega, na uskom izblijede iznad njega.
+    const uz = W < 832, tekst = document.querySelector(".tekst"), lijevo = cx - tekst.querySelector(".servis").getBoundingClientRect().right - 28;
+    rub = uz ? tekst.getBoundingClientRect().top + scrollY - 8 : 0;
+    doseg = Math.max(W * .62, 520);
+    vodovi = []; signali = []; valovi = [];
+    const n = uz ? 5 : 8, razmak = r * 1.5 / (n - 1), siri = uz ? 3 : 2.7;
+    [[1, 0], [0, 1], [-1, 0], [0, -1]].forEach(([dx, dy], s) => {
+      for (let i = 0; i < n; i++) {
+        const o = (i - (n - 1) / 2) * razmak, a = Math.abs(o);
+        // Rep slova Q izlazi dolje desno, ondje nema vodova.
+        if ((s === 0 || s === 1) && o > r * .5) continue;
+        const ravno = r * .28 + (r - a) * .75, koso = a * (siri - 1);
+        let kraj = r + ravno + koso + 40 + (.25 + slucajno(s * 20 + i) * .9) * doseg * .75;
+        if (s === 2 && !uz) kraj = Math.max(r + ravno + koso + 16, Math.min(kraj, lijevo * (.8 + .2 * slucajno(i + 90))));
+        const t = [[r + 4, o], [r + ravno, o], [r + ravno + koso, o * siri], [kraj, o * siri]]
+          .map(([u, v]) => [cx + (dx ? dx * u : v), cy + (dy ? dy * u : v)]);
+        const d = [0]; for (let j = 1; j < 4; j++) d[j] = d[j - 1] + Math.hypot(t[j][0] - t[j - 1][0], t[j][1] - t[j - 1][1]);
+        vodovi.push({ t, d, L: d[3] });
+      }
+    });
+    podloga = document.createElement("canvas"); podloga.width = canvas.width; podloga.height = canvas.height;
+    const p = podloga.getContext("2d"); p.setTransform(dpr, 0, 0, dpr, 0, 0);
+    crtajVodove(p, "#4a5157", 1.25);
+    p.globalCompositeOperation = "destination-in";
+    const g = p.createRadialGradient(cx, cy, r, cx, cy, doseg);
+    g.addColorStop(0, "#000"); g.addColorStop(.45, "rgba(0,0,0,.5)"); g.addColorStop(1, "transparent");
+    p.fillStyle = g; p.fillRect(0, 0, W, H);
+    if (rub) {
+      const v = p.createLinearGradient(0, rub - 60, 0, rub); v.addColorStop(0, "#000"); v.addColorStop(1, "transparent");
+      p.fillStyle = v; p.fillRect(0, 0, W, H);
+    }
+  }
+
+  function crtajVodove(c, boja, w) {
+    c.strokeStyle = c.fillStyle = boja; c.lineWidth = w; c.lineJoin = "round";
+    for (const { t } of vodovi) {
+      c.beginPath(); t.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke();
+      c.beginPath(); c.arc(t[3][0], t[3][1], 3.2, 0, 7); c.stroke();
+    }
+  }
+
+  function tocka({ t, d }, s) {
+    let j = 1; while (j < 3 && s > d[j]) j++;
+    const f = (s - d[j - 1]) / (d[j] - d[j - 1] || 1);
+    return [t[j - 1][0] + (t[j][0] - t[j - 1][0]) * f, t[j - 1][1] + (t[j][1] - t[j - 1][1]) * f];
+  }
+
+  function crtaj(sad) {
+    const dt = Math.min(sad - zadnje, 50); zadnje = sad;
+    ctx.clearRect(0, 0, W, H);
+    const ulaz = Math.min(1, (sad - pocetak) / 1800);
+    // Vodovi se pri učitavanju otkrivaju od čipa prema rubovima.
+    ctx.save();
+    if (ulaz < 1) { ctx.beginPath(); ctx.arc(cx, cy, r + (doseg * 1.2) * ulaz * ulaz, 0, 7); ctx.clip(); }
+    ctx.drawImage(podloga, 0, 0, W, H);
+    if (mis) {
+      ctx.save(); ctx.beginPath(); ctx.arc(mis[0], mis[1], 170, 0, 7); ctx.clip();
+      if (rub) { ctx.beginPath(); ctx.rect(0, 0, W, rub - 30); ctx.clip(); }
+      const g = ctx.createRadialGradient(mis[0], mis[1], 0, mis[0], mis[1], 170);
+      g.addColorStop(0, "rgba(198,255,46,.5)"); g.addColorStop(1, "rgba(198,255,46,0)");
+      crtajVodove(ctx, g, 1.25); ctx.restore();
+    }
+    ctx.restore();
+
+    if (ulaz === 1 && sad > iduci && signali.length < 7) {
+      const slobodni = vodovi.filter((v) => !signali.some((s) => s.v === v));
+      const v = slobodni[Math.floor(Math.random() * slobodni.length)];
+      signali.push({ v, s: v.L, b: .2 + Math.random() * .16 });
+      iduci = sad + 260 + Math.random() * 520;
+    }
+    ctx.lineCap = "round";
+    signali = signali.filter((q) => {
+      q.s -= q.b * dt;
+      if (q.s <= -70) return false;
+      if (q.s <= 0 && !q.stigao) { q.stigao = true; valovi.push(sad); }
+      const jacina = Math.min(1, (q.v.L - q.s) / 90);
+      for (let i = 0; i < 14; i++) {
+        const a = q.s + i * 5, b = a + 5; if (b < 0 || a > q.v.L) continue;
+        const [x1, y1] = tocka(q.v, Math.max(a, 0)), [x2, y2] = tocka(q.v, Math.min(b, q.v.L));
+        const daleko = Math.max(.15, 1 - Math.hypot(x1 - cx, y1 - cy) / doseg) * (rub ? Math.max(0, Math.min(1, (rub - y1) / 60)) : 1);
+        ctx.strokeStyle = `rgba(198,255,46,${(1 - i / 14) ** 1.6 * jacina * daleko})`; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      }
+      return true;
+    });
+
+    // Svaki signal koji stigne kratko pojača sjaj oko čipa.
+    valovi = valovi.filter((v) => sad - v < 1100);
+    let sjaj = .1; for (const v of valovi) { const f = (sad - v) / 1100; sjaj += .13 * Math.min(1, f * 8) * (1 - f) ** 2; }
+    const g = ctx.createRadialGradient(cx, cy, r * .3, cx, cy, r * 2.6);
+    g.addColorStop(0, `rgba(198,255,46,${Math.min(sjaj, .34) * ulaz})`); g.addColorStop(1, "rgba(198,255,46,0)");
+    ctx.fillStyle = g; ctx.fillRect(cx - r * 3, cy - r * 3, r * 6, r * 6);
+  }
+
+  const petlja = (sad) => { crtaj(sad); okvir = requestAnimationFrame(petlja); };
+  function pokreni() {
+    cancelAnimationFrame(okvir);
+    if (mirno.matches) { pocetak = -1e4; zadnje = 0; iduci = Infinity; crtaj(0); }
+    else if (!document.hidden) { zadnje = performance.now(); if (iduci === Infinity) iduci = 0; okvir = requestAnimationFrame(petlja); }
+  }
+  pocetak = performance.now(); slozi(); pokreni();
+  let ceka; new ResizeObserver(() => { clearTimeout(ceka); ceka = setTimeout(() => { slozi(); pokreni(); }, 80); }).observe(document.body);
+  document.addEventListener("visibilitychange", pokreni); mirno.addEventListener("change", pokreni);
+  addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && !mirno.matches) mis = [e.clientX, e.clientY + scrollY]; });
+  document.documentElement.addEventListener("pointerleave", () => { mis = null; });
+})();
+</script>
+</body>
+</html>

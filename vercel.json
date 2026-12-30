@@ -12,6 +12,11 @@
       "permanent": false
     },
     {
+      "source": "/qore-uskoro/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/qore",
       "destination": "/",
       "permanent": false
