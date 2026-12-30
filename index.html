@@ -36,7 +36,7 @@
 
 <link rel="preload" href="/assets/img/hero.webp" as="image" type="image/webp">
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/tehneo.css?v=314324ff">
+<link rel="stylesheet" href="/css/tehneo.css?v=64afebfe">
 <script src="/js/site.js?v=74241633" defer></script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -70,9 +70,14 @@
         "addressRegion": "Osječko-baranjska županija",
         "addressCountry": "HR"
       },
-      "brand": {
-        "@id": "https://www.tehneo.hr/#qul"
-      },
+      "brand": [
+        {
+          "@id": "https://www.tehneo.hr/#qul"
+        },
+        {
+          "@id": "https://www.tehneo.hr/#qore"
+        }
+      ],
       "knowsAbout": [
         "Računalstvo i elektronika",
         "Privatna infrastruktura",
@@ -86,6 +91,13 @@
       "url": "https://qul.hr/",
       "slogan": "Keep it QUL.",
       "description": "QUL je tehnološki brend tvrtke TEHNEO posvećen razvoju privatne računalne infrastrukture."
+    },
+    {
+      "@type": "Brand",
+      "@id": "https://www.tehneo.hr/#qore",
+      "name": "QORE",
+      "url": "https://qore.hr/",
+      "description": "Servis, dijagnostika i stručni sadržaj."
     },
     {
       "@type": "WebSite",
@@ -224,7 +236,7 @@
           <div class="area__photo"><img src="/assets/img/hardware.webp" srcset="/assets/img/hardware-400.webp 400w, /assets/img/hardware.webp 618w" sizes="(max-width: 960px) 100vw, 380px" alt="" width="618" height="618" loading="lazy" decoding="async"></div>
           
           <h3>Računalstvo i elektronika</h3>
-          <p class="area__lead area__value">Dijagnostika, testiranje i popravak računala i elektronike, sastavljanje računala po mjeri te nabava i konfiguracija opreme.</p>
+          <p class="area__lead area__value">Dijagnostika, testiranje i popravak računala i elektronike, sastavljanje računala po mjeri te nabava i konfiguracija opreme, kroz servisni brend QORE.</p>
           <a class="service" href="mailto:info@tehneo.hr?subject=Upit%20za%20servis">
             <img src="/assets/logo/tehneo-mark-servis.svg" alt="" width="28" height="28">
             <span>Servis računala i elektronike</span><span aria-hidden="true">↗</span>
@@ -255,7 +267,7 @@
       <aside class="brand brand--qul reveal" id="brendovi" aria-labelledby="qul-title">
         <figure class="brand__media"><img src="/assets/qul/qul-night.webp" srcset="/assets/qul/qul-night-560.webp 560w, /assets/qul/qul-night.webp 800w" sizes="(max-width: 960px) 100vw, 545px" alt="QUL kućni poslužitelj, konceptualni prikaz" width="800" height="1080" loading="lazy" decoding="async"><figcaption class="label">Koncept proizvoda · U razvoju</figcaption></figure>
         <div class="brand__copy">
-          <p class="label brand__label">Vlastiti brend</p>
+          <p class="label brand__label">Vlastiti brendovi</p>
           <img class="brand__logo" src="/assets/qul/qul-logo-white.svg" alt="QUL" width="216" height="83">
           <h2 class="brand__title" id="qul-title">Keep it QUL.</h2>
           <p class="brand__tag">Vaši podaci. Vaša infrastruktura. Vaša pravila.</p>
@@ -267,6 +279,12 @@
             <a class="btn btn--ghost" href="mailto:info@tehneo.hr?subject=QUL%20%E2%80%93%20tehni%C4%8Dki%20upit">Pošaljite tehnički upit <span aria-hidden="true">↗</span></a>
           </div>
         </div>
+      </aside>
+      <aside class="brand-mini reveal" aria-labelledby="qore-title">
+        <p class="brand-mini__name" id="qore-title">QORE</p>
+        <p class="brand-mini__tag">Servis, dijagnostika i stručni sadržaj.</p>
+        <span class="brand-mini__url">qore.hr</span>
+        <span class="soon">Uskoro</span>
       </aside>
     </div>
   </section>
@@ -344,7 +362,7 @@
       <p class="legal__slogan">Tehnologija sa svrhom.</p>
     </div>
     <nav class="legal__cols" aria-label="Navigacija u podnožju">
-      <div><p class="label">Poslovanje</p><ul><li><a href="#podrucja">Računalstvo i elektronika</a></li><li><a href="#podrucja">Privatna infrastruktura</a></li><li><a href="#podrucja">Digitalne tehnologije</a></li><li><a href="https://qul.hr/" target="_blank" rel="noopener">QUL ↗</a></li></ul></div>
+      <div><p class="label">Poslovanje</p><ul><li><a href="#podrucja">Računalstvo i elektronika</a></li><li><a href="#podrucja">Privatna infrastruktura</a></li><li><a href="#podrucja">Digitalne tehnologije</a></li><li><a href="https://qul.hr/" target="_blank" rel="noopener">QUL ↗</a></li><li>QORE <span class="soon">Uskoro</span></li></ul></div>
       <div><p class="label">Kontakt</p><ul><li>Tehneo d.o.o.</li><li>Osijek, Hrvatska</li><li><a href="mailto:info@tehneo.hr">info@tehneo.hr</a></li><li><span class="lang label"><a href="/" lang="hr" hreflang="hr" aria-current="page">HR</a> / <a href="/en/" lang="en" hreflang="en">EN</a></span></li></ul></div>
     </nav>
   </div>
