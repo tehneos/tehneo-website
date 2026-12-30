@@ -28,7 +28,7 @@
   paint();
 }
 
-// Obrasci. Slanje još nije spojeno: nakon odabira e-mail usluge ovdje treba poslati podatke.
+// Obrasci. Podatke prima api/upit.mjs.
 {
   const form = document.querySelector("form");
   if (form) {
@@ -50,11 +50,29 @@
       } else label.textContent = file.name;
     });
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const note = document.getElementById("poruka-obrasca");
-      note.hidden = false;
-      note.textContent = "Ovo je pregled stranice: obrazac je ispravno popunjen, ali ništa nije poslano.";
+      const button = form.querySelector('button[type="submit"]');
+      if (button.disabled) return;
+      const show = (text) => { note.hidden = false; note.textContent = text; };
+      button.disabled = true;
+      show("Šaljemo…");
+      try {
+        const r = await fetch("/api/upit", { method: "POST", body: new FormData(form) });
+        const data = await r.json().catch(() => ({}));
+        if (r.ok && data.ok) {
+          form.reset();
+          const label = document.querySelector('label[for="photo"] span');
+          if (label) label.textContent = "Odaberite sliku";
+          show("Hvala, poruka je poslana. Javit ćemo vam se e-mailom ili telefonom.");
+        } else if (r.status === 400 || r.status === 413) show(data.poruka || "Provjerite podatke i sliku.");
+        else throw new Error();
+      } catch {
+        show("Poruka nije poslana. Nazovite nas na +385 91 175 5515 ili pišite na servis@qore.hr.");
+      } finally {
+        button.disabled = false;
+      }
     });
   }
 }
