@@ -1,6 +1,6 @@
 # Qore (qore.hr), pregled
 
-Tehnološki vodič sa servisom: vodiči, cijene hardvera, testiranja i usluge. Servis pokriva samo računala, laptope i njihove dijelove. Obični HTML, CSS i JavaScript, bez builda.
+Platforma koja pomaže odlučiti što kupiti, nadograditi ili popraviti: vodiči, cijene hardvera, testiranja i usluge. Servis pokriva samo računala, laptope i njihove dijelove. Obični HTML, CSS i JavaScript, bez builda.
 Vercel projekt: `qore-servis` (korijenska mapa `qore`). Na tehneo.hr se `/qore` preusmjerava na početnu (`vercel.json` u korijenu).
 
 Prije objave:
@@ -12,3 +12,4 @@ Prije objave:
 
 Vodiče (`vodic-*.html`) prije objave mora pregledati serviser. Cijene servisa označene su s `[UPISATI cijenu]`.
 Cijene su ručno upisane iz baze Chipodexa: stanje 26. i 28. 12. 2026. Prije objave treba ih povezati s bazom i svaki dan potvrditi izbor.
+Adrese su bez `.html` (`cleanUrls` u `vercel.json`). Za lokalni pregled treba poslužitelj koji to podržava. Novu stranicu dodati i u `sitemap.xml`.
