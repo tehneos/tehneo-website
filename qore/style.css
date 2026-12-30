@@ -12,3 +12,8 @@
 .izbor:has(input:checked){border-color:var(--color-signal);background-color:#c6ff2e1a;color:var(--color-signal)}
 .izbor:has(input:focus-visible){outline:2px solid var(--color-signal);outline-offset:3px}
 header.glass-strong{border-width:0 0 1px}
+
+.q-pad{position:relative}.q-pad summary{display:flex;align-items:center;gap:.4rem;cursor:pointer;list-style:none}.q-pad summary::-webkit-details-marker{display:none}
+.q-pad svg{width:.75rem;transition:transform .2s}.q-pad[open] svg{transform:rotate(180deg)}
+.q-pad>div{position:absolute;right:0;top:calc(100% + 1rem);z-index:60;display:grid;min-width:14rem;padding:.5rem;border:1px solid var(--color-rule);border-radius:1rem;background:var(--color-carbon);box-shadow:0 20px 50px -20px #000}
+.q-pad>div a{padding:.65rem .9rem;border-radius:.6rem;color:var(--color-steel-2);font-size:.95rem}.q-pad>div a:hover,.q-pad>div a:focus-visible{background:var(--color-carbon-2);color:var(--color-bone)}

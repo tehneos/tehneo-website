@@ -58,3 +58,10 @@
     });
   }
 }
+
+// Padajući izbornik Usluge
+document.querySelectorAll('.q-pad').forEach(function (d) {
+  document.addEventListener('click', function (e) { if (!d.contains(e.target)) d.open = false; });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { d.open = false; d.querySelector('summary').focus(); } });
+  d.addEventListener('click', function (e) { if (e.target.closest('a')) d.open = false; });
+});
