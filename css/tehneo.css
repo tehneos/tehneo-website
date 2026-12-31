@@ -815,3 +815,5 @@ section.partners { padding: clamp(64px, 8vw, 104px) 0; border-top: 1px solid var
   font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--lime);
 }
 .legal__cols .soon { margin-left: 6px; padding: 2px 8px; font-size: 10px; }
+.brand-mini__name { line-height: 0; margin: -10px 0 -10px -12px !important; }
+.brand-mini__name img { display: block; height: 56px; width: auto; }

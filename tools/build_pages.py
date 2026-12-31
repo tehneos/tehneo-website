@@ -460,7 +460,7 @@ def page(t):
         </div>
       </aside>
       <aside class="brand-mini reveal" aria-labelledby="qore-title">
-        <p class="brand-mini__name" id="qore-title">QORE</p>
+        <p class="brand-mini__name" id="qore-title"><img src="/assets/qore/qore-wordmark-primary.svg" alt="QORE" width="124" height="56" loading="lazy" decoding="async"></p>
         <p class="brand-mini__tag">{e(t['qore_tag'])}</p>
         <span class="brand-mini__url">qore.hr</span>
         <span class="soon">{e(t['soon'])}</span>
