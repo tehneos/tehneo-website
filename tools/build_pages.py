@@ -69,14 +69,13 @@ L = {
   og_alt="Logotip TEHNEO s natpisom Technology & Engineering",
   qul_desc="QUL je tehnološki brend tvrtke TEHNEO posvećen razvoju privatne računalne infrastrukture.",
   desc="TEHNEO je neovisna hrvatska tehnološka tvrtka iz Osijeka koja razvija vlastite proizvode, računalne sustave, privatne servere i softverska rješenja.",
-  og_desc="Hardver, infrastruktura i softver. Upoznajte TEHNEO, neovisnu tehnološku tvrtku iz Hrvatske.",
+  og_desc="Računalni sustavi, privatna infrastruktura i softver. Upoznajte TEHNEO, neovisnu tehnološku tvrtku iz Hrvatske.",
   slogan="Tehnologija sa svrhom.",
   skip="Preskoči na sadržaj", home="TEHNEO — naslovnica", menu="Izbornik",
   nav_main="Glavna navigacija", nav_foot="Navigacija u podnožju",
   nav=["Područja poslovanja", "QUL", "O nama", "Kontakt"],
-  hero_msg="Hardver, infrastruktura i softver.",
   xmas="Sretan Božić<br>i sretna<br>nova 2027.",
-  hero_lead="Neovisna tehnološka tvrtka iz Osijeka. Projektiramo, sastavljamo i održavamo računalne sustave te razvijamo vlastite brendove QUL i QORE.",
+  hero_lead="Računalni sustavi, privatna infrastruktura i softver projektirani za pouzdanost, prilagodljivost i dugoročnu održivost.",
   hero_btn=["Razgovarajmo o suradnji ↗", "Istražite naša područja ↘"], hero_subject="Poslovna suradnja",
   outcomes=["Dijagnostika, testiranje i popravak računala i elektronike, sastavljanje računala po mjeri te nabava i konfiguracija opreme.",
             "Kućni i poslovni serveri, pohrana i sigurnosne kopije podataka, kroz vlastiti brend QUL.",
@@ -152,14 +151,13 @@ L = {
   og_alt="TEHNEO logo with the tagline Technology & Engineering",
   qul_desc="QUL is a TEHNEO technology brand dedicated to private computing infrastructure.",
   desc="TEHNEO is an independent Croatian technology company from Osijek that develops its own products, computer systems, private servers and software solutions.",
-  og_desc="Hardware, infrastructure and software. Meet TEHNEO, an independent technology company from Croatia.",
+  og_desc="Computer systems, private infrastructure and software. Meet TEHNEO, an independent technology company from Croatia.",
   slogan="Technology with purpose.",
   skip="Skip to content", home="TEHNEO — home", menu="Menu",
   nav_main="Main navigation", nav_foot="Footer navigation",
   nav=["Business areas", "QUL", "About us", "Contact"],
-  hero_msg="Hardware, infrastructure and software.",
   xmas="Merry Christmas<br>and a happy<br>2027.",
-  hero_lead="An independent technology company from Osijek. We design, build and maintain computer systems and develop our own brands, QUL and QORE.",
+  hero_lead="Computer systems, private infrastructure and software engineered for reliability, adaptability and long-term sustainability.",
   hero_btn=["Let’s work together ↗", "Explore our areas ↘"], hero_subject="Business partnership",
   outcomes=["Diagnostics, testing and repair of computers and electronics, custom-built PCs, and equipment sourcing and configuration.",
             "Home and business servers, data storage and backups, through our own brand QUL.",
@@ -395,7 +393,7 @@ def page(t):
     {XMAS_SNOW}
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <h1 class="hero__msg">{e(t['hero_msg'])}</h1>
+        <h1 class="hero__logo"><img src="/assets/logo/tehneo-horizontal-notagline-color-on-dark.svg" alt="TEHNEO" width="177" height="50" fetchpriority="high"></h1>
         <p class="hero__lead">{e(t['hero_lead'])}</p>
         <div class="hero__actions">
           <a class="btn btn--ghost" href="#podrucja">{e(b2)} <span aria-hidden="true">{a2}</span></a>

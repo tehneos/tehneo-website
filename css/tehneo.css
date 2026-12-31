@@ -817,3 +817,8 @@ section.partners { padding: clamp(64px, 8vw, 104px) 0; border-top: 1px solid var
 .legal__cols .soon { margin-left: 6px; padding: 2px 8px; font-size: 10px; }
 .brand-mini__name { line-height: 0; margin: -10px 0 -10px -12px !important; }
 .brand-mini__name img { display: block; height: 56px; width: auto; }
+
+/* Hero: TEHNEO logo as the headline */
+.hero h1.hero__logo { margin: 0; max-width: none; line-height: 0; }
+.hero__logo img { display: block; width: clamp(260px, 40vw, 560px); height: auto; margin-left: -4.2%; margin-top: -2%; margin-bottom: -2%; }
+.hero h1.hero__logo + p { margin-top: clamp(24px, 3vw, 36px); }
