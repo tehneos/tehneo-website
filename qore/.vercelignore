@@ -1,1 +1,5 @@
 README.md
+worker.mjs
+wrangler.jsonc
+_headers
+.assetsignore

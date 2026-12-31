@@ -1,0 +1,9 @@
+.assetsignore
+.vercelignore
+.wrangler
+.dev.vars*
+node_modules
+README.md
+vercel.json
+worker.mjs
+wrangler.jsonc
