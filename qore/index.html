@@ -95,6 +95,19 @@ main>section.p-prvi:first-child{padding-top:1.5rem}
 .p-glavna{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:.7rem;min-height:24rem;padding:1.5rem;margin-bottom:1rem;border-radius:1.5rem;overflow:hidden}.p-glavna{background:#000;border:1px solid var(--color-rule)}.p-glavna img{z-index:-2;object-fit:cover;object-position:50% 20%}.p-glavna:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0e0f1000 10%,#0e0f10e6 75%)}
 .p-glavna span{color:var(--color-signal);font-size:.95rem}.p-glavna h2{max-width:20ch;font-size:clamp(1.8rem,3.7vw,3.2rem);line-height:1.04;font-weight:600;text-wrap:balance}.p-glavna p{max-width:36rem;color:var(--color-steel-2);font-size:1.1rem;line-height:1.5}
 @media (min-width:48rem){.p-glavna{padding:2rem}.p-glavna h2,.p-glavna p{max-width:min(36rem,56%)}.p-glavna h2{max-width:min(20ch,64%)}.p-glavna img{object-fit:contain;object-position:94% 50%}.p-glavna:after{background:linear-gradient(90deg,#000c 35%,#0000 75%)}}
+/* mobitel */
+@media (max-width:47.99rem){
+main>section:not(:first-child){padding-block:3rem}.n-head{gap:.75rem;margin-bottom:1.5rem}
+main>section.p-prvi:first-child{padding-top:.5rem}
+.p-glavna{min-height:0;gap:.6rem;padding:0 1.25rem 1.5rem;margin-bottom:.5rem}.p-glavna .foto{position:static;width:calc(100% + 2.5rem);max-width:none;height:auto;aspect-ratio:16/10;margin:0 -1.25rem .5rem;object-fit:contain;object-position:50% 50%}.p-glavna:after{display:none}.p-glavna h2{font-size:1.7rem;line-height:1.1}.p-glavna p{font-size:1.05rem}
+.p-vod{gap:0}.p-vod a{display:grid;grid-template-columns:7rem 1fr;gap:1rem;align-items:center;padding:.9rem 0;border:0;border-bottom:1px solid var(--color-rule);border-radius:0;background:none}.p-vod a:last-child{border-bottom:0;padding-bottom:0}.p-vod .foto{aspect-ratio:4/3;border-radius:.85rem}.p-vod h3{padding:0;font-size:1.15rem;line-height:1.25}.p-vod p{display:none}
+.d-l li{grid-template-columns:1fr auto;gap:.9rem 1rem;padding:1.35rem 1.25rem}.d-l h3{margin-top:.25rem;font-size:1.2rem}.d-c{flex-direction:column;align-items:flex-end;gap:.2rem}.d-c strong{font-size:1.35rem}.d-op{grid-row:2;grid-column:1/-1}
+.i-k{margin-top:1.5rem;gap:.75rem}.i-k li{padding:1.35rem 1.25rem}.i-k h3{margin-top:.35rem;font-size:1.4rem}.i-k dl{gap:.8rem;margin:1.15rem 0}.i-k li>a{padding-top:.9rem}
+.t-t{padding:1.35rem 1.25rem 1.5rem}.t-t h3+p{margin-top:.75rem}.t-t dl{margin:1.1rem 0}.t-t dl>div{padding:.7rem 0}.t-t dd strong{font-size:1.3rem}
+.u-s{gap:1.5rem;padding:1.35rem 1.25rem}.u-s h3+p{margin-top:.6rem}.u-v{margin:1rem 0 1.25rem}.u-v a{padding:.6rem .95rem}.u-s ol li{padding:.9rem 0}.u-s ol li:last-child{padding-bottom:0}.u-d{gap:.75rem;margin-top:.75rem}.u-d a{gap:.55rem;padding:1.35rem 1.25rem}.u-d h3{font-size:1.35rem}
+.k-d{gap:2rem}.k-p{margin:.9rem 0 1.5rem}.k-n{margin-top:2rem}.k-k a{padding:1.05rem 0}.k-k strong{font-size:1.25rem}
+}
+/* kraj */
 </style>
 </head>
 <body class="flex min-h-dvh flex-col font-sans"><div hidden=""></div><a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-signal focus:px-4 focus:py-2 focus:text-graphite" href="#main">Preskoči na sadržaj</a>
