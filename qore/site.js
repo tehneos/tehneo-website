@@ -34,7 +34,7 @@
   paint();
 }
 
-// Obrasci. Podatke prima api/upit.mjs.
+// Obrasci. Podatke prima worker.mjs.
 {
   const form = document.querySelector("form");
   if (form) {
@@ -98,7 +98,7 @@
           const label = document.querySelector('label[for="photo"] span');
           if (label) label.textContent = "Odaberite sliku";
           show("Hvala, poruka je poslana. Javit ćemo vam se e-mailom ili telefonom.");
-        } else if (r.status === 400 || r.status === 413) show(data.poruka || "Provjerite podatke i sliku.");
+        } else if ([400, 413, 429].includes(r.status)) show(data.poruka || "Provjerite podatke i sliku.");
         else throw new Error();
       } catch {
         show("Poruka nije poslana. Nazovite nas na +385 91 175 5515 ili pišite na servis@qore.hr.");

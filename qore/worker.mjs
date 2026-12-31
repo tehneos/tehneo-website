@@ -1,5 +1,6 @@
-// Prima obrasce s /servis i /kontakt i šalje ih e-poštom preko Breva.
-// Varijable na Vercelu: BREVO_API_KEY, UPITI_FROM (adresa s domene potvrđene u Brevu), UPITI_TO.
+// Cloudflare Worker: prima obrasce s /servis i /kontakt i šalje ih e-poštom.
+// Ostale adrese Cloudflare poslužuje izravno iz ove mape (postavke su u wrangler.jsonc).
+// Adresa primatelja je tajna UPITI_TO i mora biti potvrđena u Email Routingu.
 const UREDAJI = {
   racunala: "Računalo", laptopi: "Laptop", "graficke-kartice": "Grafička kartica",
   "maticne-ploce": "Matična ploča", periferija: "Monitor i oprema",
@@ -16,10 +17,13 @@ const NAJVISE = 4 * 1024 * 1024;
 const naziv = (popis, kljuc) => (Object.hasOwn(popis, kljuc) ? popis[kljuc] : "");
 const odgovor = (status, poruka) => Response.json({ ok: status === 200, poruka }, { status });
 
-export async function POST(request) {
+async function primiUpit(request, env) {
   const origin = request.headers.get("origin");
   if (origin && URL.parse(origin)?.host !== request.headers.get("host")) return odgovor(403, "Zahtjev nije dopušten.");
   if (Number(request.headers.get("content-length")) > NAJVISE + 100_000) return odgovor(413, "Slika je prevelika.");
+
+  const { success } = await env.OGRANICENJE.limit({ key: request.headers.get("cf-connecting-ip") ?? "" });
+  if (!success) return odgovor(429, "Previše pokušaja. Pokušajte ponovno za minutu.");
 
   let f;
   try { f = await request.formData(); } catch { return odgovor(400, "Obrazac nije ispravan."); }
@@ -37,9 +41,8 @@ export async function POST(request) {
   if (!ime || !poruka || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) || (servis && !telefon) || !polje("consent"))
     return odgovor(400, "Provjerite obavezna polja i e-mail adresu.");
 
-  const { BREVO_API_KEY, UPITI_FROM, UPITI_TO } = process.env;
-  if (!BREVO_API_KEY || !UPITI_FROM || !UPITI_TO) {
-    console.error("upit: nedostaju varijable za slanje");
+  if (!env.UPITI_TO) {
+    console.error({ upit: "nedostaje UPITI_TO" });
     return odgovor(503, "Slanje trenutačno ne radi.");
   }
 
@@ -49,29 +52,34 @@ export async function POST(request) {
   const tema = servis ? "" : naziv(TEME, polje("tema"));
   if (tema) redovi.push(["Tema", tema]);
   const mail = {
-    sender: { name: "Qore", email: UPITI_FROM }, to: [{ email: UPITI_TO }], replyTo: { email },
+    from: { name: "Qore", email: env.UPITI_FROM }, to: env.UPITI_TO, replyTo: email,
     subject: servis ? `Zahtjev za servis: ${uredaj || "uređaj"}, ${ime}` : `${tema || "Poruka s Qorea"}: ${ime}`,
-    textContent: redovi.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\n${poruka}\n`,
+    text: redovi.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\n${poruka}\n`,
   };
 
   const slika = f.get("photo");
   if (slika && typeof slika !== "string" && slika.size) {
     if (!SLIKE[slika.type]) return odgovor(400, "Priložite fotografiju u formatu JPG ili PNG.");
     if (slika.size > NAJVISE) return odgovor(413, "Slika je prevelika.");
-    mail.attachment = [{ name: `fotografija.${SLIKE[slika.type]}`, content: Buffer.from(await slika.arrayBuffer()).toString("base64") }];
+    mail.attachments = [{
+      filename: `fotografija.${SLIKE[slika.type]}`, type: slika.type, disposition: "attachment",
+      content: await slika.arrayBuffer(),
+    }];
   }
 
   try {
-    const r = await fetch("https://api.brevo.com/v3/smtp/email", {
-      method: "POST",
-      headers: { "api-key": BREVO_API_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify(mail),
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!r.ok) throw new Error(`Brevo ${r.status}`);
+    await env.EMAIL.send(mail);
   } catch (e) {
-    console.error("upit:", e.message);
+    console.error({ upit: "slanje nije uspjelo", code: e.code });
     return odgovor(502, "Slanje trenutačno ne radi.");
   }
   return odgovor(200, "Poslano.");
 }
+
+export default {
+  async fetch(request, env) {
+    if (new URL(request.url).pathname !== "/api/upit") return env.ASSETS.fetch(request);
+    if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
+    return primiUpit(request, env);
+  },
+};
