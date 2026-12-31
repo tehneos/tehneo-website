@@ -2,9 +2,10 @@
 // Varijable na Vercelu: BREVO_API_KEY, UPITI_FROM (adresa s domene potvrđene u Brevu), UPITI_TO.
 const UREDAJI = {
   racunala: "Računalo", laptopi: "Laptop", "graficke-kartice": "Grafička kartica",
-  "maticne-ploce": "Matična ploča", periferija: "Računalna periferija",
-  nadogradnje: "Nadogradnja", obnova: "Obnova računala",
+  "maticne-ploce": "Matična ploča", periferija: "Monitor i oprema",
+  nadogradnje: "Nadogradnja", obnova: "Obnova računala", drugo: "Nešto drugo",
 };
+const PREDAJA = { paket: "Šalje paketom", dolazak: "Dolazak po uređaj", dogovor: "Po dogovoru" };
 const TEME = {
   kupnja: "Savjet pri kupnji", "po-mjeri": "Računalo po mjeri",
   savjetovanje: "IT savjetovanje", drugo: "Nešto drugo",
@@ -44,7 +45,7 @@ export async function POST(request) {
 
   const uredaj = naziv(UREDAJI, polje("deviceType"));
   const redovi = [["Ime", ime], ["E-mail", email], ["Telefon", telefon]];
-  if (servis) redovi.push(["Uređaj", uredaj], ["Proizvođač", red("brand")], ["Model", red("model")]);
+  if (servis) redovi.push(["Uređaj", uredaj], ["Model", red("model")], ["Predaja", naziv(PREDAJA, polje("predaja"))]);
   const tema = servis ? "" : naziv(TEME, polje("tema"));
   if (tema) redovi.push(["Tema", tema]);
   const mail = {

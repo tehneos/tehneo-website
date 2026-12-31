@@ -43,11 +43,31 @@
     addEventListener("hashchange", choose);
 
     const photo = document.getElementById("photo");
-    photo?.addEventListener("change", () => {
+    // Fotografije s mobitela smanjimo prije slanja.
+    const smanji = async (file) => {
+      const slika = await createImageBitmap(file, { imageOrientation: "from-image" });
+      const omjer = Math.min(1, 2000 / Math.max(slika.width, slika.height));
+      const platno = document.createElement("canvas");
+      platno.width = Math.round(slika.width * omjer);
+      platno.height = Math.round(slika.height * omjer);
+      platno.getContext("2d").drawImage(slika, 0, 0, platno.width, platno.height);
+      const blob = await new Promise((r) => platno.toBlob(r, "image/jpeg", 0.85));
+      const prijenos = new DataTransfer();
+      prijenos.items.add(new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }));
+      photo.files = prijenos.files;
+    };
+    photo?.addEventListener("change", async () => {
       const file = photo.files[0];
       const label = document.querySelector('label[for="photo"] span');
-      if (!file) return;
-      if (file.size > 4 * 1024 * 1024) {
+      if (!file) { label.textContent = "Odaberite sliku"; return; }
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      label.textContent = "Pripremamo sliku…";
+      try {
+        if (file.size > 1024 * 1024) await smanji(file);
+      } catch { /* ostaje izvorna slika */ }
+      button.disabled = false;
+      if (photo.files[0].size > 4 * 1024 * 1024) {
         photo.value = "";
         label.textContent = "Slika je veća od 4 MB. Odaberite manju.";
       } else label.textContent = file.name;
