@@ -1,0 +1,5 @@
+# Cloudflare Pages: preusmjeravanja (isto kao redirects u vercel.json)
+/o-nama      /#nit      301
+/o-nama/*    /#nit      301
+/kontakt     /#kontakt  301
+/kontakt/*   /#kontakt  301
