@@ -40,7 +40,10 @@
       if (radio.name === "tema" && matchMedia("(max-width: 63.99rem)").matches) document.getElementById("poruka").scrollIntoView();
     };
     choose();
-    addEventListener("hashchange", choose);
+    addEventListener("hashchange", () => {
+      choose();
+      if (!document.getElementById(location.hash.slice(1))) scrollTo({ top: 0 });
+    });
 
     const photo = document.getElementById("photo");
     // Fotografije s mobitela smanjimo prije slanja.
