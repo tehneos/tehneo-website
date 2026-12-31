@@ -1,0 +1,11 @@
+// Cloudflare Workers (statična stranica). Objavljuje se samo mapa dist/ koju slaže tools/cf_dist.py.
+{
+  "name": "tehneo-website",
+  "compatibility_date": "2026-12-17",
+  "build": { "command": "python3 tools/cf_dist.py ." },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

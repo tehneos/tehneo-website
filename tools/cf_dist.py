@@ -4,7 +4,7 @@ import fnmatch, os, shutil, sys
 root = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
 out = os.path.join(root, "dist")
 ignore = [l.strip() for l in open(os.path.join(root, ".vercelignore"), encoding="utf-8") if l.strip() and not l.startswith("#") and l.strip() not in ("_redirects", "_headers")]
-ignore += [".git", ".github", "dist", "node_modules", "vercel.json", ".vercelignore", ".gitignore", "README.md", "*.py"]
+ignore += [".git", ".github", "dist", "node_modules", "vercel.json", ".vercelignore", ".gitignore", "README.md", "*.py", "wrangler.jsonc"]
 
 def skip(rel):
     parts = rel.split("/")
