@@ -25,6 +25,7 @@ PARTNERS = [
 ]
 
 QUL = "https://qul.hr/"
+QORE = "https://qore.hr/"
 
 XMAS_SNOW = '<div class="hero__snow" aria-hidden="true"><i class="f" style="left:11.9%;width:11.3px;height:11.3px;opacity:0.40;animation-duration:13.5s;animation-delay:-9.2s;--dx:29px"></i><i class="d" style="left:60.1%;width:4.4px;height:4.4px;opacity:0.72;animation-duration:14.0s;animation-delay:-14.1s;--dx:4px"></i><i class="d" style="left:75.1%;width:4.5px;height:4.5px;opacity:0.41;animation-duration:14.3s;animation-delay:-4.3s;--dx:9px"></i><i class="d" style="left:45.0%;width:3.1px;height:3.1px;opacity:0.46;animation-duration:16.3s;animation-delay:-12.3s;--dx:14px"></i><i class="f" style="left:98.0%;width:10.5px;height:10.5px;opacity:0.61;animation-duration:17.4s;animation-delay:-14.5s;--dx:40px"></i><i class="d" style="left:34.0%;width:4.3px;height:4.3px;opacity:0.79;animation-duration:14.0s;animation-delay:-5.3s;--dx:-3px"></i><i class="d" style="left:57.7%;width:3.5px;height:3.5px;opacity:0.56;animation-duration:9.2s;animation-delay:-12.8s;--dx:-11px"></i><i class="d" style="left:58.6%;width:4.0px;height:4.0px;opacity:0.73;animation-duration:13.5s;animation-delay:-2.1s;--dx:1px"></i><i class="f" style="left:49.1%;width:12.9px;height:12.9px;opacity:0.81;animation-duration:17.3s;animation-delay:-4.7s;--dx:-6px"></i><i class="d" style="left:51.8%;width:4.3px;height:4.3px;opacity:0.37;animation-duration:9.2s;animation-delay:-4.0s;--dx:-30px"></i><i class="d" style="left:88.7%;width:3.1px;height:3.1px;opacity:0.59;animation-duration:9.9s;animation-delay:-11.2s;--dx:-2px"></i><i class="d" style="left:88.6%;width:5.0px;height:5.0px;opacity:0.81;animation-duration:14.6s;animation-delay:-8.2s;--dx:-2px"></i><i class="f" style="left:54.6%;width:13.0px;height:13.0px;opacity:0.75;animation-duration:14.0s;animation-delay:-12.1s;--dx:-15px"></i><i class="d" style="left:47.9%;width:2.6px;height:2.6px;opacity:0.48;animation-duration:17.0s;animation-delay:-7.8s;--dx:-16px"></i><i class="d" style="left:65.6%;width:4.8px;height:4.8px;opacity:0.59;animation-duration:14.4s;animation-delay:-8.2s;--dx:2px"></i><i class="d" style="left:26.0%;width:3.9px;height:3.9px;opacity:0.75;animation-duration:13.4s;animation-delay:-9.2s;--dx:26px"></i><i class="f" style="left:90.7%;width:14.1px;height:14.1px;opacity:0.40;animation-duration:16.5s;animation-delay:-5.7s;--dx:33px"></i><i class="d" style="left:78.5%;width:4.6px;height:4.6px;opacity:0.83;animation-duration:13.6s;animation-delay:-8.2s;--dx:37px"></i><i class="d" style="left:47.9%;width:4.4px;height:4.4px;opacity:0.40;animation-duration:9.6s;animation-delay:-4.8s;--dx:-0px"></i><i class="d" style="left:41.1%;width:4.8px;height:4.8px;opacity:0.64;animation-duration:13.0s;animation-delay:-0.3s;--dx:-40px"></i><i class="f" style="left:8.3%;width:15.7px;height:15.7px;opacity:0.73;animation-duration:16.1s;animation-delay:-4.5s;--dx:10px"></i><i class="d" style="left:66.8%;width:4.4px;height:4.4px;opacity:0.64;animation-duration:14.7s;animation-delay:-2.8s;--dx:-15px"></i><i class="d" style="left:95.0%;width:4.0px;height:4.0px;opacity:0.46;animation-duration:13.4s;animation-delay:-13.0s;--dx:-29px"></i><i class="d" style="left:95.8%;width:4.8px;height:4.8px;opacity:0.68;animation-duration:16.9s;animation-delay:-9.1s;--dx:-33px"></i><i class="f" style="left:78.3%;width:13.1px;height:13.1px;opacity:0.75;animation-duration:17.2s;animation-delay:-5.5s;--dx:-7px"></i><i class="d" style="left:19.7%;width:3.4px;height:3.4px;opacity:0.38;animation-duration:9.1s;animation-delay:-1.9s;--dx:31px"></i><i class="d" style="left:35.3%;width:3.3px;height:3.3px;opacity:0.51;animation-duration:15.9s;animation-delay:-0.5s;--dx:1px"></i><i class="d" style="left:32.6%;width:2.9px;height:2.9px;opacity:0.75;animation-duration:10.1s;animation-delay:-17.1s;--dx:6px"></i><i class="f" style="left:52.0%;width:10.4px;height:10.4px;opacity:0.69;animation-duration:12.9s;animation-delay:-6.1s;--dx:8px"></i><i class="d" style="left:39.9%;width:4.6px;height:4.6px;opacity:0.62;animation-duration:10.8s;animation-delay:-16.6s;--dx:-36px"></i><i class="d" style="left:45.2%;width:2.8px;height:2.8px;opacity:0.79;animation-duration:15.8s;animation-delay:-3.4s;--dx:17px"></i><i class="d" style="left:53.0%;width:4.6px;height:4.6px;opacity:0.43;animation-duration:16.1s;animation-delay:-9.3s;--dx:37px"></i><i class="f" style="left:39.0%;width:12.1px;height:12.1px;opacity:0.50;animation-duration:12.8s;animation-delay:-7.5s;--dx:-34px"></i><i class="d" style="left:26.3%;width:3.3px;height:3.3px;opacity:0.58;animation-duration:13.5s;animation-delay:-14.0s;--dx:-7px"></i><i class="d" style="left:48.2%;width:4.6px;height:4.6px;opacity:0.76;animation-duration:10.1s;animation-delay:-14.3s;--dx:24px"></i><i class="d" style="left:23.1%;width:4.5px;height:4.5px;opacity:0.55;animation-duration:17.6s;animation-delay:-15.8s;--dx:12px"></i><i class="f" style="left:84.9%;width:13.4px;height:13.4px;opacity:0.43;animation-duration:15.0s;animation-delay:-17.3s;--dx:-12px"></i><i class="d" style="left:57.2%;width:3.9px;height:3.9px;opacity:0.63;animation-duration:13.8s;animation-delay:-2.0s;--dx:17px"></i><i class="d" style="left:21.4%;width:3.2px;height:3.2px;opacity:0.40;animation-duration:11.7s;animation-delay:-4.8s;--dx:4px"></i><i class="d" style="left:95.5%;width:3.0px;height:3.0px;opacity:0.71;animation-duration:10.5s;animation-delay:-12.3s;--dx:21px"></i><i class="f" style="left:63.0%;width:11.9px;height:11.9px;opacity:0.50;animation-duration:13.6s;animation-delay:-5.0s;--dx:27px"></i><i class="d" style="left:26.1%;width:3.5px;height:3.5px;opacity:0.74;animation-duration:9.6s;animation-delay:-7.4s;--dx:32px"></i></div>'
 # Christmas decoration: shown 24 Dec – 6 Jan (visitor's local date), or with ?xmas=1
@@ -68,12 +69,11 @@ L = {
   og_alt="Logotip TEHNEO s natpisom Technology & Engineering",
   qul_desc="QUL je tehnološki brend tvrtke TEHNEO posvećen razvoju privatne računalne infrastrukture.",
   desc="TEHNEO je neovisna hrvatska tehnološka tvrtka iz Osijeka koja razvija vlastite proizvode, računalne sustave, privatne servere i softverska rješenja.",
-  og_desc="Od komponente do sustava. Upoznajte TEHNEO, neovisnu tehnološku tvrtku iz Hrvatske.",
+  og_desc="Računalni sustavi, privatna infrastruktura i softver. Upoznajte TEHNEO, neovisnu tehnološku tvrtku iz Hrvatske.",
   slogan="Tehnologija sa svrhom.",
   skip="Preskoči na sadržaj", home="TEHNEO — naslovnica", menu="Izbornik",
   nav_main="Glavna navigacija", nav_foot="Navigacija u podnožju",
   nav=["Područja poslovanja", "QUL", "O nama", "Kontakt"],
-  hero_msg="Od komponente do sustava.",
   xmas="Sretan Božić<br>i sretna<br>nova 2027.",
   hero_lead="Računalni sustavi, privatna infrastruktura i softver projektirani za pouzdanost, prilagodljivost i dugoročnu održivost.",
   hero_btn=["Razgovarajmo o suradnji ↗", "Istražite naša područja ↘"], hero_subject="Poslovna suradnja",
@@ -106,7 +106,7 @@ L = {
   ],
   service=("Servis računala i elektronike", "Upit za servis"),
   cta_qul="Upoznajte QUL", cta_project=("Razgovarajmo o projektu", "Tehnološki projekti"),
-  brands_label="Vlastiti brend", qul_tag="Vaši podaci. Vaša infrastruktura. Vaša pravila.",
+  brands_label="Vlastiti brendovi", qore_tag="Tehnološka platforma za računala, hardver i gaming.", soon="Uskoro", qul_tag="Vaši podaci. Vaša infrastruktura. Vaša pravila.",
   qul_p=["QUL je tehnološki brend tvrtke TEHNEO posvećen razvoju privatne računalne infrastrukture.",
          "Razvijamo uređaje i aplikacije za pohranu podataka, sigurnosne kopije, privatni oblak i lokalnu umjetnu inteligenciju. Cilj nam je omogućiti korisnicima veću kontrolu nad vlastitim digitalnim okruženjem i smanjiti ovisnost o vanjskim cloud servisima."],
   qul_alt="QUL kućni poslužitelj, konceptualni prikaz", qul_caption="Koncept proizvoda · U razvoju", qul_note="Prva generacija QUL uređaja trenutačno je u razvoju. Otvoreni smo za tehničke upite i razgovore s potencijalnim korisnicima i poslovnim partnerima.", qul_btn="Istražite QUL", qul_ask=("Pošaljite tehnički upit", "QUL – tehnički upit"),
@@ -151,12 +151,11 @@ L = {
   og_alt="TEHNEO logo with the tagline Technology & Engineering",
   qul_desc="QUL is a TEHNEO technology brand dedicated to private computing infrastructure.",
   desc="TEHNEO is an independent Croatian technology company from Osijek that develops its own products, computer systems, private servers and software solutions.",
-  og_desc="From component to system. Meet TEHNEO, an independent technology company from Croatia.",
+  og_desc="Computer systems, private infrastructure and software. Meet TEHNEO, an independent technology company from Croatia.",
   slogan="Technology with purpose.",
   skip="Skip to content", home="TEHNEO — home", menu="Menu",
   nav_main="Main navigation", nav_foot="Footer navigation",
   nav=["Business areas", "QUL", "About us", "Contact"],
-  hero_msg="From component to system.",
   xmas="Merry Christmas<br>and a happy<br>2027.",
   hero_lead="Computer systems, private infrastructure and software engineered for reliability, adaptability and long-term sustainability.",
   hero_btn=["Let’s work together ↗", "Explore our areas ↘"], hero_subject="Business partnership",
@@ -189,7 +188,7 @@ L = {
   ],
   service=("Computer and electronics service", "Service enquiry"),
   cta_qul="Meet QUL", cta_project=("Let’s talk about your project", "Technology projects"),
-  brands_label="Our own brand", qul_tag="Your data. Your infrastructure. Your rules.",
+  brands_label="Our own brands", qore_tag="Technology platform for computers, hardware and gaming.", soon="Coming soon", qul_tag="Your data. Your infrastructure. Your rules.",
   qul_p=["QUL is a TEHNEO technology brand dedicated to private computing infrastructure.",
          "We develop devices and applications for data storage, backup, private cloud and local artificial intelligence. Our goal is to give users more control over their own digital environment and to reduce their dependence on external cloud services."],
   qul_alt="QUL home server, concept render", qul_caption="Product concept · In development", qul_note="The first generation of QUL devices is currently in development. We welcome technical enquiries and conversations with prospective users and business partners.", qul_btn="Explore QUL", qul_ask=("Send a technical enquiry", "QUL – technical enquiry"),
@@ -252,9 +251,10 @@ def page(t):
          "logo": {"@type": "ImageObject", "@id": f"{site}/#logo", "url": f"{site}/android-chrome-512.png", "width": 512, "height": 512},
          "slogan": t["slogan"], "email": "info@tehneo.hr", "taxID": "84386741609", "vatID": "HR84386741609",
          "address": {"@type": "PostalAddress", "addressLocality": "Osijek", "addressRegion": "Osječko-baranjska županija", "addressCountry": "HR"},
-         "brand": {"@id": f"{site}/#qul"},
+         "brand": [{"@id": f"{site}/#qul"}, {"@id": f"{site}/#qore"}],
          "knowsAbout": [a[0] for a in t["areas"]]},
         {"@type": "Brand", "@id": f"{site}/#qul", "name": "QUL", "url": QUL, "slogan": "Keep it QUL.", "description": t["qul_desc"]},
+        {"@type": "Brand", "@id": f"{site}/#qore", "name": "QORE", "url": QORE, "description": t["qore_tag"]},
         {"@type": "WebSite", "@id": f"{site}/#website", "url": f"{site}/", "name": "TEHNEO", "inLanguage": ["hr", "en"],
          "publisher": {"@id": f"{site}/#organization"}},
         {"@type": "WebPage", "@id": f"{site}{t['path']}#webpage", "url": f"{site}{t['path']}", "name": t["title"], "description": t["desc"],
@@ -310,7 +310,8 @@ def page(t):
     privacy = "\n".join(f"        <p>{e(p)}</p>" for p in t["privacy"])
     legal = "\n".join(f"          <div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in t["legal"])
     col_bus = "".join(f'<li><a href="#podrucja">{e(a[0])}</a></li>' for a in t["areas"]) + \
-        f'<li><a href="{QUL}" target="_blank" rel="noopener">QUL ↗</a></li>'
+        f'<li><a href="{QUL}" target="_blank" rel="noopener">QUL ↗</a></li>' + \
+        f'<li>QORE <span class="soon">{e(t["soon"])}</span></li>'
     col_co = "".join(f'<li><a href="{h}">{e(x)}</a></li>' for h, x in zip(["#nit", "#vrijednosti", "#brendovi", "#kontakt"], t["col_company"]))
     legal_links = ''.join(f'<a href="{h}"' + (' hreflang="hr"' if h.startswith('/') and not hr else '') + f'>{e(x)}</a>' for h, x in t['legal_links'])
     b1, a1 = arrow_split(t["hero_btn"][0]); b2, a2 = arrow_split(t["hero_btn"][1])
@@ -391,8 +392,7 @@ def page(t):
     {XMAS_SNOW}
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <h1 class="hero__msg">{e(t['hero_msg'])}</h1>
-        <p class="hero__lead">{e(t['hero_lead'])}</p>
+        <h1 class="hero__statement">{e(t['hero_lead'])}</h1>
         <div class="hero__actions">
           <a class="btn btn--ghost" href="#podrucja">{e(b2)} <span aria-hidden="true">{a2}</span></a>
         </div>
@@ -454,6 +454,12 @@ def page(t):
             <a class="btn btn--ghost" href="{e(mail(t['qul_ask'][1]))}">{e(t['qul_ask'][0])} <span aria-hidden="true">↗</span></a>
           </div>
         </div>
+      </aside>
+      <aside class="brand-mini reveal" aria-labelledby="qore-title">
+        <p class="brand-mini__name" id="qore-title"><img src="/assets/qore/qore-wordmark-primary.svg" alt="QORE" width="124" height="56" loading="lazy" decoding="async"></p>
+        <p class="brand-mini__tag">{e(t['qore_tag'])}</p>
+        <span class="brand-mini__url">qore.hr</span>
+        <span class="soon">{e(t['soon'])}</span>
       </aside>
     </div>
   </section>

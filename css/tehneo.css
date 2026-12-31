@@ -577,3 +577,25 @@ section.partners { padding: clamp(64px, 8vw, 104px) 0; border-top: 1px solid var
 .hero__snow i.f { border-radius: 0; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-22%20-22%2044%2044%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20transform%3D%22rotate%280%29%22%20d%3D%22M0%200V-20M0-9l-5-5M0-9l5-5M0-15l-3.5-3.5M0-15l3.5-3.5%22/%3E%3Cpath%20transform%3D%22rotate%2860%29%22%20d%3D%22M0%200V-20M0-9l-5-5M0-9l5-5M0-15l-3.5-3.5M0-15l3.5-3.5%22/%3E%3Cpath%20transform%3D%22rotate%28120%29%22%20d%3D%22M0%200V-20M0-9l-5-5M0-9l5-5M0-15l-3.5-3.5M0-15l3.5-3.5%22/%3E%3Cpath%20transform%3D%22rotate%28180%29%22%20d%3D%22M0%200V-20M0-9l-5-5M0-9l5-5M0-15l-3.5-3.5M0-15l3.5-3.5%22/%3E%3Cpath%20transform%3D%22rotate%28240%29%22%20d%3D%22M0%200V-20M0-9l-5-5M0-9l5-5M0-15l-3.5-3.5M0-15l3.5-3.5%22/%3E%3Cpath%20transform%3D%22rotate%28300%29%22%20d%3D%22M0%200V-20M0-9l-5-5M0-9l5-5M0-15l-3.5-3.5M0-15l3.5-3.5%22/%3E%3C/svg%3E") center / contain no-repeat; }
 @keyframes snowfall { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(var(--dx), 105vh, 0) rotate(180deg); } }
 @media (prefers-reduced-motion: reduce) { .hero__snow i { display: none; } }
+
+/* Second own brand (QORE): compact strip under the QUL card */
+.brand-mini {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px;
+  margin-top: 16px; padding: 22px clamp(24px, 5vw, 56px);
+  background: var(--charcoal); color: var(--paper); border-radius: 20px;
+}
+.brand-mini p { margin: 0; }
+.brand-mini__name { font-weight: 800; font-size: 26px; letter-spacing: .06em; }
+.brand-mini__tag { flex: 1 1 260px; color: #c9ccc8; }
+.brand-mini__url { font-family: "JetBrains Mono", monospace; font-size: 14px; color: var(--steel); }
+.soon {
+  display: inline-block; padding: 4px 10px; border: 1px solid var(--line-dark, #3a4044); border-radius: 999px;
+  font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--lime);
+}
+.legal__cols .soon { margin-left: 6px; padding: 2px 8px; font-size: 10px; }
+.brand-mini__name { line-height: 0; margin: -10px 0 -10px -12px !important; }
+.brand-mini__name img { display: block; height: 56px; width: auto; }
+
+/* Hero: one statement sentence as the headline (no logo, no name) */
+.hero h1.hero__statement { margin: 0; max-width: 25ch; text-wrap: balance; font-size: clamp(28px, 3vw, 42px); line-height: 1.18; letter-spacing: -.02em; color: var(--paper); }
+.hero h1.hero__statement + .hero__actions { margin-top: clamp(28px, 3.5vw, 44px); }
