@@ -115,3 +115,21 @@ document.querySelectorAll('.q-pad').forEach(function (d) {
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { d.open = false; d.querySelector('summary').focus(); } });
   d.addEventListener('click', function (e) { if (e.target.closest('a')) d.open = false; });
 });
+
+// Naslovnica na mobitelu: prva dva proizvoda, ostali na gumb
+{
+  const list = document.getElementById("d-l");
+  const more = document.querySelector(".d-sve");
+  if (list && more) {
+    list.classList.add("d-dva");
+    more.hidden = false;
+    more.addEventListener("click", () => {
+      list.classList.remove("d-dva");
+      more.hidden = true;
+      const next = list.children[2];
+      next.tabIndex = -1;
+      next.style.outline = "none";
+      next.focus({ preventScroll: true });
+    });
+  }
+}
