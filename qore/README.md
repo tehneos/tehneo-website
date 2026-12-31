@@ -10,6 +10,6 @@ Prije objave:
 - domene `qore.hr` i `www.qore.hr` prebaciti s projekta `qore-uskoro` na `qore-servis` i objaviti u produkciju
 
 Stranice više nemaju `noindex`. Do objave ih od tražilica čuva zaštita pristupa na Vercelu, pa je ne isključivati ranije.
-Cijene su ručno upisane iz baze Chipodexa: stanje od 26. do 29. 12. 2026.
+Cijene su ručno upisane iz baze Chipodexa: stanje od 28. do 31. 12. 2026.
 Adrese su bez `.html` (`cleanUrls` u `vercel.json`). Za lokalni pregled treba poslužitelj koji to podržava. Novu stranicu dodati i u `sitemap.xml`.
 Obrasce šalje `api/upit.mjs` preko Breva. Na Vercelu trebaju varijable `BREVO_API_KEY`, `UPITI_FROM` i `UPITI_TO`.
