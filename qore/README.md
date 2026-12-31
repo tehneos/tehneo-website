@@ -4,7 +4,7 @@ Platforma koja pomaže odlučiti što kupiti, nadograditi ili popraviti: vodiči
 Vercel projekt: `qore-servis` (korijenska mapa `qore`). Na tehneo.hr se `/qore` preusmjerava na početnu (`vercel.json` u korijenu).
 
 Prije objave:
-- upisati sve što je označeno s `[UPISATI`, telefon i WhatsApp te vratiti `tel:` i `wa.me` poveznice
+- `uvjeti.html`, `privatnost.html` i `impressum.html` prije objave mora pregledati pravnik ili knjigovođa (rok čuvanja upita, garancija, odustanak od ugovora)
 - na Vercelu postaviti varijable za slanje obrazaca (vidi dolje)
 - dodati cjenik
 - zamijeniti nacrt karte na `kontakt.html`
