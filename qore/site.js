@@ -15,6 +15,7 @@
   const setOpen = (open) => {
     nav.hidden = !open;
     button.setAttribute("aria-expanded", String(open));
+    button.querySelector("b").textContent = open ? "Zatvori" : "Izbornik";
     document.body.style.overflow = open ? "hidden" : "";
     const [a, b] = button.querySelectorAll("span > span");
     a.style.cssText = open ? "top:6px;rotate:45deg" : "";
@@ -23,7 +24,12 @@
   };
   button.addEventListener("click", () => setOpen(nav.hidden));
   nav.addEventListener("click", (e) => e.target.closest("a") && setOpen(false));
-  addEventListener("keydown", (e) => e.key === "Escape" && !nav.hidden && setOpen(false));
+  addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || nav.hidden) return;
+    setOpen(false);
+    button.focus();
+  });
+  matchMedia("(min-width: 48rem)").addEventListener("change", () => nav.hidden || setOpen(false));
   addEventListener("scroll", paint, { passive: true });
   paint();
 }
