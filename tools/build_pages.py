@@ -357,7 +357,6 @@ def page(t):
 <link rel="stylesheet" href="/css/tehneo.css?v={CSS_V}">
 <script src="/js/site.js?v={JS_V}" defer></script>
 <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
-<script defer src="/_vercel/insights/script.js"></script>
 <script>{XMAS_JS}</script>
 
 <script type="application/ld+json">
