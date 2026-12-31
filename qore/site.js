@@ -33,8 +33,11 @@
   const form = document.querySelector("form");
   if (form) {
     const choose = () => {
-      const radio = document.getElementById("deviceType-" + location.hash.slice(1));
-      if (radio) radio.checked = true;
+      const id = location.hash.slice(1);
+      const radio = document.getElementById("deviceType-" + id) || document.getElementById("tema-" + id);
+      if (!radio) return;
+      radio.checked = true;
+      if (radio.name === "tema" && matchMedia("(max-width: 63.99rem)").matches) document.getElementById("poruka").scrollIntoView();
     };
     choose();
     addEventListener("hashchange", choose);

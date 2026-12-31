@@ -5,9 +5,14 @@ const UREDAJI = {
   "maticne-ploce": "Matična ploča", periferija: "Računalna periferija",
   nadogradnje: "Nadogradnja", obnova: "Obnova računala",
 };
+const TEME = {
+  kupnja: "Savjet pri kupnji", "po-mjeri": "Računalo po mjeri",
+  savjetovanje: "IT savjetovanje", drugo: "Nešto drugo",
+};
 const SLIKE = { "image/jpeg": "jpg", "image/png": "png" };
 const NAJVISE = 4 * 1024 * 1024;
 
+const naziv = (popis, kljuc) => (Object.hasOwn(popis, kljuc) ? popis[kljuc] : "");
 const odgovor = (status, poruka) => Response.json({ ok: status === 200, poruka }, { status });
 
 export async function POST(request) {
@@ -37,12 +42,14 @@ export async function POST(request) {
     return odgovor(503, "Slanje trenutačno ne radi.");
   }
 
-  const uredaj = UREDAJI[polje("deviceType")] || "";
+  const uredaj = naziv(UREDAJI, polje("deviceType"));
   const redovi = [["Ime", ime], ["E-mail", email], ["Telefon", telefon]];
   if (servis) redovi.push(["Uređaj", uredaj], ["Proizvođač", red("brand")], ["Model", red("model")]);
+  const tema = servis ? "" : naziv(TEME, polje("tema"));
+  if (tema) redovi.push(["Tema", tema]);
   const mail = {
     sender: { name: "Qore", email: UPITI_FROM }, to: [{ email: UPITI_TO }], replyTo: { email },
-    subject: servis ? `Zahtjev za servis: ${uredaj || "uređaj"}, ${ime}` : `Poruka s Qorea: ${ime}`,
+    subject: servis ? `Zahtjev za servis: ${uredaj || "uređaj"}, ${ime}` : `${tema || "Poruka s Qorea"}: ${ime}`,
     textContent: redovi.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\n${poruka}\n`,
   };
 
