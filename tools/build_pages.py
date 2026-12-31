@@ -393,8 +393,7 @@ def page(t):
     {XMAS_SNOW}
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <h1 class="hero__logo"><img src="/assets/logo/tehneo-horizontal-notagline-color-on-dark.svg" alt="TEHNEO" width="177" height="50" fetchpriority="high"></h1>
-        <p class="hero__lead">{e(t['hero_lead'])}</p>
+        <h1 class="hero__statement">{e(t['hero_lead'])}</h1>
         <div class="hero__actions">
           <a class="btn btn--ghost" href="#podrucja">{e(b2)} <span aria-hidden="true">{a2}</span></a>
         </div>
