@@ -62,6 +62,7 @@ def page(slug, title, desc, label, h1, body):
   </div>
 </footer>
 
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "85d238399a8543c2a6f981bb74c738b8"}}'></script>
 </body>
 </html>
 """
