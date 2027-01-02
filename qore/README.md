@@ -11,7 +11,7 @@ Prije objave:
 - domenu `qore.hr` prebaciti s Vercelova projekta `qore-uskoro` na Worker `qore`, `www` preusmjeriti na `qore.hr` i isključiti `workers_dev`
 
 Stranice nemaju `noindex`. Probnu adresu `workers.dev` od tražilica čuva zaglavlje iz `_headers`, a link na Vercelu zaštita pristupa.
-Cijene su ručno upisane iz baze Chipodexa: stanje od 28. do 31. 12. 2026.
+Cijene su ručno upisane iz baze Chipodexa: stanje od 28. 12. 2026. do 1. 1. 2027.
 Adrese su bez `.html`. Novu stranicu dodati i u `sitemap.xml`. Datoteke koje ne smiju biti javne upisati u `.assetsignore`.
 Lokalni pregled: `npx wrangler dev` u mapi `qore` (slanje pošte samo simulira).
 Obrasce šalje `worker.mjs` preko Cloudflareova Email Servicea, s adrese `UPITI_FROM` na `UPITI_TO`. Primatelj mora biti potvrđen u Email Routingu.
