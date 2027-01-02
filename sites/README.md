@@ -13,7 +13,7 @@ Mapa `sites/` nije dio stranice tehneo.hr (isključena u `.vercelignore`).
 2. U `baterija/wrangler.jsonc` zamijeniti `upiti@DOMENA` adresom na toj domeni.
 3. Workers Builds: korijenska mapa `sites/baterija`, pa domenu spojiti na Worker `baterija`.
 4. Tajna `UPITI_TO` (`wrangler secret put UPITI_TO`): adresa primatelja potvrđena u Email Routingu.
-5. U `impressum.html` i `privatnost.html` upisati nositelja stranice (polja u uglatim zagradama). Upiti se uz suglasnost prosljeđuju tvrtki PVI Project 2: prije objave s njom potpisati ugovor.
+5. Nositelj je Tehneo d.o.o. i navodi se samo u `impressum.html` i `privatnost.html`, ne na naslovnici. Upiti se uz suglasnost prosljeđuju tvrtki PVI Project 2: prije objave s njom potpisati ugovor.
 6. Poslati probni upit sa stranice.
 
 Test: `node sites/baterija/test.js [mapa s ENNA obračunima]`
