@@ -9,8 +9,8 @@ Mapa `sites/` nije dio stranice tehneo.hr (isključena u `.vercelignore`).
 
 ## Objava kalkulatora baterije
 
-1. Domenu dodati u Cloudflare i uključiti Email Routing.
-2. U `baterija/wrangler.jsonc` zamijeniti `upiti@DOMENA` adresom na toj domeni.
+1. Domenu dodati u Cloudflare, uključiti Email Routing i `info@` na toj domeni preusmjeriti u sandučić koji se čita.
+2. Zamijeniti `DOMENA` stvarnom domenom: `grep -rl DOMENA sites/baterija | xargs sed -i "s/DOMENA/stvarna-domena.hr/g"`.
 3. Workers Builds: korijenska mapa `sites/baterija`, pa domenu spojiti na Worker `baterija`.
 4. Tajna `UPITI_TO` (`wrangler secret put UPITI_TO`): adresa primatelja potvrđena u Email Routingu.
 5. Nositelj je Tehneo d.o.o. i navodi se samo u `impressum.html` i `privatnost.html`, ne na naslovnici. Upiti se uz suglasnost prosljeđuju tvrtki PVI Project 2: prije objave s njom potpisati ugovor.
