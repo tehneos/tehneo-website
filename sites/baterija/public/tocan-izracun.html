@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Točan izračun iz ENNA obračuna</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Iz ENNA obračuna izračunajte isplati li se baterija uz vašu solarnu elektranu. Datoteke ostaju u vašem pregledniku.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Onest;src:url('/fonts/onest-ext.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+1E00-1E9F}
+@font-face{font-family:Onest;src:url('/fonts/onest.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{color-scheme:light;--ink:#15171C;--paper:#fff;--sun:#FFC93C;--sunline:#D07A00;--blue:#006491;--pale:#E8F1F4;--grey:#565C68;--line:#DCDFE6;--bad:#B3261E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1200px;margin:0 auto;padding-inline:max(16px,4vw)}
+.top{background:#fff;color:var(--ink)}
+.top .w{padding-block:20px clamp(28px,4vw,48px)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:inherit;text-decoration:none;min-height:44px}
+.brand svg{width:30px;height:30px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.025em;margin:20px 0 12px;font-weight:800;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.015em;margin:0 0 6px}
+p{margin:0;max-width:68ch}
+.in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.drop{border:2px dashed var(--blue);border-radius:12px;padding:24px;display:block;cursor:pointer;background:var(--pale)}
+.drop:hover,.drop.on{border-color:var(--blue);border-style:solid}
+.drop:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+.drop b{display:block;font-size:20px;color:var(--blue)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+button{font:600 15px/1.2 Onest,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#files{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}
+#err{color:#8A1410;font-weight:600;margin-top:12px;white-space:pre-line}
+#err:empty{display:none}
+.verdict{background:var(--blue);color:#fff}
+.verdict .w{padding-block:clamp(24px,3vw,36px)}
+.verdict.no{background:#F1EEE9;color:var(--ink)}
+#say{font-size:clamp(24px,3.2vw,36px);line-height:1.15;font-weight:800;letter-spacing:-.02em;max-width:30ch;text-wrap:balance}
+#sub{margin-top:8px}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;margin:24px 0 0;border-top:2px solid currentColor;padding-top:16px}
+.keys dt{font-size:14px}
+.keys dd{margin:0;font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.2;letter-spacing:-.02em}
+main{padding-block:clamp(32px,4vw,56px)}
+.cols{display:grid;grid-template-columns:320px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+#form label{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}
+#form small{display:block;color:var(--grey);font-size:13px}
+input[type=number]{font:600 16px Onest,system-ui,sans-serif;width:100%;height:44px;padding:0 10px;border:1px solid #8B919E;border-radius:8px;background:#fff;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+input:user-invalid{border:2px solid var(--bad)}
+summary{min-height:44px;padding:12px 0;font-weight:700;cursor:pointer}
+section+section{margin-top:48px}
+.note{color:var(--grey);font-size:15px}
+.scroll{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:13px;line-height:1.3;color:var(--grey);font-weight:600;vertical-align:bottom}
+th,td{text-align:right;padding:8px 0 8px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{white-space:normal}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+tr.sel td{background:var(--pale);font-weight:700}
+td button{border-radius:8px;padding:8px 12px;width:100%;text-align:left;border-color:#8B919E;white-space:nowrap}
+tr.sel button{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chart{position:relative;margin-top:12px}
+.chart svg{display:block;width:100%;overflow:visible}
+svg text{font:13px Onest,system-ui,sans-serif;fill:var(--grey)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:15px}
+.leg i{display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:8px}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.45;white-space:nowrap}
+#tip[hidden]{display:none}
+.est{opacity:.45}
+.how{background:#fff}
+.how .w{padding-block:clamp(32px,4vw,56px)}
+.how ul{margin:12px 0 0;padding-left:20px;columns:2;column-gap:48px}
+.how li{break-inside:avoid;margin-bottom:10px;max-width:62ch}
+.busy{opacity:.5}
+.copy{margin-top:20px}
+@media(max-width:900px){.cols,.in{grid-template-columns:minmax(0,1fr)}.how ul{columns:1}}
+@media(max-width:600px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding-left:6px}th{font-size:12px}td button{padding:8px 6px}}
+@media print{.drop,#files button,.copy{display:none}.top,.verdict,.how{print-color-adjust:exact;-webkit-print-color-adjust:exact}section{break-inside:avoid}}
+.cta{display:inline-flex;align-items:center;min-height:48px;margin-top:24px;padding:10px 22px;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none}
+.cta:focus-visible{outline-color:currentColor}
+html{scroll-behavior:smooth}
+.lead{background:var(--pale);color:var(--ink)}
+.lead .w{padding-block:clamp(36px,5vw,72px);align-items:start}
+.lead h2{font-size:clamp(28px,3.6vw,40px)}
+.lead .note{color:var(--ink)}.lead .sent{margin-top:20px}
+.lead a,footer a{color:inherit}footer a{margin-right:16px;display:inline-block;padding:8px 0}
+
+pre{white-space:pre-wrap;font:14px/1.55 Onest,system-ui,sans-serif;background:#fff;padding:16px;border-radius:8px;margin:12px 0 0;overflow-wrap:anywhere}
+#ask{display:grid;gap:14px}
+#ask label{display:block;border:0;padding:0;font-size:15px}
+#ask input:not([type=checkbox]),textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 12px;font:16px Onest,system-ui,sans-serif;border:1px solid #8B919E;border-radius:8px;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#ask .chk{display:flex;align-items:center;gap:10px;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+#ask .hp{position:absolute;left:-9999px}
+#ask [hidden],.lead [hidden]{display:none!important}
+#ask button{background:var(--blue);color:#fff;border:0;font-size:17px;font-weight:700;min-height:52px}
+#ask button:disabled{opacity:.6}
+#done{font-weight:700}#done:empty{display:none}
+footer{background:#fff;border-top:1px solid var(--line)}footer .w{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:center;padding-block:24px;font-size:15px}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 3h8v3h-8z" fill="#15171C"/><rect x="7.5" y="7" width="17" height="21" rx="3" fill="#fff" stroke="#15171C" stroke-width="2.2"/><path d="M11 16h10v8.5H11z" fill="#006491"/></svg>Kalkulator baterije</a>
+  <div class="in">
+    <div>
+      <h1>Isplati li se baterija uz vašu solarnu elektranu?</h1>
+      <p>Dodajte mjesečne obračune koje vam šalje ENNA Next. Kalkulator za svaki interval provjeri bi li baterija istu struju prodala skuplje.</p>
+    </div>
+    <div>
+      <label class="drop" id="drop"><b>Dodajte ENNA obračune (.xlsx)</b><span>Odaberite više mjeseci odjednom, najbolje svih 12. Datoteke ostaju u vašem pregledniku i nikamo se ne šalju.</span><input type="file" id="file" multiple accept=".xlsx"></label>
+      <div id="files" role="status"></div>
+      <p id="err" role="alert"></p>
+    </div>
+  </div>
+</div></header>
+
+<div class="verdict" id="verdict"><div class="w">
+  <p id="say" role="status">Računam…</p>
+  <p id="sub"></p>
+  <dl class="keys">
+    <div><dt>Dodatna zarada u prvoj godini</dt><dd id="kGain">–</dd></div>
+    <div><dt>Ukupno ulaganje</dt><dd id="kCost">–</dd></div>
+    <div><dt>Povrat ulaganja</dt><dd id="kBack">–</dd></div>
+    <div><dt>Najviša isplativa cijena</dt><dd id="kMax">–</dd></div>
+  </dl>
+</div></div>
+
+<main class="w"><div class="cols">
+  <form id="form" autocomplete="off">
+    <h2>Vaši podaci</h2>
+    <p class="note">Cijene su početne pretpostavke. Upišite iznose iz svoje ponude.</p>
+    <label><span>Cijena baterije, €/kWh<small>s montažom, bez PDV-a</small></span><input type="number" id="f-perKwh" value="200" min="1" max="3000" step="any" required></label>
+    <label><span>Fiksni troškovi, €<small>projekt, priključak, puštanje u rad</small></span><input type="number" id="f-fixed" value="5000" min="0" step="any" required></label>
+    <label><span>Veličina baterije, kWh<small>prazno = kalkulator bira najbolju</small></span><input type="number" id="f-size" min="1" max="100000" step="any"></label>
+    <label><span>Dopuštena predaja u mrežu, kW<small>prazno = najveća snaga iz obračuna</small></span><input type="number" id="f-limit" min="1" step="any"></label>
+    <details id="more"><summary>Više postavki</summary>
+    <label><span>Pražnjenje pune baterije, sati<small>2 h: 100 kWh daje 50 kW</small></span><input type="number" id="f-hours" value="2" min="0.5" max="12" step="any" required></label>
+    <label><span>Iskoristivost baterije, %<small>koliko se energije vrati</small></span><input type="number" id="f-eff" value="88" min="50" max="100" step="any" required></label>
+    <label><span>Ostvarenje plana, %<small>prognoza sunca nikad nije savršena</small></span><input type="number" id="f-real" value="85" min="10" max="100" step="any" required></label>
+    <label><span>Pad zarade godišnje, %<small>trošenje baterije i manje razlike u cijeni</small></span><input type="number" id="f-drop" value="4" min="0" max="50" step="any" required></label>
+    <label><span>Održavanje godišnje, %<small>od ukupnog ulaganja</small></span><input type="number" id="f-care" value="1.5" min="0" max="20" step="any" required></label>
+    <label><span>Vijek trajanja, godina</span><input type="number" id="f-years" value="15" min="1" max="30" step="1" required></label>
+    <label><span>Traženi prinos, %<small>npr. kamata na kredit</small></span><input type="number" id="f-rate" value="6" min="0" max="30" step="any" required></label>
+    </details>
+  </form>
+
+  <div class="out" id="out">
+    <section>
+      <h2>Koja veličina</h2>
+      <p class="note">Odaberite redak za detalje. „Najviša cijena” je iznos po kWh pri kojem baterija točno zaradi traženi prinos.</p>
+      <div class="scroll"><table><thead><tr><th>Baterija</th><th>Zarada, prva godina</th><th>Ulaganje</th><th>Povrat</th><th>Najviša cijena, €/kWh</th></tr></thead><tbody id="sizes"></tbody></table></div>
+      <button type="button" class="copy" id="copy">Kopiraj sažetak</button>
+    </section>
+    <section>
+      <h2>Prosječan dan</h2>
+      <p class="note" id="dayNote"></p>
+      <div class="leg"><span><i style="background:var(--sunline)"></i>Prodaja danas</span><span><i style="background:var(--blue)"></i>Prodaja s baterijom</span></div>
+      <div class="chart" id="dayBox"><svg id="day" role="img" aria-label="Prosječna prodaja po satu danas i s baterijom te prosječna cijena" tabindex="0"></svg><div id="tip" hidden></div></div>
+    </section>
+    <section>
+      <h2>Dodatna zarada po mjesecima</h2>
+      <p class="note" id="monNote"></p>
+      <div class="chart"><svg id="mon" role="img" aria-label="Dodatna zarada po mjesecima u eurima"></svg></div>
+    </section>
+  </div>
+</div></main>
+
+<div class="how"><div class="w">
+  <h2>Kako računamo</h2>
+  <ul>
+    <li><strong>Cijena je ona koju vam ENNA plaća,</strong> iz stupca „Jedinična cijena”, za svakih 15 minuta (stariji obračuni: svaki sat).</li>
+    <li><strong>Baterija se puni samo iz vaše elektrane.</strong> Kupnja struje iz mreže, uravnoteženje i pomoćne usluge nisu uračunati.</li>
+    <li><strong>Plan koristi samo cijene koje su tada poznate.</strong> Cijene za sutra računaju se kao poznate od 13 sati. Proizvodnja u planu je stvarna iz obračuna, zato zaradu umanjuje postavka „Ostvarenje plana”.</li>
+    <li><strong>Predaja u mrežu nikad ne prelazi zadanu snagu,</strong> uključujući solar i bateriju zajedno.</li>
+    <li><strong>Mjeseci bez obračuna su procjena</strong> prema tipičnoj proizvodnji u Hrvatskoj, uz upola manju zaradu po kWh zimi.</li>
+    <li><strong>Porez, PDV, poticaji i kredit nisu uračunati.</strong> Rezultat je procjena iz prošlih cijena, a ne jamstvo zarade.</li>
+  </ul>
+</div></div>
+
+<footer><div class="w"><p>Kalkulator nije povezan s društvom ENNA Next.</p><p><a href="/impressum">Impressum</a> <a href="/privatnost">Privatnost</a></p></div></footer>
+
+<script src="racun.js"></script>
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const nf = (d = 0) => new Intl.NumberFormat('hr-HR', { maximumFractionDigits: d, minimumFractionDigits: d, useGrouping: 'always' });
+const num = (x, d = 0) => nf(d).format(Math.abs(x) < 0.5 && !d ? 0 : x).replace('-', '−');
+const eur = (x) => num(x) + ' €';
+const MON = ['sij', 'velj', 'ožu', 'tra', 'svi', 'lip', 'srp', 'kol', 'ruj', 'lis', 'stu', 'pro'];
+const back = (p) => p === null ? 'nema' : p < 1 ? '< 1 god.' : num(p, 1) + ' god.';
+const size = (k) => num(k) + ' kWh';
+
+// Izmišljeni primjer dok korisnik ne doda svoje obračune.
+function demo() {
+  const bills = [];
+  for (let m = 0; m < 12; m++) {
+    const ym = '2026-' + String(m + 1).padStart(2, '0'), n = new Date(2026, m + 1, 0).getDate(), rows = [], len = 4.6 + 3 * Math.sin((m - 2.2) / 12 * 2 * Math.PI);
+    const shape = (h) => Math.max(0, Math.cos((h - 12.5) / len * Math.PI / 2)) * (Math.abs(h - 12.5) < len ? 1 : 0);
+    let tot = 0; for (let h = 0; h < 24; h++) tot += shape(h);
+    for (let d = 1; d <= n; d++) {
+      const sun = 0.45 + 1.1 * Math.abs(Math.sin(d * 2.4 + m)), mean = 600000 * Racun.SHARE[m] / n / tot;
+      for (let h = 0; h < 24; h++) {
+        const s = shape(h), p = 105 + 85 * Math.exp(-((h - 20) ** 2) / 5) + 30 * Math.exp(-((h - 7.5) ** 2) / 4) - 75 * s * Math.min(1.25, sun) * (len / 6);
+        rows.push({ day: ym + '-' + String(d).padStart(2, '0'), h, dt: 1, kwh: Math.min(500, mean * s * sun), p: p * 0.921 / 1000 });
+      }
+    }
+    bills.push({ ym, rows });
+  }
+  return bills;
+}
+
+let bills = new Map(demo().map((b) => [b.ym, b])), isDemo = true, sims = new Map(), list = [], pick = null, run = 0, rows = [], peak = 0, info = {};
+
+function setData() {
+  // najviše 12 mjeseci: za svaki kalendarski mjesec najnoviji obračun
+  const keep = new Map();
+  [...bills.keys()].sort().forEach((ym) => keep.set(ym.slice(5), ym));
+  const used = [...keep.values()].sort();
+  rows = used.flatMap((ym) => bills.get(ym).rows);
+  peak = rows.reduce((a, r) => Math.max(a, r.kwh / r.dt), 0);
+  const inc = {}; let neg = 0, kwh = 0;
+  rows.forEach((r) => { const m = r.day.slice(0, 7); inc[m] = (inc[m] || 0) + r.kwh * r.p; kwh += r.kwh; if (r.p < 0) neg -= r.kwh * r.p; });
+  info = { used, neg, kwh, income: Object.values(inc).reduce((a, x) => a + x, 0), flat: rows.every((r) => Math.abs(r.p - rows[0].p) < 1e-6) };
+  const f = $('files'); f.textContent = '';
+  const s = document.createElement('span');
+  const label = (ym) => MON[+ym.slice(5) - 1] + ' ' + ym.slice(0, 4) + '.';
+  s.textContent = isDemo ? 'Prikazan je izmišljeni primjer elektrane od 500 kW.' : `Učitano: ${used.map(label).join(', ')} (${num(info.kwh)} kWh, ${num(info.income, 2)} €).`;
+  f.append(s);
+  if (!isDemo) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Ukloni obračune';
+    b.onclick = () => { bills = new Map(demo().map((x) => [x.ym, x])); isDemo = true; pick = null; $('err').textContent = ''; setData(); };
+    f.append(b);
+  }
+  sims.clear(); update();
+}
+
+async function addFiles(fl) {
+  const bad = [], got = [];
+  $('files').textContent = 'Čitam datoteke…';
+  for (const f of fl) {
+    try {
+      const b = await Racun.readBill(await f.arrayBuffer());
+      got.push(b);
+      if (b.checked && !b.ok) bad.push(`${f.name}: zbroj redaka (${num(b.kwh)} kWh, ${num(b.eur, 2)} €) ne odgovara ukupnom iznosu u obračunu (${num(b.billKwh)} kWh, ${num(b.billEur, 2)} €). Uzeti su redci.`);
+    } catch (e) { bad.push(`${f.name}: ${e instanceof Error && /^[A-ZŠĐČĆŽ]/.test(e.message) && /[šđčćž„.]/.test(e.message) ? e.message : 'datoteka se ne može pročitati'}. Treba originalni ENNA obračun u .xlsx obliku.`); }
+  }
+  if (got.length) { if (isDemo) bills = new Map(); isDemo = false; got.forEach((b) => bills.set(b.ym, b)); pick = null; }
+  $('err').textContent = bad.join('\n');
+  setData();
+}
+
+const nice = (x) => { const e = 10 ** Math.floor(Math.log10(x)); return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].reduce((a, n) => Math.abs(n * e - x) < Math.abs(a - x) ? n * e : a, e); };
+const val = (i) => { const e = $('f-' + i); return e.value === '' ? null : +e.value; };
+
+async function update() {
+  const me = ++run;
+  if (!$('form').checkValidity()) {
+    if ($('more').querySelector(':invalid')) $('more').open = true;
+    $('say').textContent = 'Provjerite označena polja.'; $('sub').textContent = 'Jedan od upisanih brojeva nije moguć.'; $('out').classList.add('busy'); return; }
+  if (!(peak > 0)) { $('say').textContent = 'U obračunima nema proizvodnje.'; $('sub').textContent = ''; $('out').classList.add('busy'); return; }
+  const own = val('size'), hours = val('hours'), eff = val('eff') / 100, lim = Math.max(val('limit') ?? peak, 0);
+  list = [...new Set([0.5, 1, 2, 3, 4].map((k) => nice(peak * k)).concat(own ? [own] : []))].sort((a, b) => a - b);
+  $('out').classList.add('busy');
+  for (const k of list) {
+    const key = [k, hours, eff, lim].join();
+    if (sims.has(key)) continue;
+    $('sub').textContent = `Računam bateriju od ${size(k)}…`;
+    await new Promise((r) => setTimeout(r));
+    if (me !== run) return;
+    sims.set(key, Racun.simulate(rows, { kwh: k, kw: k / hours, eff, limitKw: lim }));
+  }
+  if (me !== run) return;
+  const f = { perKwh: val('perKwh'), fixed: val('fixed'), rate: val('rate'), drop: val('drop'), care: val('care'), years: val('years') };
+  const res = list.map((k) => {
+    const s = sims.get([k, hours, eff, lim].join()), a = Racun.annual(s.gain), g = a.total * val('real') / 100;
+    return { k, s, a, g, ...Racun.finance(g, k, f) };
+  });
+  const best = res.reduce((a, r) => r.npv > a.npv ? r : a);
+  const cur = res.find((r) => r.k === pick) || res.find((r) => r.k === own) || (best.npv > 0 ? best : res.reduce((a, r) => r.maxPerKwh > a.maxPerKwh ? r : a));
+  show(res, cur, f, lim);
+}
+
+let last = null;
+function show(res, c, f, lim) {
+  $('out').classList.remove('busy');
+  const yes = c.npv > 0, max = Math.floor(c.maxPerKwh);
+  $('verdict').className = 'verdict' + (yes ? '' : ' no');
+  $('say').textContent = yes ? `Baterija od ${size(c.k)} se isplati.` : `Pri ${num(f.perKwh)} €/kWh baterija od ${size(c.k)} se ne isplati.`;
+  $('sub').textContent = (isDemo ? 'Izmišljeni primjer. ' : '') + (info.flat ? 'Cijena u obračunima je stalna, pa baterija nema na čemu zaraditi.' : yes
+    ? `Uz traženi prinos od ${num(f.rate, 1)} % kroz ${num(f.years)} godina ostaje još ${eur(c.npv)} u današnjem novcu.`
+    : max > 0 ? `Isplatila bi se kad bi s montažom stajala ${num(max)} €/kWh ili manje.` : 'Ni besplatna baterija ne bi pokrila fiksne troškove.');
+  $('kGain').textContent = eur(c.g); $('kCost').textContent = eur(c.cost); $('kBack').textContent = back(c.payback); $('kMax').textContent = max > 0 ? num(max) + ' €/kWh' : 'nema';
+  const tb = $('sizes'); const foc = document.activeElement?.dataset?.k; tb.textContent = '';
+  res.forEach((r) => {
+    const tr = tb.insertRow(), b = document.createElement('button');
+    b.type = 'button'; b.textContent = size(r.k); b.dataset.k = r.k; b.setAttribute('aria-pressed', r === c); b.onclick = () => { pick = r.k; update(); };
+    tr.className = r === c ? 'sel' : ''; tr.insertCell().append(b);
+    [eur(r.g), eur(r.cost), back(r.payback), r.maxPerKwh > 1 ? num(Math.floor(r.maxPerKwh)) : 'nema'].forEach((t) => { tr.insertCell().textContent = t; });
+    if (foc === String(r.k)) b.focus();
+  });
+  const miss = c.a.months.filter((m) => m.est).length;
+  $('monNote').textContent = `Baterija od ${size(c.k)}, umanjeno za ostvarenje plana.` + (miss ? ` Svjetliji stupci su procjena jer ${miss === 1 ? 'nedostaje 1 obračun' : `nedostaje obračuna: ${miss}`}.` : '');
+  // prosječan dan
+  const d = { a: Array(24).fill(0), b: Array(24).fill(0), p: Array(24).fill(0), t: Array(24).fill(0) };
+  rows.forEach((r, i) => { const h = Math.min(23, Math.floor(r.h)); d.a[h] += r.kwh; d.b[h] += r.kwh - c.s.chg[i] + c.s.dis[i]; d.p[h] += r.p * r.dt; d.t[h] += r.dt; });
+  for (let h = 0; h < 24; h++) { const t = d.t[h] || 1; d.a[h] /= t; d.b[h] /= t; d.p[h] *= 1000 / t; }
+  const days = rows.length ? new Set(rows.map((r) => r.day)).size : 1;
+  $('dayNote').textContent = `Prosjek svih učitanih dana za bateriju od ${size(c.k)}, oko ${num(c.s.thru / c.k / Math.sqrt(val('eff') / 100) / days * 365)} punih ciklusa godišnje. Predaja u mrežu do ${num(lim)} kW.` + (info.neg > 1 ? ` Negativne cijene danas vas stoje ${eur(info.neg)} u učitanom razdoblju.` : '');
+  last = { c, f, d, lim, miss }; draw();
+}
+
+const line = (v, x, y) => v.map((k, h) => `${h ? 'L' : 'M'}${x(h).toFixed(1)} ${y(k).toFixed(1)}`).join('');
+const ticks = (lo, hi, n) => { const raw = (hi - lo) / n || 1, e = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 5, 10].map((k) => k * e).find((k) => k >= raw); const o = []; for (let t = Math.ceil(lo / st) * st; t <= hi + 1e-9; t += st) o.push(t); return { o, d: st < 1 ? 1 : 0 }; };
+let geo = null;
+function draw() {
+  if (!last) return;
+  const { c, d } = last, W = $('day').clientWidth, L = 44, R = 8, x = (h) => L + (W - L - R) * h / 23;
+  const top = Math.max(...d.a, ...d.b) * 1.05 || 1, pLo = Math.min(0, ...d.p), pHi = Math.max(...d.p) * 1.05;
+  const y = (v) => 224 - 196 * v / top, y2 = (v) => 380 - 90 * (v - pLo) / (pHi - pLo || 1);
+  const grid = (t, yy) => t.o.map((v) => `<line x1="${L}" x2="${W - R}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${yy(v) + 4}" text-anchor="end">${num(v, t.d)}</text>`).join('');
+  $('day').setAttribute('height', 410);
+  $('day').innerHTML = `<text x="0" y="12">Prodaja, kW</text>${grid(ticks(0, top, 4), y)}
+    <path d="${line(d.a, x, y)}" fill="none" stroke="var(--sunline)" stroke-width="2"/><path d="${line(d.b, x, y)}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
+    <text x="0" y="266">Cijena, €/MWh</text>${grid(ticks(pLo, pHi, 2), y2)}<path d="${line(d.p, x, y2)}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+    ${[0, 6, 12, 18, 23].map((h) => `<text x="${x(h)}" y="404" text-anchor="${h === 23 ? 'end' : 'middle'}">${h} h</text>`).join('')}
+    <line id="cross" y1="24" y2="380" stroke="var(--ink)" stroke-dasharray="3 3" visibility="hidden"/>`;
+  geo = { L, R, W, x };
+  const M = $('mon'), w = M.clientWidth, real = val('real') / 100, v = c.a.months.map((m) => m.v * real), hi = Math.max(...v, 1), bw = w / 12, H = 200;
+  M.setAttribute('height', H + 30);
+  M.innerHTML = c.a.months.map((m, i) => { const h = Math.max(1, 168 * Math.max(0, v[i]) / hi), X = i * bw + Math.max(2, bw * 0.14), ww = Math.min(bw - 4, bw * 0.72), r = Math.min(4, h);
+    return `<path class="${m.est ? 'est' : ''}" fill="var(--blue)" d="M${X} ${H}v${-(h - r)}q0 ${-r} ${r} ${-r}h${ww - 2 * r}q${r} 0 ${r} ${r}v${h - r}z"/><text x="${X + ww / 2}" y="${H - h - 6}" text-anchor="middle" style="fill:var(--ink);font-size:${bw < 42 ? 11 : 13}px">${bw < 42 && v[i] >= 1000 ? num(v[i] / 1000, 1) + 't' : num(v[i])}</text><text x="${X + ww / 2}" y="${H + 20}" text-anchor="middle" style="font-size:${bw < 42 ? 11 : 13}px">${MON[i]}</text>`; }).join('') + `<line x1="0" x2="${w}" y1="${H}" y2="${H}" stroke="var(--ink)"/>`;
+}
+let hov = 12;
+function tip(h) {
+  if (!geo || !last) return; hov = Math.max(0, Math.min(23, h));
+  const t = $('tip'), d = last.d, X = geo.x(hov), c = $('cross');
+  c.setAttribute('x1', X); c.setAttribute('x2', X); c.setAttribute('visibility', 'visible');
+  t.textContent = ''; [`${hov}–${hov + 1} h`, `Danas: ${num(d.a[hov], 1)} kW`, `S baterijom: ${num(d.b[hov], 1)} kW`, `Cijena: ${num(d.p[hov])} €/MWh`].forEach((s) => { const e = document.createElement('div'); e.textContent = s; t.append(e); });
+  t.hidden = false; t.style.left = Math.max(0, Math.min(geo.W - t.offsetWidth, X > geo.W / 2 ? X - t.offsetWidth - 12 : X + 12)) + 'px';
+}
+const hide = () => { $('tip').hidden = true; $('cross')?.setAttribute('visibility', 'hidden'); };
+$('day').addEventListener('pointermove', (e) => { const b = $('day').getBoundingClientRect(); tip(Math.round((e.clientX - b.left - geo.L) / (geo.W - geo.L - geo.R) * 23)); });
+$('day').addEventListener('pointerleave', hide); $('day').addEventListener('blur', hide);
+$('day').addEventListener('focus', () => tip(hov));
+$('day').addEventListener('keydown', (e) => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s) { e.preventDefault(); tip(hov + s); } });
+
+function summary() {
+  const { c, f, lim, miss } = last;
+  return [`Isplativost baterije${isDemo ? ' (izmišljeni primjer)' : ''}`, $('say').textContent + ' ' + $('sub').textContent,
+    `Dodatna zarada u prvoj godini: ${eur(c.g)}`, `Ukupno ulaganje: ${eur(c.cost)} (${num(f.perKwh)} €/kWh + ${eur(f.fixed)} fiksno)`, `Povrat ulaganja: ${back(c.payback)}`, `Najviša isplativa cijena: ${$('kMax').textContent}`,
+    `Pretpostavke: pražnjenje ${num(val('hours'), 1)} h, predaja do ${num(lim)} kW, iskoristivost ${num(val('eff'))} %, ostvarenje plana ${num(val('real'))} %, pad zarade ${num(f.drop, 1)} % godišnje, održavanje ${num(f.care, 1)} %, ${num(f.years)} godina, prinos ${num(f.rate, 1)} %.`,
+    `Obračuna: ${info.used.length}` + (miss ? `, procijenjenih mjeseci: ${miss}` : '') + '. Procjena iz prošlih cijena, nije jamstvo zarade.'].join('\n');
+}
+$('copy').onclick = async () => {
+  const b = $('copy'), t = summary();
+  try { await navigator.clipboard.writeText(t); b.textContent = 'Kopirano'; } catch { b.textContent = 'Kopiranje nije uspjelo'; }
+  setTimeout(() => { b.textContent = 'Kopiraj sažetak'; }, 2000);
+};
+let timer;
+$('form').addEventListener('input', (e) => { if (e.target.id === 'f-size') pick = null; clearTimeout(timer); timer = setTimeout(update, 250); });
+$('form').addEventListener('submit', (e) => e.preventDefault());
+$('file').addEventListener('change', (e) => { const f = [...e.target.files]; e.target.value = ''; if (f.length) addFiles(f); });
+const drop = $('drop');
+addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('on'); });
+addEventListener('dragleave', (e) => { if (!e.relatedTarget) drop.classList.remove('on'); });
+addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('on'); if (e.dataTransfer.files.length) addFiles([...e.dataTransfer.files]); });
+const ro = new ResizeObserver(draw); ro.observe($('dayBox'));
+setData();
+}
+</script>
+</body>
+</html>

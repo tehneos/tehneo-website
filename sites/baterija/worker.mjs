@@ -15,15 +15,17 @@ async function primiUpit(request, env) {
   const red = (ime) => polje(ime).replace(/\s+/g, ' ');
   if (polje('website')) return odgovor(200, 'Poslano.'); // skriveno polje popunjavaju samo roboti
 
-  const ime = red('name'), email = red('email');
-  if (!ime || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) return odgovor(400, 'Provjerite ime i e-mail adresu.');
+  const ime = red('name'), kontakt = red('contact');
+  const jeEmail = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(kontakt);
+  const jeTelefon = /^[+\d\s()/.-]+$/.test(kontakt) && kontakt.replace(/\D/g, '').length >= 8;
+  if (!ime || !(jeEmail || jeTelefon)) return odgovor(400, 'Provjerite ime i kontakt.');
   if (!env.UPITI_TO) { console.error({ upit: 'nedostaje UPITI_TO' }); return odgovor(503, 'Slanje trenutačno ne radi.'); }
 
-  const redovi = [['Ime', ime], ['E-mail', email], ['Telefon', red('phone')], ['Snaga elektrane (kW)', red('power')], ['Mjesto', red('place')]];
-  const dijelovi = [redovi.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n'), polje('message', 5000), polje('result', 3000)];
+  const redovi = [['Ime', ime], [jeEmail ? 'E-mail' : 'Telefon', kontakt], ['Snaga elektrane (kW)', red('power')], ['Prodaja struje', red('mode')]];
+  const dijelovi = [redovi.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n'), polje('result', 3000)];
   try {
     await env.EMAIL.send({
-      from: { name: 'Kalkulator baterije', email: env.UPITI_FROM }, to: env.UPITI_TO, replyTo: email,
+      from: { name: 'Upit s weba', email: env.UPITI_FROM }, to: env.UPITI_TO, ...(jeEmail && { replyTo: kontakt }),
       subject: `Upit za bateriju: ${ime}${red('power') ? ', ' + red('power') + ' kW' : ''}`, text: dijelovi.filter(Boolean).join('\n\n') + '\n',
     });
   } catch (e) { console.error({ upit: 'slanje nije uspjelo', code: e.code }); return odgovor(502, 'Slanje trenutačno ne radi.'); }

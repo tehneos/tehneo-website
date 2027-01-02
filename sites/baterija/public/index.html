@@ -3,405 +3,267 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Isplati li se baterija uz solarnu elektranu? Kalkulator</title>
-<meta name="description" content="Iz ENNA obračuna izračunajte isplati li se baterija uz vašu solarnu elektranu. Datoteke ostaju u vašem pregledniku.">
+<title>Baterija uz solarnu elektranu: koliko biste zaradili?</title>
+<meta name="description" content="Solar najviše proizvodi kad je struja najjeftinija. Pogledajte koliko bi vaša elektrana s baterijom mogla zaraditi više i zatražite izračun.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Onest;src:url('/fonts/onest-ext.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+1E00-1E9F}
 @font-face{font-family:Onest;src:url('/fonts/onest.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2212}
-:root{color-scheme:light;--ink:#15171C;--paper:#fff;--sun:#FFC93C;--sunline:#D07A00;--blue:#006491;--pale:#E8F1F4;--grey:#565C68;--line:#DCDFE6;--bad:#B3261E}
+:root{color-scheme:light;--ink:#2A1430;--soft:#65536A;--go:#FF6A3D;--peach:#FFE9DD;--line:#E4D9DF}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,fieldset{margin:0;padding:0;border:0}
+h1{font-size:clamp(36px,4.4vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+h3{font-size:20px;line-height:1.25}
 .w{max-width:1200px;margin:0 auto;padding-inline:max(16px,4vw)}
-.top{background:#fff;color:var(--ink)}
-.top .w{padding-block:20px clamp(28px,4vw,48px)}
-.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:inherit;text-decoration:none;min-height:44px}
-.brand svg{width:30px;height:30px}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.025em;margin:20px 0 12px;font-weight:800;text-wrap:balance}
-h2{font-size:24px;line-height:1.2;letter-spacing:-.015em;margin:0 0 6px}
-p{margin:0;max-width:68ch}
-.in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.drop{border:2px dashed var(--blue);border-radius:12px;padding:24px;display:block;cursor:pointer;background:var(--pale)}
-.drop:hover,.drop.on{border-color:var(--blue);border-style:solid}
-.drop:focus-within{outline:3px solid var(--blue);outline-offset:3px}
-.drop b{display:block;font-size:20px;color:var(--blue)}
-.drop input{position:absolute;width:1px;height:1px;opacity:0}
-button{font:600 15px/1.2 Onest,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-#files{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}
-#err{color:#8A1410;font-weight:600;margin-top:12px;white-space:pre-line}
-#err:empty{display:none}
-.verdict{background:var(--blue);color:#fff}
-.verdict .w{padding-block:clamp(24px,3vw,36px)}
-.verdict.no{background:#F1EEE9;color:var(--ink)}
-#say{font-size:clamp(24px,3.2vw,36px);line-height:1.15;font-weight:800;letter-spacing:-.02em;max-width:30ch;text-wrap:balance}
-#sub{margin-top:8px}
-.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;margin:24px 0 0;border-top:2px solid currentColor;padding-top:16px}
-.keys dt{font-size:14px}
-.keys dd{margin:0;font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.2;letter-spacing:-.02em}
-main{padding-block:clamp(32px,4vw,56px)}
-.cols{display:grid;grid-template-columns:320px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
-#form label{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}
-#form small{display:block;color:var(--grey);font-size:13px}
-input[type=number]{font:600 16px Onest,system-ui,sans-serif;width:100%;height:44px;padding:0 10px;border:1px solid #8B919E;border-radius:8px;background:#fff;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
-input:user-invalid{border:2px solid var(--bad)}
-summary{min-height:44px;padding:12px 0;font-weight:700;cursor:pointer}
-section+section{margin-top:48px}
-.note{color:var(--grey);font-size:15px}
-.scroll{overflow-x:auto;margin-top:12px}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th{font-size:13px;line-height:1.3;color:var(--grey);font-weight:600;vertical-align:bottom}
-th,td{text-align:right;padding:8px 0 8px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
-thead th{white-space:normal}
-th:first-child,td:first-child{text-align:left;padding-left:0}
-tr.sel td{background:var(--pale);font-weight:700}
-td button{border-radius:8px;padding:8px 12px;width:100%;text-align:left;border-color:#8B919E;white-space:nowrap}
-tr.sel button{background:var(--blue);color:#fff;border-color:var(--blue)}
-.chart{position:relative;margin-top:12px}
-.chart svg{display:block;width:100%;overflow:visible}
-svg text{font:13px Onest,system-ui,sans-serif;fill:var(--grey)}
-.leg{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:15px}
-.leg i{display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:8px}
-#tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--paper);padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.45;white-space:nowrap}
-#tip[hidden]{display:none}
-.est{opacity:.45}
-.how{background:#fff}
-.how .w{padding-block:clamp(32px,4vw,56px)}
-.how ul{margin:12px 0 0;padding-left:20px;columns:2;column-gap:48px}
-.how li{break-inside:avoid;margin-bottom:10px;max-width:62ch}
-.busy{opacity:.5}
-.copy{margin-top:20px}
-@media(max-width:900px){.cols,.in{grid-template-columns:minmax(0,1fr)}.how ul{columns:1}}
-@media(max-width:600px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding-left:6px}th{font-size:12px}td button{padding:8px 6px}}
-@media print{.drop,#files button,.copy{display:none}.top,.verdict,.how{print-color-adjust:exact;-webkit-print-color-adjust:exact}section{break-inside:avoid}}
-.cta{display:inline-flex;align-items:center;min-height:48px;margin-top:24px;padding:10px 22px;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none}
-.cta:focus-visible{outline-color:currentColor}
-html{scroll-behavior:smooth}
-.lead{background:var(--pale);color:var(--ink)}
-.lead .w{padding-block:clamp(36px,5vw,72px);align-items:start}
-.lead h2{font-size:clamp(28px,3.6vw,40px)}
-.lead .note{color:var(--ink)}.lead .sent{margin-top:20px}
-.lead a,footer a{color:inherit}footer a{margin-right:16px;display:inline-block;padding:8px 0}
-
-pre{white-space:pre-wrap;font:14px/1.55 Onest,system-ui,sans-serif;background:#fff;padding:16px;border-radius:8px;margin:12px 0 0;overflow-wrap:anywhere}
-#ask{display:grid;gap:14px}
-#ask label{display:block;border:0;padding:0;font-size:15px}
-#ask input:not([type=checkbox]),textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 12px;font:16px Onest,system-ui,sans-serif;border:1px solid #8B919E;border-radius:8px;background:#fff;color:var(--ink)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-#ask .chk{display:flex;align-items:center;gap:10px;min-height:44px}
-.chk input{width:22px;height:22px;accent-color:var(--blue);flex:none}
-#ask .hp{position:absolute;left:-9999px}
-#ask [hidden],.lead [hidden]{display:none!important}
-#ask button{background:var(--blue);color:#fff;border:0;font-size:17px;font-weight:700;min-height:52px}
-#ask button:disabled{opacity:.6}
-#done{font-weight:700}#done:empty{display:none}
-footer{background:#fff;border-top:1px solid var(--line)}footer .w{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:center;padding-block:24px;font-size:15px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:min(100svh,860px)}
+.say{padding:clamp(16px,2vw,32px) clamp(24px,3vw,56px) clamp(16px,2vw,40px) max(16px,calc((100vw - 1200px)/2 + 4vw),4vw);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.say>p{font-size:18px;color:var(--soft);max-width:46ch}
+/* prizor */
+.scene{position:relative;overflow:hidden;min-height:440px;background:#8ccbea}
+.scene svg{position:absolute;inset:0 0 88px;width:100%;height:calc(100% - 88px)}
+.tag{position:absolute;left:24px;top:24px;background:#fff;border-radius:14px;padding:14px 18px;line-height:1.2}
+.tag b{display:block;font-size:clamp(34px,4vw,48px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tag small{font-size:15px;color:var(--soft)}
+.time{position:absolute;inset:auto 0 0;height:88px;background:var(--ink);color:#fff;padding:14px 24px 0}
+.time :focus-visible{outline-color:#fff}
+.time label{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600}
+.time output{font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--track,var(--line))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--track,var(--line))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--go);border:4px solid #fff;box-shadow:0 1px 6px #2a143066}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--go);border:4px solid #fff;box-shadow:0 1px 6px #2a143066}
+/* procjena i upit */
+.card{background:var(--peach);border-radius:20px;padding:clamp(18px,1.9vw,26px)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600}
+.row output{font-size:24px;font-weight:800;white-space:nowrap}
+legend{padding:0;font-weight:600;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:block;padding:10px 12px;min-height:44px;border-radius:99px;background:#fff;border:1.5px solid #d9c4c6;font-size:15px;font-weight:600;line-height:21px}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.res{margin:14px 0 12px;min-height:96px}
+.res b{display:block;font-size:clamp(30px,3.5vw,44px);line-height:1.1;letter-spacing:-.03em}
+.res p{font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:12px 24px;border:0;border-radius:14px;background:var(--go);color:var(--ink);font:800 18px/1.2 Onest,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ff7f58}.btn:disabled{opacity:.6}
+.fine{font-size:14px;color:var(--soft);margin-top:10px}
+.fine a,footer a{color:inherit}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 12px}
+.two label{font-size:15px;font-weight:600}
+.two input{display:block;width:100%;height:52px;margin-top:6px;padding:0 14px;border:1.5px solid #b79fa6;border-radius:12px;background:#fff;color:var(--ink);font:17px Onest,system-ui,sans-serif}
+.hp{position:absolute;left:-9999px}
+.back{background:none;border:0;padding:0;min-height:44px;font:600 15px Onest,system-ui,sans-serif;color:var(--ink);text-decoration:underline;cursor:pointer}
+#say2{font-weight:600}
+#err{color:#9B1C10;font-weight:600}#err:empty{display:none}#err{margin-bottom:10px}
+[hidden]{display:none!important}
+/* dan u dvije trake */
+.day{padding-block:clamp(56px,8vw,112px)}
+.day .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.day p{margin-top:16px;color:var(--soft);max-width:48ch}
+#bars{display:flex;align-items:flex-end;gap:3px;height:280px}
+#bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+#bars i{display:block;border-radius:4px 4px 0 0;background:#d9cdd5}
+#bars .lo i{background:#F2B441}#bars .hi i{background:var(--go)}
+#bars b{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:16px;line-height:1.2;text-align:center}
+.ax{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);border-top:2px solid var(--ink);padding-top:6px}
+.src{font-size:14px!important}
+/* koraci */
+.steps{background:var(--ink);color:#fff;padding-block:clamp(56px,8vw,104px)}
+.steps ol{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.steps li{border-top:3px solid var(--go);padding-top:18px}
+.steps p{margin-top:8px;color:#e2d5e2}
+.faq{padding-block:clamp(56px,8vw,104px)}
+.faq .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,72px)}
+summary{padding:18px 0;font-size:19px;font-weight:700;cursor:pointer;line-height:1.3}
+details{border-bottom:1px solid var(--line)}
+details p{padding-bottom:20px;color:var(--soft);max-width:64ch}
+.end{background:var(--go);padding-block:clamp(48px,7vw,88px)}
+.end .w{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.end h2{max-width:18ch}
+.end .btn{width:auto;background:var(--ink);color:#fff}
+footer{padding-block:24px;font-size:15px;color:var(--soft)}
+footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+footer a{margin-right:16px;display:inline-block;padding:8px 0}
+@media(max-width:900px){
+.hero{grid-template-columns:minmax(0,1fr);min-height:0}.say{display:contents}
+.say h1{order:1;padding:20px 16px 0}.say>p{order:2;padding:12px 16px 18px;font-size:17px}
+.scene{order:3;min-height:370px}.card{order:4;border-radius:0;margin:0;padding:22px 16px 28px}
+.tag{left:16px;top:16px;padding:10px 14px}.time{padding-inline:16px}
+.day .w,.faq .w,.steps ol{grid-template-columns:minmax(0,1fr)}#bars{height:220px}}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}.chips span{padding-inline:12px}.end .btn{width:100%}#bars b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="top"><div class="w">
-  <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 3h8v3h-8z" fill="#15171C"/><rect x="7.5" y="7" width="17" height="21" rx="3" fill="#fff" stroke="#15171C" stroke-width="2.2"/><path d="M11 16h10v8.5H11z" fill="#006491"/></svg>Kalkulator baterije</a>
-  <div class="in">
-    <div>
-      <h1>Isplati li se baterija uz vašu solarnu elektranu?</h1>
-      <p>Dodajte mjesečne obračune koje vam šalje ENNA Next. Kalkulator za svaki interval provjeri bi li baterija istu struju prodala skuplje.</p>
-    </div>
-    <div>
-      <label class="drop" id="drop"><b>Dodajte ENNA obračune (.xlsx)</b><span>Odaberite više mjeseci odjednom, najbolje svih 12. Datoteke ostaju u vašem pregledniku i nikamo se ne šalju.</span><input type="file" id="file" multiple accept=".xlsx"></label>
-      <div id="files" role="status"></div>
-      <p id="err" role="alert"></p>
-    </div>
+<main>
+<div class="hero">
+  <div class="say">
+    <h1>Prodajete li solarnu struju kad najmanje vrijedi?</h1>
+    <p>Sunce je najjače u podne, a struja je najskuplja navečer. Baterija čuva vašu struju do bolje cijene.</p>
+    <form class="card" id="f" action="/api/upit" method="post" novalidate>
+      <div id="s1">
+        <label class="row" for="kw"><span>Snaga vaše elektrane</span><output id="kwOut" for="kw">250 kW</output></label>
+        <input type="range" id="kw" min="0" max="100" value="48" aria-describedby="eur">
+        <fieldset><legend>Kako prodajete struju?</legend><div class="chips">
+          <label><input type="radio" name="mode" value="Po tržišnoj cijeni" checked><span>Po tržišnoj cijeni</span></label>
+          <label><input type="radio" name="mode" value="Po stalnoj cijeni"><span>Po stalnoj cijeni</span></label>
+          <label><input type="radio" name="mode" value="Većinu troši sam"><span>Većinu trošim sam</span></label>
+          <label><input type="radio" name="mode" value="Ne zna"><span>Ne znam</span></label>
+        </div></fieldset>
+        <div class="res" aria-live="polite"><p id="resTop"></p><b id="eur"></b><p id="resSub"></p></div>
+        <button type="button" class="btn" id="go">Zatraži točan izračun</button>
+        <p class="fine">Besplatno i bez obveze. Trebaju nam samo ime i jedan kontakt.</p>
+      </div>
+      <div id="s2" hidden>
+        <h3 tabindex="-1" id="s2h">Kome šaljemo izračun?</h3>
+        <p id="say2"></p>
+        <div class="two">
+          <label>Ime<input name="name" id="name" autocomplete="name" maxlength="200" required></label>
+          <label>Telefon ili e-mail<input name="contact" id="contact" maxlength="200" autocapitalize="off" required></label>
+        </div>
+        <label class="hp" aria-hidden="true">Web<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p id="err" role="alert"></p>
+        <button class="btn" id="send">Pošalji upit</button>
+        <p class="fine">Izvođaču ne dajemo vaše podatke dok to ne potvrdite. Od izvođača možemo primiti naknadu. <a href="/privatnost">Privatnost</a></p>
+        <button type="button" class="back" id="back">Promijeni podatke o elektrani</button>
+      </div>
+      <div id="s3" hidden><h2 tabindex="-1" id="s3h">Upit je poslan.</h2><p id="s3p" style="margin-top:12px"></p></div>
+    </form>
   </div>
-</div></header>
 
-<div class="verdict" id="verdict"><div class="w">
-  <p id="say" role="status">Računam…</p>
-  <p id="sub"></p>
-  <dl class="keys">
-    <div><dt>Dodatna zarada u prvoj godini</dt><dd id="kGain">–</dd></div>
-    <div><dt>Ukupno ulaganje</dt><dd id="kCost">–</dd></div>
-    <div><dt>Povrat ulaganja</dt><dd id="kBack">–</dd></div>
-    <div><dt>Najviša isplativa cijena</dt><dd id="kMax">–</dd></div>
-  </dl>
-  <a class="cta" href="#upit">Zatražite provjeru za svoju elektranu</a>
-</div></div>
-
-<main class="w"><div class="cols">
-  <form id="form" autocomplete="off">
-    <h2>Vaši podaci</h2>
-    <p class="note">Cijene su početne pretpostavke. Upišite iznose iz svoje ponude.</p>
-    <label><span>Cijena baterije, €/kWh<small>s montažom, bez PDV-a</small></span><input type="number" id="f-perKwh" value="200" min="1" max="3000" step="any" required></label>
-    <label><span>Fiksni troškovi, €<small>projekt, priključak, puštanje u rad</small></span><input type="number" id="f-fixed" value="5000" min="0" step="any" required></label>
-    <label><span>Veličina baterije, kWh<small>prazno = kalkulator bira najbolju</small></span><input type="number" id="f-size" min="1" max="100000" step="any"></label>
-    <label><span>Dopuštena predaja u mrežu, kW<small>prazno = najveća snaga iz obračuna</small></span><input type="number" id="f-limit" min="1" step="any"></label>
-    <details id="more"><summary>Više postavki</summary>
-    <label><span>Pražnjenje pune baterije, sati<small>2 h: 100 kWh daje 50 kW</small></span><input type="number" id="f-hours" value="2" min="0.5" max="12" step="any" required></label>
-    <label><span>Iskoristivost baterije, %<small>koliko se energije vrati</small></span><input type="number" id="f-eff" value="88" min="50" max="100" step="any" required></label>
-    <label><span>Ostvarenje plana, %<small>prognoza sunca nikad nije savršena</small></span><input type="number" id="f-real" value="85" min="10" max="100" step="any" required></label>
-    <label><span>Pad zarade godišnje, %<small>trošenje baterije i manje razlike u cijeni</small></span><input type="number" id="f-drop" value="4" min="0" max="50" step="any" required></label>
-    <label><span>Održavanje godišnje, %<small>od ukupnog ulaganja</small></span><input type="number" id="f-care" value="1.5" min="0" max="20" step="any" required></label>
-    <label><span>Vijek trajanja, godina</span><input type="number" id="f-years" value="15" min="1" max="30" step="1" required></label>
-    <label><span>Traženi prinos, %<small>npr. kamata na kredit</small></span><input type="number" id="f-rate" value="6" min="0" max="30" step="any" required></label>
-    </details>
-  </form>
-
-  <div class="out" id="out">
-    <section>
-      <h2>Koja veličina</h2>
-      <p class="note">Odaberite redak za detalje. „Najviša cijena” je iznos po kWh pri kojem baterija točno zaradi traženi prinos.</p>
-      <div class="scroll"><table><thead><tr><th>Baterija</th><th>Zarada, prva godina</th><th>Ulaganje</th><th>Povrat</th><th>Najviša cijena, €/kWh</th></tr></thead><tbody id="sizes"></tbody></table></div>
-      <button type="button" class="copy" id="copy">Kopiraj sažetak</button>
-    </section>
-    <section>
-      <h2>Prosječan dan</h2>
-      <p class="note" id="dayNote"></p>
-      <div class="leg"><span><i style="background:var(--sunline)"></i>Prodaja danas</span><span><i style="background:var(--blue)"></i>Prodaja s baterijom</span></div>
-      <div class="chart" id="dayBox"><svg id="day" role="img" aria-label="Prosječna prodaja po satu danas i s baterijom te prosječna cijena" tabindex="0"></svg><div id="tip" hidden></div></div>
-    </section>
-    <section>
-      <h2>Dodatna zarada po mjesecima</h2>
-      <p class="note" id="monNote"></p>
-      <div class="chart"><svg id="mon" role="img" aria-label="Dodatna zarada po mjesecima u eurima"></svg></div>
-    </section>
+  <div class="scene" id="scene">
+    <svg viewBox="0 0 600 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="c1" stop-color="#57AEDD"/><stop id="c2" offset=".72" stop-color="#D6EEF7"/></linearGradient>
+      <linearGradient id="pan" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4A6FA8"/><stop offset="1" stop-color="#1F3563"/></linearGradient></defs>
+      <rect width="600" height="760" fill="url(#sky)"/>
+      <g id="sun"><circle r="92" fill="#fff" opacity=".22"/><circle r="56" id="disc" fill="#FFD75E"/></g>
+      <path d="M0 470C110 420 190 452 300 430S500 400 600 440V760H0Z" id="h1" fill="#8DB9A0"/>
+      <g id="town"></g>
+      <path d="M0 520C140 480 300 505 420 486S560 480 600 492V760H0Z" id="h2" fill="#5F9A72"/>
+      <g id="rows"></g>
+      <g transform="translate(352 520)"><path d="M-8 122H206L230 136H10Z" fill="#000" opacity=".2"/><rect width="200" height="124" rx="6" fill="#F7F3F0"/><path d="M168 0H194a6 6 0 0 1 6 6V118a6 6 0 0 1-6 6H168Z" fill="#D8CDD0"/><path d="M16 108H152M16 114H152" stroke="#c9bcc0" stroke-width="2"/><rect x="16" y="18" width="136" height="76" rx="8" fill="#2A1430"/><rect x="152" y="42" width="8" height="28" rx="3" fill="#2A1430"/><g id="cells"></g></g>
+      <path d="M0 720H600V760H0Z" id="h3" fill="#3F7A57"/>
+    </svg>
+    <div class="tag"><small id="hTxt">U 13 sati vrijedi</small><b id="price">34 €</b><small>po MWh</small></div>
+    <div class="time"><label for="hour"><span id="bat">Baterija se puni</span><output id="hOut">13 h</output></label><input type="range" id="hour" min="6" max="23" step="0.1" value="13" aria-label="Sat u danu"></div>
   </div>
-</div></main>
+</div>
 
-<div class="lead" id="upit"><div class="w in">
-  <div>
-    <h2>Želite provjeru za svoju elektranu?</h2>
-    <p>Pošaljite upit. Provjerit ćemo izračun i javiti vam se s prijedlogom i ponudom izvođača s kojim surađujemo.</p>
-    <p class="sent">Obračune ne šaljete. Uz upit ide samo sažetak koji vidite ovdje, i to ako ga ostavite označenog:</p>
-    <pre id="sum"></pre>
-  </div>
-  <form id="ask" action="/api/upit" method="post">
-    <label>Ime i prezime<input name="name" id="a-name" autocomplete="name" maxlength="200" required></label>
-    <label>E-mail<input type="email" name="email" id="a-email" autocomplete="email" maxlength="200" required></label>
-    <label>Telefon (nije obavezno)<input type="tel" name="phone" id="a-phone" autocomplete="tel" maxlength="50"></label>
-    <div class="two"><label>Snaga elektrane, kW<input name="power" id="a-power" inputmode="decimal" maxlength="30"></label><label>Mjesto<input name="place" id="a-place" autocomplete="address-level2" maxlength="100"></label></div>
-    <label>Poruka (nije obavezno)<textarea name="message" id="a-msg" rows="3" maxlength="5000"></textarea></label>
-    <label class="hp" aria-hidden="true">Web<input name="website" tabindex="-1" autocomplete="off"></label>
-    <label class="chk" id="attach"><input type="checkbox" id="a-sum" checked>Priloži sažetak izračuna</label>
-    <button>Pošalji upit</button>
-    <p id="done" role="status"></p>
-    <p class="note">Upit je besplatan. Vaše podatke ne dajemo izvođaču dok to ne potvrdite. Od izvođača možemo primiti naknadu. <a href="/privatnost">Privatnost</a></p>
-  </form>
-</div></div>
+<section class="day"><div class="w">
+  <div><h2>Ista struja, navečer gotovo šest puta skuplja</h2>
+    <p>Kad svi solari rade, cijena padne. Ponekad ode i ispod nule, pa predaju struje plaćate vi. Navečer solari stanu i cijena skoči.</p>
+    <p class="src">Prosječna otkupna cijena po satu, travanj–rujan 2026., iz stvarnih obračuna jedne elektrane u Slavoniji koja prodaje po tržišnoj cijeni.</p></div>
+  <div><div id="bars" role="img" aria-label="Otkupna cijena po satu: u 13 sati 34 eura po MWh, u 20 sati 200 eura po MWh"></div><div class="ax"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div></div>
+</div></section>
 
-<div class="how"><div class="w">
-  <h2>Kako računamo</h2>
-  <ul>
-    <li><strong>Cijena je ona koju vam ENNA plaća,</strong> iz stupca „Jedinična cijena”, za svakih 15 minuta (stariji obračuni: svaki sat).</li>
-    <li><strong>Baterija se puni samo iz vaše elektrane.</strong> Kupnja struje iz mreže, uravnoteženje i pomoćne usluge nisu uračunati.</li>
-    <li><strong>Plan koristi samo cijene koje su tada poznate.</strong> Cijene za sutra računaju se kao poznate od 13 sati. Proizvodnja u planu je stvarna iz obračuna, zato zaradu umanjuje postavka „Ostvarenje plana”.</li>
-    <li><strong>Predaja u mrežu nikad ne prelazi zadanu snagu,</strong> uključujući solar i bateriju zajedno.</li>
-    <li><strong>Mjeseci bez obračuna su procjena</strong> prema tipičnoj proizvodnji u Hrvatskoj, uz upola manju zaradu po kWh zimi.</li>
-    <li><strong>Porez, PDV, poticaji i kredit nisu uračunati.</strong> Rezultat je procjena iz prošlih cijena, a ne jamstvo zarade.</li>
-  </ul>
-</div></div>
+<section class="steps"><div class="w"><h2>Od upita do ponude</h2><ol>
+  <li><h3>Javimo vam se</h3><p>Pitamo nekoliko stvari o elektrani: snagu, priključak i način prodaje. Dalje radimo mi.</p></li>
+  <li><h3>Dobijete izračun</h3><p>Koja veličina baterije, koliko donosi godišnje i do koje cijene se isplati. Ako se ne isplati, to vam i kažemo.</p></li>
+  <li><h3>Birate želite li ponudu</h3><p>Ako brojke imaju smisla, izvođač priprema ponudu. Njegovo ime znate prije nego što on dozna vaše.</p></li>
+</ol></div></section>
 
-<footer><div class="w"><p>Kalkulator nije povezan s društvom ENNA Next.</p><p><a href="/impressum">Impressum</a> <a href="/privatnost">Privatnost</a></p></div></footer>
+<section class="faq"><div class="w"><h2>Što vlasnici elektrana pitaju</h2><div>
+  <details open><summary>Isplati li se baterija uvijek?</summary><p>Ne. Najviše ovisi o cijeni baterije s montažom i o tome kako prodajete struju. Uz stalnu otkupnu cijenu prodaja navečer ne donosi više. Zato prvo računamo, a tek onda nudimo.</p></details>
+  <details><summary>Kako ste došli do procjene?</summary><p>Uzeli smo stvarne obračune jedne elektrane od prosinca 2025. do studenoga 2026., bez ožujka, i izračunali koliko bi zaradila s baterijom od 1,5 do 2 kWh po kilovatu priključka. Uračunali smo gubitke baterije i 15 % manje zbog nesavršene prognoze. To je dodatni prihod prije troška baterije, a ne jamstvo.</p></details>
+  <details><summary>Što trebam pripremiti?</summary><p>Za upit ništa. Za točan izračun kasnije nam dobro dođu mjesečni obračuni za struju, a reći ćemo vam gdje ih naći.</p></details>
+  <details><summary>Treba li mijenjati postojeću elektranu?</summary><p>Često se baterija može dodati uz postojeće panele i pretvarače. Ovisi o opremi, prostoru i uvjetima priključka, pa se to provjerava za svaku elektranu.</p></details>
+  <details><summary>Radite li i za obiteljske kuće?</summary><p>Zasad pomažemo vlasnicima elektrana od 30 kW naviše: tvrtkama, OPG-ovima i investitorima.</p></details>
+</div></div></section>
 
-<script src="racun.js"></script>
+<section class="end"><div class="w"><h2>Koliko bi vaša elektrana zaradila više?</h2><a class="btn" href="#f">Izračunaj za svoju elektranu</a></div></section>
+</main>
+<footer><div class="w"><span>Procjene su informativne i nisu jamstvo zarade.</span><span><a href="/impressum">Impressum</a><a href="/privatnost">Privatnost</a></span></div></footer>
+
 <script>
 {
 const $ = (i) => document.getElementById(i);
-const nf = (d = 0) => new Intl.NumberFormat('hr-HR', { maximumFractionDigits: d, minimumFractionDigits: d, useGrouping: 'always' });
-const num = (x, d = 0) => nf(d).format(Math.abs(x) < 0.5 && !d ? 0 : x).replace('-', '−');
-const eur = (x) => num(x) + ' €';
-const MON = ['sij', 'velj', 'ožu', 'tra', 'svi', 'lip', 'srp', 'kol', 'ruj', 'lis', 'stu', 'pro'];
-const back = (p) => p === null ? 'nema' : p < 1 ? '< 1 god.' : num(p, 1) + ' god.';
-const size = (k) => num(k) + ' kWh';
+const num = (x) => new Intl.NumberFormat('hr-HR', { maximumFractionDigits: 0, useGrouping: 'always' }).format(x);
+// prosječna otkupna cijena po satu, €/MWh, travanj–rujan 2026.
+const P = [138,129,126,123,124,131,142,136,114,82,58,47,38,34,37,53,85,125,163,194,200,180,162,147];
 
-// Izmišljeni primjer dok korisnik ne doda svoje obračune.
-function demo() {
-  const bills = [];
-  for (let m = 0; m < 12; m++) {
-    const ym = '2026-' + String(m + 1).padStart(2, '0'), n = new Date(2026, m + 1, 0).getDate(), rows = [], len = 4.6 + 3 * Math.sin((m - 2.2) / 12 * 2 * Math.PI);
-    const shape = (h) => Math.max(0, Math.cos((h - 12.5) / len * Math.PI / 2)) * (Math.abs(h - 12.5) < len ? 1 : 0);
-    let tot = 0; for (let h = 0; h < 24; h++) tot += shape(h);
-    for (let d = 1; d <= n; d++) {
-      const sun = 0.45 + 1.1 * Math.abs(Math.sin(d * 2.4 + m)), mean = 600000 * Racun.SHARE[m] / n / tot;
-      for (let h = 0; h < 24; h++) {
-        const s = shape(h), p = 105 + 85 * Math.exp(-((h - 20) ** 2) / 5) + 30 * Math.exp(-((h - 7.5) ** 2) / 4) - 75 * s * Math.min(1.25, sun) * (len / 6);
-        rows.push({ day: ym + '-' + String(d).padStart(2, '0'), h, dt: 1, kwh: Math.min(500, mean * s * sun), p: p * 0.921 / 1000 });
-      }
-    }
-    bills.push({ ym, rows });
-  }
-  return bills;
+// ---- prizor ----
+let rows = '';
+for (let r = 0; r < 4; r++) { const y = 556 + r * 44, k = 0.72 + r * 0.16, n = 3;
+  for (let i = 0; i < n + 1; i++) { const x = -30 + i * 122 * k - r * 14, w = 108 * k, h = 30 * k; if (x + w > 334 && r < 3) continue;
+    rows += `<path d="M${x + 16 * k} ${y}h${w}l${-16 * k} ${h}h${-w}z" fill="url(#pan)"/><path d="M${x + 8 * k} ${y + h / 2}h${w}M${x + 16 * k + w / 3} ${y}l${-16 * k} ${h}M${x + 16 * k + w * 2 / 3} ${y}l${-16 * k} ${h}" stroke="#9DB9E0" stroke-width="1.2" opacity=".7"/><path d="M${x + w * .2} ${y + h}v${9 * k}M${x + w * .8} ${y + h}v${9 * k}" stroke="#2A1430" stroke-width="${2.4 * k}"/>`; } }
+$('rows').innerHTML = rows;
+const T = [[40,30,40],[74,26,62],[104,38,34],[150,24,52],[178,36,38],[402,30,44],[436,26,70],[466,40,36],[512,28,54]];
+$('town').innerHTML = T.map(([x, w, h], i) => { const b = 484; let s = `<path class="hs" d="M${x} ${b}V${b - h}${i % 2 ? `H${x + w}` : `l${w / 2} -14l${w / 2} 14`}V${b + 10}H${x}Z"/>`;
+  for (let y = b - h + 8; y < b - 14; y += 13) for (let q = x + 5; q < x + w - 7; q += 10) s += `<rect class="win" x="${q}" y="${y}" width="5" height="7"/>`; return s; }).join('');
+$('cells').innerHTML = [0, 1, 2, 3].map((i) => `<rect x="${24 + i * 31}" y="26" width="27" height="60" rx="4" fill="#FF6A3D"/>`).join('');
+const mix = (a, b, t) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+// sat: nebo gore, nebo dolje, brdo daleko, polje, tlo, zgrade
+const K = [[6,'#8FB4D9','#FFD9BF','#9FB0A6','#6E9A79','#4A7A5B','#8C8AA0'],[9,'#62B4E0','#DDF1F8','#8DB9A0','#5F9A72','#3F7A57','#B7C6CF'],[16,'#57AEDD','#D6EEF7','#8DB9A0','#5F9A72','#3F7A57','#B7C6CF'],[18.5,'#6C7FC0','#FFB98C','#8E8F92','#5B7F69','#3B634C','#77708F'],[20,'#4A3272','#FF7D58','#654A6B','#3C4A52','#29353D','#3E2850'],[23,'#170F33','#4B2C62','#2E2147','#1E2236','#151629','#1B1230']];
+function paint(h) {
+  let i = 0; while (i < K.length - 2 && h > K[i + 1][0]) i++;
+  const a = K[i], b = K[i + 1], t = Math.max(0, Math.min(1, (h - a[0]) / (b[0] - a[0]))), c = (n) => mix(a[n], b[n], t);
+  $('c1').setAttribute('stop-color', c(1)); $('c2').setAttribute('stop-color', c(2));
+  $('h1').setAttribute('fill', c(3)); $('h2').setAttribute('fill', c(4)); $('h3').setAttribute('fill', c(5));
+  $('town').style.fill = c(6);
+  const u = (h - 5.5) / 15; $('sun').setAttribute('transform', `translate(${40 + 480 * u} ${500 - 300 * Math.sin(Math.PI * Math.max(0, Math.min(1, u))) + (u > 1 ? (u - 1) * 900 : 0)})`);
+  $('disc').setAttribute('fill', mix('#FFDE6B', '#FF8A4C', Math.max(0, Math.min(1, (h - 16) / 4))));
+  const on = Math.max(0, Math.min(1, (h - 17.5) / 1.5));
+  document.querySelectorAll('.win').forEach((e, n) => { e.style.fill = '#FFE08A'; e.style.opacity = on > (n % 7) / 7 ? 1 : 0.12; });
+  const lvl = h < 9 ? 0 : h < 15 ? (h - 9) / 6 : h < 18 ? 1 : h < 22 ? 1 - (h - 18) / 4 : 0;
+  [...$('cells').children].forEach((e, n) => { e.style.opacity = Math.max(0.12, Math.min(1, lvl * 4 - n)); });
+  const H = Math.min(23, Math.floor(h + 1e-6));
+  $('price').textContent = P[H] + ' €'; $('hTxt').textContent = `U ${H} ${[22, 23].includes(H) ? 'sata' : H === 21 ? 'sat' : 'sati'} vrijedi`; $('hOut').textContent = H + ' h';
+  $('bat').textContent = h < 9 ? 'Baterija čeka sunce' : h < 15 ? 'Baterija se puni' : h < 18 ? 'Baterija je puna' : h < 22 ? 'Baterija prodaje' : 'Baterija je prazna';
+  $('hour').setAttribute('aria-valuetext', `${H} sati, ${P[H]} eura po MWh, ${$('bat').textContent.toLowerCase()}`);
 }
+let play = 0;
+const set = (h) => { $('hour').value = h; paint(h); };
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) set(20.3);
+else { set(13); let t0; const tick = (t) => { t0 ??= t; const k = Math.max(0, Math.min(1, (t - t0 - 1600) / 4200)); set(13 + 7.3 * (k * k * (3 - 2 * k))); if (k < 1) play = requestAnimationFrame(tick); }; play = requestAnimationFrame(tick); }
+$('hour').addEventListener('input', (e) => { cancelAnimationFrame(play); paint(+e.target.value); });
+$('hour').addEventListener('pointerdown', () => cancelAnimationFrame(play));
 
-let bills = new Map(demo().map((b) => [b.ym, b])), isDemo = true, sims = new Map(), list = [], pick = null, run = 0, rows = [], peak = 0, info = {};
-
-function setData() {
-  // najviše 12 mjeseci: za svaki kalendarski mjesec najnoviji obračun
-  const keep = new Map();
-  [...bills.keys()].sort().forEach((ym) => keep.set(ym.slice(5), ym));
-  const used = [...keep.values()].sort();
-  rows = used.flatMap((ym) => bills.get(ym).rows);
-  peak = rows.reduce((a, r) => Math.max(a, r.kwh / r.dt), 0);
-  const inc = {}; let neg = 0, kwh = 0;
-  rows.forEach((r) => { const m = r.day.slice(0, 7); inc[m] = (inc[m] || 0) + r.kwh * r.p; kwh += r.kwh; if (r.p < 0) neg -= r.kwh * r.p; });
-  info = { used, neg, kwh, income: Object.values(inc).reduce((a, x) => a + x, 0), flat: rows.every((r) => Math.abs(r.p - rows[0].p) < 1e-6) };
-  const f = $('files'); f.textContent = '';
-  const s = document.createElement('span');
-  const label = (ym) => MON[+ym.slice(5) - 1] + ' ' + ym.slice(0, 4) + '.';
-  s.textContent = isDemo ? 'Prikazan je izmišljeni primjer elektrane od 500 kW.' : `Učitano: ${used.map(label).join(', ')} (${num(info.kwh)} kWh, ${num(info.income, 2)} €).`;
-  f.append(s);
-  if (!isDemo) {
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Ukloni obračune';
-    b.onclick = () => { bills = new Map(demo().map((x) => [x.ym, x])); isDemo = true; pick = null; $('err').textContent = ''; setData(); };
-    f.append(b);
-  }
-  sims.clear(); update();
+// ---- procjena: 50–65 € godišnje po kW priključka (baterija 1,5–2 kWh/kW), vidi README ----
+const kw = () => { const x = 30 * (3000 / 30) ** ($('kw').value / 100), s = x < 100 ? 5 : x < 500 ? 10 : x < 1000 ? 50 : 100; return Math.round(x / s) * s; };
+const mode = () => document.querySelector('[name=mode]:checked').value;
+const rd = (x) => { const s = x < 10000 ? 100 : x < 100000 ? 500 : 1000; return Math.round(x / s) * s; };
+const range = () => `${num(rd(kw() * 50))}–${num(rd(kw() * 65))} €`;
+function est() {
+  const k = kw(), m = mode(), v = $('kw').value;
+  $('kwOut').textContent = num(k) + ' kW' + (k >= 3000 ? ' i više' : ''); $('kw').setAttribute('aria-valuetext', num(k) + ' kilovata');
+  $('kw').style.setProperty('--track', `linear-gradient(90deg,#FF6A3D ${v}%,#fff ${v}%)`);
+  const bat = `Dodatni prihod, prije troška baterije od oko ${num(rd(k * 1.5))} do ${num(rd(k * 2))} kWh.`;
+  const o = { 'Po tržišnoj cijeni': ['S baterijom biste godišnje mogli dobiti još', range(), bat + ' Informativno.'],
+    'Ne zna': ['Ako prodajete po tržišnoj cijeni, godišnje još', range(), bat + ' Način prodaje provjerit ćemo s vama.'],
+    'Po stalnoj cijeni': ['Uz stalnu cijenu', 'Prvo usporedba', 'Navečer ne dobivate više, pa sama baterija ne povećava prihod. Usporedit ćemo što biste dobili uz tržišnu cijenu i bateriju.'],
+    'Većinu troši sam': ['Uz vlastitu potrošnju', 'Računa se iz računa', 'Baterija vam čuva višak za večer umjesto kupnje iz mreže. Ušteda ovisi o vašoj potrošnji i tarifi.'] }[m];
+  $('resTop').textContent = o[0]; $('eur').textContent = o[1]; $('resSub').textContent = o[2];
+  $('say2').textContent = `Elektrana od ${$('kwOut').textContent}` + (o[1].includes('€') ? `, procjena ${range()} godišnje.` : '.');
 }
-
-async function addFiles(fl) {
-  const bad = [], got = [];
-  $('files').textContent = 'Čitam datoteke…';
-  for (const f of fl) {
-    try {
-      const b = await Racun.readBill(await f.arrayBuffer());
-      got.push(b);
-      if (b.checked && !b.ok) bad.push(`${f.name}: zbroj redaka (${num(b.kwh)} kWh, ${num(b.eur, 2)} €) ne odgovara ukupnom iznosu u obračunu (${num(b.billKwh)} kWh, ${num(b.billEur, 2)} €). Uzeti su redci.`);
-    } catch (e) { bad.push(`${f.name}: ${e instanceof Error && /^[A-ZŠĐČĆŽ]/.test(e.message) && /[šđčćž„.]/.test(e.message) ? e.message : 'datoteka se ne može pročitati'}. Treba originalni ENNA obračun u .xlsx obliku.`); }
-  }
-  if (got.length) { if (isDemo) bills = new Map(); isDemo = false; got.forEach((b) => bills.set(b.ym, b)); pick = null; }
-  $('err').textContent = bad.join('\n');
-  setData();
-}
-
-const nice = (x) => { const e = 10 ** Math.floor(Math.log10(x)); return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].reduce((a, n) => Math.abs(n * e - x) < Math.abs(a - x) ? n * e : a, e); };
-const val = (i) => { const e = $('f-' + i); return e.value === '' ? null : +e.value; };
-
-async function update() {
-  const me = ++run;
-  if (!$('form').checkValidity()) {
-    if ($('more').querySelector(':invalid')) $('more').open = true;
-    $('say').textContent = 'Provjerite označena polja.'; $('sub').textContent = 'Jedan od upisanih brojeva nije moguć.'; $('out').classList.add('busy'); return; }
-  if (!(peak > 0)) { $('say').textContent = 'U obračunima nema proizvodnje.'; $('sub').textContent = ''; $('out').classList.add('busy'); return; }
-  const own = val('size'), hours = val('hours'), eff = val('eff') / 100, lim = Math.max(val('limit') ?? peak, 0);
-  list = [...new Set([0.5, 1, 2, 3, 4].map((k) => nice(peak * k)).concat(own ? [own] : []))].sort((a, b) => a - b);
-  $('out').classList.add('busy');
-  for (const k of list) {
-    const key = [k, hours, eff, lim].join();
-    if (sims.has(key)) continue;
-    $('sub').textContent = `Računam bateriju od ${size(k)}…`;
-    await new Promise((r) => setTimeout(r));
-    if (me !== run) return;
-    sims.set(key, Racun.simulate(rows, { kwh: k, kw: k / hours, eff, limitKw: lim }));
-  }
-  if (me !== run) return;
-  const f = { perKwh: val('perKwh'), fixed: val('fixed'), rate: val('rate'), drop: val('drop'), care: val('care'), years: val('years') };
-  const res = list.map((k) => {
-    const s = sims.get([k, hours, eff, lim].join()), a = Racun.annual(s.gain), g = a.total * val('real') / 100;
-    return { k, s, a, g, ...Racun.finance(g, k, f) };
-  });
-  const best = res.reduce((a, r) => r.npv > a.npv ? r : a);
-  const cur = res.find((r) => r.k === pick) || res.find((r) => r.k === own) || (best.npv > 0 ? best : res.reduce((a, r) => r.maxPerKwh > a.maxPerKwh ? r : a));
-  show(res, cur, f, lim);
-}
-
-let last = null;
-function show(res, c, f, lim) {
-  $('out').classList.remove('busy');
-  const yes = c.npv > 0, max = Math.floor(c.maxPerKwh);
-  $('verdict').className = 'verdict' + (yes ? '' : ' no');
-  $('say').textContent = yes ? `Baterija od ${size(c.k)} se isplati.` : `Pri ${num(f.perKwh)} €/kWh baterija od ${size(c.k)} se ne isplati.`;
-  $('sub').textContent = (isDemo ? 'Izmišljeni primjer. ' : '') + (info.flat ? 'Cijena u obračunima je stalna, pa baterija nema na čemu zaraditi.' : yes
-    ? `Uz traženi prinos od ${num(f.rate, 1)} % kroz ${num(f.years)} godina ostaje još ${eur(c.npv)} u današnjem novcu.`
-    : max > 0 ? `Isplatila bi se kad bi s montažom stajala ${num(max)} €/kWh ili manje.` : 'Ni besplatna baterija ne bi pokrila fiksne troškove.');
-  $('kGain').textContent = eur(c.g); $('kCost').textContent = eur(c.cost); $('kBack').textContent = back(c.payback); $('kMax').textContent = max > 0 ? num(max) + ' €/kWh' : 'nema';
-  const tb = $('sizes'); const foc = document.activeElement?.dataset?.k; tb.textContent = '';
-  res.forEach((r) => {
-    const tr = tb.insertRow(), b = document.createElement('button');
-    b.type = 'button'; b.textContent = size(r.k); b.dataset.k = r.k; b.setAttribute('aria-pressed', r === c); b.onclick = () => { pick = r.k; update(); };
-    tr.className = r === c ? 'sel' : ''; tr.insertCell().append(b);
-    [eur(r.g), eur(r.cost), back(r.payback), r.maxPerKwh > 1 ? num(Math.floor(r.maxPerKwh)) : 'nema'].forEach((t) => { tr.insertCell().textContent = t; });
-    if (foc === String(r.k)) b.focus();
-  });
-  const miss = c.a.months.filter((m) => m.est).length;
-  $('monNote').textContent = `Baterija od ${size(c.k)}, umanjeno za ostvarenje plana.` + (miss ? ` Svjetliji stupci su procjena jer ${miss === 1 ? 'nedostaje 1 obračun' : `nedostaje obračuna: ${miss}`}.` : '');
-  // prosječan dan
-  const d = { a: Array(24).fill(0), b: Array(24).fill(0), p: Array(24).fill(0), t: Array(24).fill(0) };
-  rows.forEach((r, i) => { const h = Math.min(23, Math.floor(r.h)); d.a[h] += r.kwh; d.b[h] += r.kwh - c.s.chg[i] + c.s.dis[i]; d.p[h] += r.p * r.dt; d.t[h] += r.dt; });
-  for (let h = 0; h < 24; h++) { const t = d.t[h] || 1; d.a[h] /= t; d.b[h] /= t; d.p[h] *= 1000 / t; }
-  const days = rows.length ? new Set(rows.map((r) => r.day)).size : 1;
-  $('dayNote').textContent = `Prosjek svih učitanih dana za bateriju od ${size(c.k)}, oko ${num(c.s.thru / c.k / Math.sqrt(val('eff') / 100) / days * 365)} punih ciklusa godišnje. Predaja u mrežu do ${num(lim)} kW.` + (info.neg > 1 ? ` Negativne cijene danas vas stoje ${eur(info.neg)} u učitanom razdoblju.` : '');
-  last = { c, f, d, lim, miss }; draw();
-  // izmišljeni primjer se ne šalje
-  $('sum').textContent = isDemo ? '' : summary();
-  for (const e of [$('sum'), $('attach'), document.querySelector('.sent')]) e.hidden = isDemo;
-}
-
-const line = (v, x, y) => v.map((k, h) => `${h ? 'L' : 'M'}${x(h).toFixed(1)} ${y(k).toFixed(1)}`).join('');
-const ticks = (lo, hi, n) => { const raw = (hi - lo) / n || 1, e = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 5, 10].map((k) => k * e).find((k) => k >= raw); const o = []; for (let t = Math.ceil(lo / st) * st; t <= hi + 1e-9; t += st) o.push(t); return { o, d: st < 1 ? 1 : 0 }; };
-let geo = null;
-function draw() {
-  if (!last) return;
-  const { c, d } = last, W = $('day').clientWidth, L = 44, R = 8, x = (h) => L + (W - L - R) * h / 23;
-  const top = Math.max(...d.a, ...d.b) * 1.05 || 1, pLo = Math.min(0, ...d.p), pHi = Math.max(...d.p) * 1.05;
-  const y = (v) => 224 - 196 * v / top, y2 = (v) => 380 - 90 * (v - pLo) / (pHi - pLo || 1);
-  const grid = (t, yy) => t.o.map((v) => `<line x1="${L}" x2="${W - R}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${yy(v) + 4}" text-anchor="end">${num(v, t.d)}</text>`).join('');
-  $('day').setAttribute('height', 410);
-  $('day').innerHTML = `<text x="0" y="12">Prodaja, kW</text>${grid(ticks(0, top, 4), y)}
-    <path d="${line(d.a, x, y)}" fill="none" stroke="var(--sunline)" stroke-width="2"/><path d="${line(d.b, x, y)}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
-    <text x="0" y="266">Cijena, €/MWh</text>${grid(ticks(pLo, pHi, 2), y2)}<path d="${line(d.p, x, y2)}" fill="none" stroke="var(--ink)" stroke-width="2"/>
-    ${[0, 6, 12, 18, 23].map((h) => `<text x="${x(h)}" y="404" text-anchor="${h === 23 ? 'end' : 'middle'}">${h} h</text>`).join('')}
-    <line id="cross" y1="24" y2="380" stroke="var(--ink)" stroke-dasharray="3 3" visibility="hidden"/>`;
-  geo = { L, R, W, x };
-  const M = $('mon'), w = M.clientWidth, real = val('real') / 100, v = c.a.months.map((m) => m.v * real), hi = Math.max(...v, 1), bw = w / 12, H = 200;
-  M.setAttribute('height', H + 30);
-  M.innerHTML = c.a.months.map((m, i) => { const h = Math.max(1, 168 * Math.max(0, v[i]) / hi), X = i * bw + Math.max(2, bw * 0.14), ww = Math.min(bw - 4, bw * 0.72), r = Math.min(4, h);
-    return `<path class="${m.est ? 'est' : ''}" fill="var(--blue)" d="M${X} ${H}v${-(h - r)}q0 ${-r} ${r} ${-r}h${ww - 2 * r}q${r} 0 ${r} ${r}v${h - r}z"/><text x="${X + ww / 2}" y="${H - h - 6}" text-anchor="middle" style="fill:var(--ink);font-size:${bw < 42 ? 11 : 13}px">${bw < 42 && v[i] >= 1000 ? num(v[i] / 1000, 1) + 't' : num(v[i])}</text><text x="${X + ww / 2}" y="${H + 20}" text-anchor="middle" style="font-size:${bw < 42 ? 11 : 13}px">${MON[i]}</text>`; }).join('') + `<line x1="0" x2="${w}" y1="${H}" y2="${H}" stroke="var(--ink)"/>`;
-}
-let hov = 12;
-function tip(h) {
-  if (!geo || !last) return; hov = Math.max(0, Math.min(23, h));
-  const t = $('tip'), d = last.d, X = geo.x(hov), c = $('cross');
-  c.setAttribute('x1', X); c.setAttribute('x2', X); c.setAttribute('visibility', 'visible');
-  t.textContent = ''; [`${hov}–${hov + 1} h`, `Danas: ${num(d.a[hov], 1)} kW`, `S baterijom: ${num(d.b[hov], 1)} kW`, `Cijena: ${num(d.p[hov])} €/MWh`].forEach((s) => { const e = document.createElement('div'); e.textContent = s; t.append(e); });
-  t.hidden = false; t.style.left = Math.max(0, Math.min(geo.W - t.offsetWidth, X > geo.W / 2 ? X - t.offsetWidth - 12 : X + 12)) + 'px';
-}
-const hide = () => { $('tip').hidden = true; $('cross')?.setAttribute('visibility', 'hidden'); };
-$('day').addEventListener('pointermove', (e) => { const b = $('day').getBoundingClientRect(); tip(Math.round((e.clientX - b.left - geo.L) / (geo.W - geo.L - geo.R) * 23)); });
-$('day').addEventListener('pointerleave', hide); $('day').addEventListener('blur', hide);
-$('day').addEventListener('focus', () => tip(hov));
-$('day').addEventListener('keydown', (e) => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s) { e.preventDefault(); tip(hov + s); } });
-
-function summary() {
-  const { c, f, lim, miss } = last;
-  return [`Isplativost baterije${isDemo ? ' (izmišljeni primjer)' : ''}`, $('say').textContent + ' ' + $('sub').textContent,
-    `Dodatna zarada u prvoj godini: ${eur(c.g)}`, `Ukupno ulaganje: ${eur(c.cost)} (${num(f.perKwh)} €/kWh + ${eur(f.fixed)} fiksno)`, `Povrat ulaganja: ${back(c.payback)}`, `Najviša isplativa cijena: ${$('kMax').textContent}`,
-    `Pretpostavke: pražnjenje ${num(val('hours'), 1)} h, predaja do ${num(lim)} kW, iskoristivost ${num(val('eff'))} %, ostvarenje plana ${num(val('real'))} %, pad zarade ${num(f.drop, 1)} % godišnje, održavanje ${num(f.care, 1)} %, ${num(f.years)} godina, prinos ${num(f.rate, 1)} %.`,
-    `Obračuna: ${info.used.length}` + (miss ? `, procijenjenih mjeseci: ${miss}` : '') + '. Procjena iz prošlih cijena, nije jamstvo zarade.'].join('\n');
-}
-$('copy').onclick = async () => {
-  const b = $('copy'), t = summary();
-  try { await navigator.clipboard.writeText(t); b.textContent = 'Kopirano'; } catch { b.textContent = 'Kopiranje nije uspjelo'; }
-  setTimeout(() => { b.textContent = 'Kopiraj sažetak'; }, 2000);
-};
-let timer;
-$('form').addEventListener('input', (e) => { if (e.target.id === 'f-size') pick = null; clearTimeout(timer); timer = setTimeout(update, 250); });
-$('form').addEventListener('submit', (e) => e.preventDefault());
-$('file').addEventListener('change', (e) => { const f = [...e.target.files]; e.target.value = ''; if (f.length) addFiles(f); });
-const drop = $('drop');
-addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('on'); });
-addEventListener('dragleave', (e) => { if (!e.relatedTarget) drop.classList.remove('on'); });
-addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('on'); if (e.dataTransfer.files.length) addFiles([...e.dataTransfer.files]); });
-$('ask').addEventListener('submit', async (e) => {
+$('f').addEventListener('input', (e) => { if (e.target.id === 'kw' || e.target.name === 'mode') est(); }); est();
+const step = (n) => { [1, 2, 3].forEach((i) => { $('s' + i).hidden = i !== n; }); if (n > 1) { $(n === 2 ? 'name' : 's3h').focus({ preventScroll: true }); $('f').scrollIntoView({ block: 'nearest' }); } };
+$('go').onclick = () => step(2);
+$('back').onclick = () => { step(1); $('kw').focus({ preventScroll: true }); };
+const okC = (c) => /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(c) || (/^[+\d\s()/.-]+$/.test(c) && c.replace(/\D/g, '').length >= 8);
+$('f').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const fm = e.target, b = fm.querySelector('button'), d = new FormData(fm);
-  if (!isDemo && $('a-sum').checked) d.append('result', $('sum').textContent);
-  b.disabled = true; $('done').textContent = 'Šaljem…';
-  let r = null;
-  try { const x = await fetch(fm.action, { method: 'POST', body: d }); r = await x.json(); } catch {}
-  b.disabled = false;
-  if (r?.ok) { fm.reset(); $('done').textContent = 'Upit je poslan. Javit ćemo vam se.'; }
-  else $('done').textContent = r?.poruka || 'Slanje nije uspjelo. Pokušajte ponovno kasnije.';
+  if (!$('s1').hidden) return step(2);
+  const n = $('name').value.trim(), c = $('contact').value.trim();
+  $('name').setAttribute('aria-invalid', !n); $('contact').setAttribute('aria-invalid', !okC(c));
+  if (!n) { $('err').textContent = 'Upišite ime.'; return $('name').focus(); }
+  if (!okC(c)) { $('err').textContent = 'Upišite telefon s pozivnim brojem ili ispravan e-mail.'; return $('contact').focus(); }
+  const d = new FormData(e.target); d.append('power', kw()); d.append('result', $('say2').textContent);
+  $('err').textContent = ''; $('send').disabled = true; $('send').textContent = 'Šaljem…';
+  let r = null; try { r = await (await fetch(e.target.action, { method: 'POST', body: d })).json(); } catch {}
+  $('send').disabled = false; $('send').textContent = 'Pošalji upit';
+  if (!r?.ok) { $('err').textContent = r?.poruka || 'Slanje nije uspjelo. Pokušajte ponovno.'; return; }
+  $('s3p').textContent = `Hvala, ${n}. Javit ćemo vam se na ${c} s pitanjima za točan izračun.`; step(3);
 });
-const ro = new ResizeObserver(draw); ro.observe($('dayBox'));
-setData();
+
+// ---- stupci ----
+$('bars').innerHTML = P.map((p, h) => `<div class="${h > 10 && h < 15 ? 'lo' : h > 17 && h < 22 ? 'hi' : ''}">${h === 13 || h === 20 ? `<b style="bottom:calc(${p / 2.35}% + 6px)">${p} €<br>u ${h} h</b>` : ''}<i style="height:${p / 2.35}%"></i></div>`).join('');
 }
 </script>
 </body>
