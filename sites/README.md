@@ -13,6 +13,7 @@ Mapa `sites/` nije dio stranice tehneo.hr (isključena u `.vercelignore`).
 2. U `baterija/wrangler.jsonc` zamijeniti `upiti@DOMENA` adresom na toj domeni.
 3. Workers Builds: korijenska mapa `sites/baterija`, pa domenu spojiti na Worker `baterija`.
 4. Tajna `UPITI_TO` (`wrangler secret put UPITI_TO`): adresa primatelja potvrđena u Email Routingu.
-5. Poslati probni upit sa stranice.
+5. U `impressum.html` i `privatnost.html` upisati tvrtku koja prima upite (polja u uglatim zagradama). Stranica se ne veže uz Tehneo.
+6. Poslati probni upit sa stranice.
 
 Test: `node sites/baterija/test.js [mapa s ENNA obračunima]`
