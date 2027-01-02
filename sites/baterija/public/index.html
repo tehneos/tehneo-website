@@ -169,7 +169,7 @@ footer{background:#fff;border-top:1px solid var(--line)}footer .w{display:flex;f
 <div class="lead" id="upit"><div class="w in">
   <div>
     <h2>Želite provjeru za svoju elektranu?</h2>
-    <p>Pošaljite nam upit. Provjerit ćemo izračun, priključak i veličinu baterije te vam se javiti e-poštom ili telefonom.</p>
+    <p>Pošaljite upit. Vaš izračun dobiva PVI Project 2, izvođač solarnih elektrana i baterija, koji će vam se javiti s ponudom.</p>
     <p class="sent">Obračune ne šaljete. Uz upit ide samo sažetak koji vidite ovdje, i to ako ga ostavite označenog:</p>
     <pre id="sum"></pre>
   </div>
@@ -181,9 +181,10 @@ footer{background:#fff;border-top:1px solid var(--line)}footer .w{display:flex;f
     <label>Poruka (nije obavezno)<textarea name="message" id="a-msg" rows="3" maxlength="5000"></textarea></label>
     <label class="hp" aria-hidden="true">Web<input name="website" tabindex="-1" autocomplete="off"></label>
     <label class="chk" id="attach"><input type="checkbox" id="a-sum" checked>Priloži sažetak izračuna</label>
+    <label class="chk"><input type="checkbox" name="consent" id="a-consent" value="da" required>Slažem se da se moji podaci i sažetak izračuna proslijede tvrtki PVI Project 2 d.o.o., koja će mi se javiti s ponudom.</label>
     <button>Pošalji upit</button>
     <p id="done" role="status"></p>
-    <p class="note">Podatke koristimo samo za odgovor na upit. <a href="/privatnost">Privatnost</a></p>
+    <p class="note">Za prosljeđivanje upita primamo naknadu od izvođača. Vas upit ne stoji ništa. Suglasnost možete povući u svakom trenutku. <a href="/privatnost">Privatnost</a></p>
   </form>
 </div></div>
 
@@ -199,7 +200,7 @@ footer{background:#fff;border-top:1px solid var(--line)}footer .w{display:flex;f
   </ul>
 </div></div>
 
-<footer><div class="w"><p>Kalkulator nije povezan s društvom ENNA Next.</p><p><a href="/impressum">Impressum</a> <a href="/privatnost">Privatnost</a></p></div></footer>
+<footer><div class="w"><p>Kalkulator nije povezan s društvom ENNA Next. Upite prosljeđuje tvrtki PVI Project 2 uz naknadu.</p><p><a href="/impressum">Impressum</a> <a href="/privatnost">Privatnost</a></p></div></footer>
 
 <script src="racun.js"></script>
 <script>
@@ -397,7 +398,7 @@ $('ask').addEventListener('submit', async (e) => {
   let r = null;
   try { const x = await fetch(fm.action, { method: 'POST', body: d }); r = await x.json(); } catch {}
   b.disabled = false;
-  if (r?.ok) { fm.reset(); $('done').textContent = 'Upit je poslan. Javit ćemo vam se.'; }
+  if (r?.ok) { fm.reset(); $('done').textContent = 'Upit je poslan. Javit će vam se PVI Project 2.'; }
   else $('done').textContent = r?.poruka || 'Slanje nije uspjelo. Pokušajte ponovno kasnije.';
 });
 const ro = new ResizeObserver(draw); ro.observe($('dayBox'));

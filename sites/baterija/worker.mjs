@@ -17,10 +17,12 @@ async function primiUpit(request, env) {
 
   const ime = red('name'), email = red('email');
   if (!ime || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) return odgovor(400, 'Provjerite ime i e-mail adresu.');
+  if (polje('consent') !== 'da') return odgovor(400, 'Za slanje je potrebna suglasnost.');
   if (!env.UPITI_TO) { console.error({ upit: 'nedostaje UPITI_TO' }); return odgovor(503, 'Slanje trenutačno ne radi.'); }
 
   const redovi = [['Ime', ime], ['E-mail', email], ['Telefon', red('phone')], ['Snaga elektrane (kW)', red('power')], ['Mjesto', red('place')]];
-  const dijelovi = [redovi.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n'), polje('message', 5000), polje('result', 3000)];
+  const dijelovi = [redovi.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n'), polje('message', 5000), polje('result', 3000),
+    `Suglasnost za prosljeđivanje tvrtki PVI Project 2 d.o.o.: da, ${new Date().toISOString()}`];
   try {
     await env.EMAIL.send({
       from: { name: 'Kalkulator baterije', email: env.UPITI_FROM }, to: env.UPITI_TO, replyTo: email,
