@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUL — Uskoro.</title>
+<meta name="description" content="Tvoj oblak dolazi kući. QUL je kućni server i aplikacija za tvoje fotografije.">
+<meta name="theme-color" content="#0b0a12">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Manrope:wght@500;800&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;color:#faf9ff;background:radial-gradient(ellipse at 50% 40%,#241942 0%,#110f20 36%,#090911 75%);font-family:Manrope,Arial,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+header,footer{margin:0 5.2%;display:flex;align-items:center;justify-content:space-between}
+header{padding-top:clamp(16px,3vh,40px)}
+header img{width:128px;margin-left:-9px}
+nav,footer,.slogan{font:500 13px 'JetBrains Mono',monospace;letter-spacing:.06em}
+nav{color:#777187;display:flex;align-items:center;gap:6px}
+button,a{color:inherit;text-decoration:none;transition:color .25s;cursor:pointer}
+button{background:none;border:none;padding:10px;font:inherit;color:#aaa5be}
+button[aria-pressed=true]{color:white}
+button:hover,a:hover{color:#be9aff}
+main{text-align:center;align-self:center;padding:44px 16px 54px}
+.mark{width:clamp(128px,18.5vh,214px);max-width:44vw;overflow:visible;display:block;margin:auto;filter:drop-shadow(0 6px 26px #a37aff26)}
+.line{animation:draw 1.65s cubic-bezier(.55,0,.2,1) both}
+.ring{transform-origin:508px 538px;animation:arrive .65s 1.25s both,beat 3.8s 2s infinite}
+.ripple{transform-origin:508px 538px;opacity:0;animation:echo 3.8s 2s infinite}
+@keyframes draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes arrive{from{opacity:0;transform:scale(.3)}70%{transform:scale(1.16)}to{opacity:1;transform:scale(1)}}
+@keyframes beat{0%,55%,100%{transform:scale(1)}15%{transform:scale(1.13);filter:drop-shadow(0 0 12px #a882ff)}}
+@keyframes echo{0%{opacity:0;transform:scale(1)}12%{opacity:.4}65%,100%{opacity:0;transform:scale(3)}}
+h1{font-size:clamp(72px,min(9.4vw,14vh),155px);line-height:1.04;letter-spacing:-.075em;font-weight:800;margin:clamp(28px,5vh,70px) 0 18px}
+h1:after{content:'';display:inline-block;width:.14em;height:.14em;background:#9567ff;border-radius:50%;margin-left:.055em}
+html[lang=en] h1{font-size:clamp(42px,min(10vw,11vh),125px)}
+p{margin:0;color:#d0ccdf;font-weight:500;letter-spacing:-.025em;font-size:clamp(18px,1.65vw,27px)}
+.slogan{margin-top:30px;text-transform:uppercase;letter-spacing:.21em;color:#bb9cff}
+footer{padding:24px 0 30px;border-top:1px solid #ffffff21;color:#b9b5cb;font-size:12px}
+footer a{display:flex;align-items:center;gap:10px}
+footer strong{color:white;letter-spacing:.08em;font:800 14px Manrope,sans-serif}
+footer svg{width:17px}
+#motion{display:grid;place-items:center;border:1px solid #ffffff40;border-radius:50%;width:36px;height:36px}
+.right{display:flex;align-items:center;gap:22px}
+@media(max-width:600px){header img{width:106px}.right{gap:8px}nav{gap:0}nav,footer{font-size:11px}footer{padding-bottom:22px}footer strong{font-size:12px}footer a{gap:6px}.slogan{font-size:11px}.mark{width:135px}main{padding-block:58px}}
+body.paused .mark *{animation:none}
+@media(prefers-reduced-motion:reduce){*{transition:none}}
+</style>
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<header><img src="white.svg" alt="QUL"><div class="right"><button id="motion" aria-label="Pauziraj animaciju"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg></button><nav aria-label="HR / EN"><button lang="hr" aria-pressed="true">HR</button>/<button lang="en" aria-pressed="false">EN</button></nav></div></header>
+<main>
+<svg class="mark" aria-hidden="true" viewBox="285 188 454 418">
+<path class="line" pathLength="1" d="M560 420 H607.5 A99.5 99.5 0 0 0 607.5 221 H416.5 A99.5 99.5 0 0 0 416.5 420 H442 C488 420 508 448 508 500" fill="none" stroke="#fff" stroke-width="55" stroke-linejoin="round"/>
+<circle class="ripple" cx="508" cy="538" r="52" stroke="#a886ff" fill="none" stroke-width="3"/>
+<circle class="ring" cx="508" cy="538" r="44" stroke="#8B5CF6" fill="none" stroke-width="36"/>
+</svg>
+<h1>Uskoro</h1>
+<p>Tvoj oblak dolazi kući.</p>
+<div class="slogan">Keep it QUL.</div>
+</main>
+<footer><a href="https://tehneo.hr">QUL by <strong>TEHNEO</strong></a><a href="mailto:info@qul.hr">info@qul.hr<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg></a></footer>
+<script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),motion=document.querySelector('#motion'),reduce=matchMedia('(prefers-reduced-motion:reduce)')
+let paused=reduce.matches,en=location.hash==='#en',phase=0,frame,last=0
+function render(){
+ const w=innerWidth,h=innerHeight
+ ctx.clearRect(0,0,w,h)
+ const gradient=ctx.createLinearGradient(0,0,w,0)
+ for(const [x,a] of [[0,.76],[.19,.47],[.39,.075],[.5,.025],[.61,.075],[.81,.47],[1,.76]])gradient.addColorStop(x,'rgba(151,103,255,'+a+')')
+ ctx.globalAlpha=w<600?.55:.88;ctx.strokeStyle=gradient;ctx.lineWidth=.8
+ for(let i=0;i<46;i++){
+ const k=i/45
+ ctx.beginPath()
+ for(let j=0;j<=190;j++){
+ const u=j/190, edge=Math.pow(Math.abs(2*u-1),1.25)
+ const y=.65+.095*Math.sin(7*u+phase*.6)+edge*(.23*Math.sin(10*u+phase+2*k)+.21*(k-.5))+.075*k
+ ctx.lineTo(u*w,y*h)
+ }
+ ctx.stroke()
+ }
+}
+function resize(){const d=Math.min(devicePixelRatio,2);canvas.width=innerWidth*d;canvas.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);render()}
+function tick(now){if(now-last>=33){phase+=Math.min(now-last,80)*.00026;last=now;render()}frame=requestAnimationFrame(tick)}
+function labels(){
+ document.documentElement.lang=en?'en':'hr'
+ const heading=en?'Coming soon':'Uskoro'
+ document.title='QUL — '+heading+'.'
+ document.querySelector('h1').textContent=heading
+ document.querySelector('p').textContent=en?'Your cloud is coming home.':'Tvoj oblak dolazi kući.'
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.lang===document.documentElement.lang)))
+ motion.setAttribute('aria-label',en?(paused?'Play animation':'Pause animation'):(paused?'Pokreni animaciju':'Pauziraj animaciju'))
+ motion.querySelector('path').setAttribute('d',paused?'M4 2v12l10-6z':'M3 2h3v12H3zm7 0h3v12h-3z')
+}
+function sync(){cancelAnimationFrame(frame);document.body.classList.toggle('paused',paused);labels();if(!paused&&!document.hidden)frame=requestAnimationFrame(tick)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{en=b.lang==='en';location.hash=b.lang;labels()})
+onhashchange=()=>{en=location.hash==='#en';labels()}
+motion.onclick=()=>{paused=!paused;sync()}
+reduce.onchange=()=>{paused=reduce.matches;sync()}
+document.addEventListener('visibilitychange',sync)
+addEventListener('resize',resize);resize();sync()
+</script>
+</body>
+</html>

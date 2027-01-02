@@ -1,0 +1,6 @@
+// Stranica qore.hr (uskoro) na Cloudflare Workers, samo statične datoteke iz public/
+{
+  "name": "qore-hr",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./public", "html_handling": "auto-trailing-slash" }
+}
