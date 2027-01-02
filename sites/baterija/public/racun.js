@@ -1,5 +1,5 @@
 // Isplativost baterije iz ENNA-inih obračuna: čitanje .xlsx datoteke i izračun. Bez vanjskih biblioteka.
-// Radi u pregledniku (window.Racun) i u Nodeu (require), pa se može testirati: tools/test_kalkulator.js
+// Radi u pregledniku (window.Racun) i u Nodeu (require), pa se može testirati: sites/baterija/test.js
 (function (root) {
   'use strict';
 

@@ -3,13 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalkulator isplativosti baterije</title>
-<meta name="claude:search" content="Kalkulator koji iz mjesečnih ENNA Next obračuna (.xlsx) računa isplati li se baterija uz postojeću solarnu elektranu. Korisnik doda datoteke, upiše cijenu baterije i dobije zaradu, povrat i najvišu isplativu cijenu po kWh. Tamno zaglavlje, svijetla podloga, maslinasto zeleni grafovi.">
+<title>Isplati li se baterija uz solarnu elektranu? Kalkulator</title>
 <meta name="description" content="Iz ENNA obračuna izračunajte isplati li se baterija uz vašu solarnu elektranu. Datoteke ostaju u vašem pregledniku.">
-<meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-@font-face{font-family:Manrope;src:url('/assets/fonts/manrope.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url('/fonts/manrope.woff2') format('woff2');font-weight:200 800;font-display:swap}
 :root{color-scheme:light;--ink:#141E23;--dark:#1C2023;--paper:#F6F6F2;--olive:#5A7232;--lime:#A3C14A;--grey:#5f6664;--line:#d6d8d2;--old:#8A918E;--bad:#a33a1f}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
@@ -45,8 +43,8 @@ button{font:600 15px/1.2 Manrope,system-ui,sans-serif;min-height:44px;padding:10
 .keys dd{margin:0;font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.2;letter-spacing:-.02em}
 main{padding-block:clamp(32px,4vw,56px)}
 .cols{display:grid;grid-template-columns:320px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
-form label{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}
-form small{display:block;color:var(--grey);font-size:13px}
+#form label{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}
+#form small{display:block;color:var(--grey);font-size:13px}
 input[type=number]{font:600 16px Manrope,system-ui,sans-serif;width:100%;height:44px;padding:0 10px;border:1px solid #9aa09d;border-radius:8px;background:#fff;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
 input:user-invalid{border:2px solid var(--bad)}
 summary{min-height:44px;padding:12px 0;font-weight:700;cursor:pointer}
@@ -76,13 +74,35 @@ svg text{font:13px Manrope,system-ui,sans-serif;fill:var(--grey)}
 .busy{opacity:.5}
 .copy{margin-top:20px}
 @media(max-width:900px){.cols,.in{grid-template-columns:minmax(0,1fr)}.how ul{columns:1}}
-@media(max-width:600px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:14px}th,td{padding-left:10px}td button{padding:8px}}
+@media(max-width:600px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding-left:6px}th{font-size:12px}td button{padding:8px 6px}}
 @media print{.drop,#files button,.copy{display:none}.top,.verdict,.how{print-color-adjust:exact;-webkit-print-color-adjust:exact}section{break-inside:avoid}}
+.cta{display:inline-flex;align-items:center;min-height:48px;margin-top:24px;padding:10px 22px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:700;text-decoration:none}
+.cta:focus-visible{outline-color:var(--ink)}
+html{scroll-behavior:smooth}
+.lead{background:var(--ink);color:var(--paper)}
+.lead .w{padding-block:clamp(36px,5vw,72px);align-items:start}
+.lead h2{font-size:clamp(28px,3.6vw,40px)}
+.lead p{color:#c9ccc8}.lead .sent{margin-top:20px}
+.lead a,footer a{color:inherit}footer a{margin-right:16px;display:inline-block;padding:8px 0}
+.lead :focus-visible{outline-color:var(--lime)}
+pre{white-space:pre-wrap;font:14px/1.55 Manrope,system-ui,sans-serif;background:#23282c;padding:16px;border-radius:8px;margin:12px 0 0;overflow-wrap:anywhere}
+#ask{display:grid;gap:14px}
+#ask label{display:block;border:0;padding:0;font-size:15px}
+#ask input:not([type=checkbox]),textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 12px;font:16px Manrope,system-ui,sans-serif;border:1px solid #6b7376;border-radius:8px;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#ask .chk{display:flex;align-items:center;gap:10px;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--lime);flex:none}
+#ask .hp{position:absolute;left:-9999px}
+#ask [hidden],.lead [hidden]{display:none!important}
+#ask button{background:var(--lime);color:var(--ink);border:0;font-size:17px;font-weight:700;min-height:52px}
+#ask button:disabled{opacity:.6}
+#done{color:var(--paper);font-weight:700}#done:empty{display:none}
+footer.top .w{padding-block:24px;font-size:15px}
 </style>
 </head>
 <body>
 <header class="top"><div class="w">
-  <a class="brand" href="https://www.tehneo.hr/"><svg viewBox="4 10.5 108 108" aria-hidden="true"><g fill="none" stroke="#F6F6F2" stroke-width="4.5"><path d="M12 26 18 20H100M24 35H52V96H64V35H92M106 50H74V110"/><path d="M10 50H42V110" stroke="#A3C14A"/></g><g fill="#A3C14A"><circle cx="24" cy="35" r="5"/><circle cx="92" cy="35" r="5"/><circle cx="10" cy="50" r="5"/><circle cx="42" cy="50" r="5.5"/><circle cx="74" cy="110" r="5.5"/></g><g fill="#F6F6F2"><circle cx="104" cy="20" r="6"/><circle cx="106" cy="50" r="5"/><circle cx="42" cy="110" r="5.5"/></g></svg>TEHNEO</a>
+  <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 3h8v3h-8z" fill="#F6F6F2"/><rect x="7.5" y="7" width="17" height="21" rx="3" fill="none" stroke="#F6F6F2" stroke-width="2.2"/><path d="M11 17h10v7.5H11z" fill="#A3C14A"/></svg>Kalkulator baterije</a>
   <div class="in">
     <div>
       <h1>Isplati li se baterija uz vašu solarnu elektranu?</h1>
@@ -105,6 +125,7 @@ svg text{font:13px Manrope,system-ui,sans-serif;fill:var(--grey)}
     <div><dt>Povrat ulaganja</dt><dd id="kBack">–</dd></div>
     <div><dt>Najviša isplativa cijena</dt><dd id="kMax">–</dd></div>
   </dl>
+  <a class="cta" href="#upit">Zatražite provjeru za svoju elektranu</a>
 </div></div>
 
 <main class="w"><div class="cols">
@@ -147,6 +168,27 @@ svg text{font:13px Manrope,system-ui,sans-serif;fill:var(--grey)}
   </div>
 </div></main>
 
+<div class="lead" id="upit"><div class="w in">
+  <div>
+    <h2>Želite provjeru za svoju elektranu?</h2>
+    <p>Pošaljite nam upit. Provjerit ćemo izračun, priključak i veličinu baterije te vam se javiti e-poštom ili telefonom.</p>
+    <p class="sent">Obračune ne šaljete. Uz upit ide samo sažetak koji vidite ovdje, i to ako ga ostavite označenog:</p>
+    <pre id="sum"></pre>
+  </div>
+  <form id="ask" action="/api/upit" method="post">
+    <label>Ime i prezime<input name="name" id="a-name" autocomplete="name" maxlength="200" required></label>
+    <label>E-mail<input type="email" name="email" id="a-email" autocomplete="email" maxlength="200" required></label>
+    <label>Telefon (nije obavezno)<input type="tel" name="phone" id="a-phone" autocomplete="tel" maxlength="50"></label>
+    <div class="two"><label>Snaga elektrane, kW<input name="power" id="a-power" inputmode="decimal" maxlength="30"></label><label>Mjesto<input name="place" id="a-place" autocomplete="address-level2" maxlength="100"></label></div>
+    <label>Poruka (nije obavezno)<textarea name="message" id="a-msg" rows="3" maxlength="5000"></textarea></label>
+    <label class="hp" aria-hidden="true">Web<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="chk" id="attach"><input type="checkbox" id="a-sum" checked>Priloži sažetak izračuna</label>
+    <button>Pošalji upit</button>
+    <p id="done" role="status"></p>
+    <p class="note">Podatke koristimo samo za odgovor na upit. <a href="/privatnost">Privatnost</a></p>
+  </form>
+</div></div>
+
 <div class="how"><div class="w">
   <h2>Kako računamo</h2>
   <ul>
@@ -158,6 +200,8 @@ svg text{font:13px Manrope,system-ui,sans-serif;fill:var(--grey)}
     <li><strong>Porez, PDV, poticaji i kredit nisu uračunati.</strong> Rezultat je procjena iz prošlih cijena, a ne jamstvo zarade.</li>
   </ul>
 </div></div>
+
+<footer class="top"><div class="w"><p>Kalkulator vodi Tehneo d.o.o., OIB 84386741609. Nije povezan s društvom ENNA Next.</p><p><a href="/impressum">Impressum</a> <a href="/privatnost">Privatnost</a></p></div></footer>
 
 <script src="racun.js"></script>
 <script>
@@ -287,6 +331,9 @@ function show(res, c, f, lim) {
   const days = rows.length ? new Set(rows.map((r) => r.day)).size : 1;
   $('dayNote').textContent = `Prosjek svih učitanih dana za bateriju od ${size(c.k)}, oko ${num(c.s.thru / c.k / Math.sqrt(val('eff') / 100) / days * 365)} punih ciklusa godišnje. Predaja u mrežu do ${num(lim)} kW.` + (info.neg > 1 ? ` Negativne cijene danas vas stoje ${eur(info.neg)} u učitanom razdoblju.` : '');
   last = { c, f, d, lim, miss }; draw();
+  // izmišljeni primjer se ne šalje
+  $('sum').textContent = isDemo ? '' : summary();
+  for (const e of [$('sum'), $('attach'), document.querySelector('.sent')]) e.hidden = isDemo;
 }
 
 const line = (v, x, y) => v.map((k, h) => `${h ? 'L' : 'M'}${x(h).toFixed(1)} ${y(k).toFixed(1)}`).join('');
@@ -324,12 +371,15 @@ $('day').addEventListener('pointerleave', hide); $('day').addEventListener('blur
 $('day').addEventListener('focus', () => tip(hov));
 $('day').addEventListener('keydown', (e) => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s) { e.preventDefault(); tip(hov + s); } });
 
-$('copy').onclick = async () => {
-  const { c, f, lim, miss } = last, b = $('copy');
-  const t = [`Isplativost baterije${isDemo ? ' (izmišljeni primjer)' : ''}`, $('say').textContent + ' ' + $('sub').textContent,
+function summary() {
+  const { c, f, lim, miss } = last;
+  return [`Isplativost baterije${isDemo ? ' (izmišljeni primjer)' : ''}`, $('say').textContent + ' ' + $('sub').textContent,
     `Dodatna zarada u prvoj godini: ${eur(c.g)}`, `Ukupno ulaganje: ${eur(c.cost)} (${num(f.perKwh)} €/kWh + ${eur(f.fixed)} fiksno)`, `Povrat ulaganja: ${back(c.payback)}`, `Najviša isplativa cijena: ${$('kMax').textContent}`,
     `Pretpostavke: pražnjenje ${num(val('hours'), 1)} h, predaja do ${num(lim)} kW, iskoristivost ${num(val('eff'))} %, ostvarenje plana ${num(val('real'))} %, pad zarade ${num(f.drop, 1)} % godišnje, održavanje ${num(f.care, 1)} %, ${num(f.years)} godina, prinos ${num(f.rate, 1)} %.`,
     `Obračuna: ${info.used.length}` + (miss ? `, procijenjenih mjeseci: ${miss}` : '') + '. Procjena iz prošlih cijena, nije jamstvo zarade.'].join('\n');
+}
+$('copy').onclick = async () => {
+  const b = $('copy'), t = summary();
   try { await navigator.clipboard.writeText(t); b.textContent = 'Kopirano'; } catch { b.textContent = 'Kopiranje nije uspjelo'; }
   setTimeout(() => { b.textContent = 'Kopiraj sažetak'; }, 2000);
 };
@@ -341,6 +391,17 @@ const drop = $('drop');
 addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('on'); });
 addEventListener('dragleave', (e) => { if (!e.relatedTarget) drop.classList.remove('on'); });
 addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('on'); if (e.dataTransfer.files.length) addFiles([...e.dataTransfer.files]); });
+$('ask').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fm = e.target, b = fm.querySelector('button'), d = new FormData(fm);
+  if (!isDemo && $('a-sum').checked) d.append('result', $('sum').textContent);
+  b.disabled = true; $('done').textContent = 'Šaljem…';
+  let r = null;
+  try { const x = await fetch(fm.action, { method: 'POST', body: d }); r = await x.json(); } catch {}
+  b.disabled = false;
+  if (r?.ok) { fm.reset(); $('done').textContent = 'Upit je poslan. Javit ćemo vam se.'; }
+  else $('done').textContent = (r?.poruka || 'Slanje nije uspjelo.') + ' Možete nam pisati i na info@tehneo.hr.';
+});
 const ro = new ResizeObserver(draw); ro.observe($('dayBox'));
 setData();
 }

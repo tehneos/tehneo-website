@@ -1,0 +1,12 @@
+// Kalkulator isplativosti baterije na Cloudflare Workers: statične datoteke iz public/ i /api/upit za upite.
+{
+  "name": "baterija",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./public", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "run_worker_first": ["/api/*"] },
+  // Zamijeniti adresom na novoj domeni kad bude u Cloudflareu (Email Routing uključen). Primatelj je tajna UPITI_TO.
+  "vars": { "UPITI_FROM": "upiti@DOMENA" },
+  "send_email": [{ "name": "EMAIL" }],
+  "ratelimits": [{ "name": "OGRANICENJE", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }],
+  "observability": { "enabled": true }
+}

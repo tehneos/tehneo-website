@@ -1,7 +1,7 @@
-// node tools/test_kalkulator.js [mapa s ENNA .xlsx obračunima]
+// node sites/baterija/test.js [mapa s ENNA .xlsx obračunima]
 // Bez mape provjerava samo izračun; s mapom i da se zbrojevi poklapaju s obračunom.
 const assert = require('assert'), fs = require('fs'), path = require('path');
-const R = require('../kalkulator-baterije/racun.js');
+const R = require('./public/racun.js');
 const sum = (a) => a.reduce((x, y) => x + y, 0);
 const day = (d, kwh, p) => Array.from({ length: 24 }, (_, h) => ({ day: d, h, dt: 1, kwh: kwh(h), p: p(h) }));
 const sun = (h) => (h >= 10 && h < 14 ? 10 : 0);

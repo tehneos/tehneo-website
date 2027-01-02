@@ -2,6 +2,17 @@
 
 - `qul/` – qul.hr (stranica „uskoro”), Worker `qul-hr`
 - `qore/` – qore.hr (stranica „uskoro”, `noindex`), Worker `qore-hr`
+- `baterija/` – kalkulator isplativosti baterije s obrascem za upite, Worker `baterija`. Još nije objavljen, čeka domenu.
 
 Svaka mapa se gradi i objavljuje sama nakon pusha na `main` (Cloudflare Workers Builds, korijenska mapa `sites/<ime>`).
 Mapa `sites/` nije dio stranice tehneo.hr (isključena u `.vercelignore`).
+
+## Objava kalkulatora baterije
+
+1. Domenu dodati u Cloudflare i uključiti Email Routing.
+2. U `baterija/wrangler.jsonc` zamijeniti `upiti@DOMENA` adresom na toj domeni.
+3. Workers Builds: korijenska mapa `sites/baterija`, pa domenu spojiti na Worker `baterija`.
+4. Tajna `UPITI_TO` (`wrangler secret put UPITI_TO`): adresa primatelja potvrđena u Email Routingu.
+5. Poslati probni upit sa stranice.
+
+Test: `node sites/baterija/test.js [mapa s ENNA obračunima]`
